@@ -1035,12 +1035,12 @@ var require_debug = __commonJS({
     exports.formatters = {};
     var prevTime;
     function selectColor(namespace) {
-      var hash = 0, i;
+      var hash2 = 0, i;
       for (i in namespace) {
-        hash = (hash << 5) - hash + namespace.charCodeAt(i);
-        hash |= 0;
+        hash2 = (hash2 << 5) - hash2 + namespace.charCodeAt(i);
+        hash2 |= 0;
       }
-      return exports.colors[Math.abs(hash) % exports.colors.length];
+      return exports.colors[Math.abs(hash2) % exports.colors.length];
     }
     function createDebug(namespace) {
       function debug() {
@@ -19616,9 +19616,9 @@ var require_etag = __commonJS({
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash = crypto.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash2 = crypto.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
-      return '"' + len.toString(16) + "-" + hash + '"';
+      return '"' + len.toString(16) + "-" + hash2 + '"';
     }
     function etag(entity, options) {
       if (entity == null) {
@@ -24457,12 +24457,12 @@ var require_common = __commonJS({
       createDebug.skips = [];
       createDebug.formatters = {};
       function selectColor(namespace) {
-        let hash = 0;
+        let hash2 = 0;
         for (let i = 0; i < namespace.length; i++) {
-          hash = (hash << 5) - hash + namespace.charCodeAt(i);
-          hash |= 0;
+          hash2 = (hash2 << 5) - hash2 + namespace.charCodeAt(i);
+          hash2 |= 0;
         }
-        return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
+        return createDebug.colors[Math.abs(hash2) % createDebug.colors.length];
       }
       createDebug.selectColor = selectColor;
       function createDebug(namespace) {
@@ -32636,12 +32636,12 @@ var require_common2 = __commonJS({
       createDebug.skips = [];
       createDebug.formatters = {};
       function selectColor(namespace) {
-        let hash = 0;
+        let hash2 = 0;
         for (let i = 0; i < namespace.length; i++) {
-          hash = (hash << 5) - hash + namespace.charCodeAt(i);
-          hash |= 0;
+          hash2 = (hash2 << 5) - hash2 + namespace.charCodeAt(i);
+          hash2 |= 0;
         }
-        return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
+        return createDebug.colors[Math.abs(hash2) % createDebug.colors.length];
       }
       createDebug.selectColor = selectColor;
       function createDebug(namespace) {
@@ -33595,12 +33595,12 @@ var require_common3 = __commonJS({
       createDebug.skips = [];
       createDebug.formatters = {};
       function selectColor(namespace) {
-        let hash = 0;
+        let hash2 = 0;
         for (let i = 0; i < namespace.length; i++) {
-          hash = (hash << 5) - hash + namespace.charCodeAt(i);
-          hash |= 0;
+          hash2 = (hash2 << 5) - hash2 + namespace.charCodeAt(i);
+          hash2 |= 0;
         }
-        return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
+        return createDebug.colors[Math.abs(hash2) % createDebug.colors.length];
       }
       createDebug.selectColor = selectColor;
       function createDebug(namespace) {
@@ -36988,12 +36988,12 @@ var require_common4 = __commonJS({
       createDebug.skips = [];
       createDebug.formatters = {};
       function selectColor(namespace) {
-        let hash = 0;
+        let hash2 = 0;
         for (let i = 0; i < namespace.length; i++) {
-          hash = (hash << 5) - hash + namespace.charCodeAt(i);
-          hash |= 0;
+          hash2 = (hash2 << 5) - hash2 + namespace.charCodeAt(i);
+          hash2 |= 0;
         }
-        return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
+        return createDebug.colors[Math.abs(hash2) % createDebug.colors.length];
       }
       createDebug.selectColor = selectColor;
       function createDebug(namespace) {
@@ -39260,7 +39260,28 @@ var require_dist2 = __commonJS({
 // server/index.ts
 var import_express = __toESM(require_express2(), 1);
 import { createServer } from "node:http";
-import { existsSync as existsSync2 } from "node:fs";
+
+// server/names.ts
+var plain = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[@4]/g, "a").replace(/[3€]/g, "e").replace(/[1!|]/g, "i").replace(/0/g, "o").replace(/[5$]/g, "s").replace(/7/g, "t");
+var ANYWHERE = ["caralh", "buceta", "bucet", "xoxota", "punhet", "fodase", "foder", "fudid", "arrombad", "vagabund", "estupr", "pedofil", "hitler", "nazis", "viado", "boiola", "traveco", "putaria", "filhodaputa", "fuck", "bitch", "cunt", "nigger", "nigga", "faggot", "whore", "porn", "rapist", "pussy", "penis", "vagina", "mierda", "pendejo", "chupame", "chupapau", "chupapica", "boquete", "siririca"];
+var WORD = ["puta", "puto", "putas", "pqp", "fdp", "vsf", "vtnc", "krl", "cu", "cuzao", "cuzinho", "pau no cu", "pica", "piroca", "merda", "bosta", "corno", "corna", "bicha", "sapatao", "retardado", "mongol", "foda", "porra", "tesao", "tarado", "sexo", "sex", "dick", "cock", "slut", "shit", "ass", "asshole", "anal", "co\xF1o", "cono", "polla", "joder", "rape", "heil"];
+function rude(nick) {
+  const p = plain(nick), glued = p.replace(/[^a-z]/g, ""), words = p.split(/[^a-z]+/), once = glued.replace(/(.)\1+/g, "$1"), spaced = words.filter(Boolean).every((w) => w.length === 1) || words.filter(Boolean).length === 1;
+  return ANYWHERE.some((w) => {
+    const q = w.replace(/ /g, "");
+    return glued.includes(q) || once.includes(q.replace(/(.)\1+/g, "$1"));
+  }) || WORD.some((w) => {
+    const q = plain(w);
+    return words.includes(q) || (q.includes(" ") || spaced ? glued === q.replace(/ /g, "") : false) || spaced && once === q.replace(/ /g, "").replace(/(.)\1+/g, "$1");
+  });
+}
+function cleanNick(n) {
+  const s = (typeof n === "string" ? n : "").replace(/[<>&"'`\u0000-\u001f\u200b-\u200f\u2028-\u202e\u2060-\u206f]/g, "").replace(/\s+/g, " ").trim().slice(0, 16);
+  return s && !rude(s) ? s : "Player" + Math.floor(Math.random() * 900 + 100);
+}
+
+// server/index.ts
+import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomBytes } from "node:crypto";
@@ -39307,11 +39328,26 @@ var A = {
   // anybody can run (late for the bus, caught in the rain, jogging... or getting away)
   run: 19,
   // a stone at the detective's drone
-  throw: 20
+  throw: 20,
+  // knocked over by a vehicle, and a hand on a dog's head
+  hit: 21,
+  pet: 22
 };
-var ITEM = { none: 0, bag: 1, coffee: 2, icecream: 3, paper: 4, soda: 5, parcel: 6 };
-function rolesFor(n) {
-  const detective = n >= 7 ? 2 : 1;
+var ITEM = {
+  none: 0,
+  bag: 1,
+  coffee: 2,
+  icecream: 3,
+  paper: 4,
+  soda: 5,
+  parcel: 6,
+  /** from the cafe (shared/menu.ts) */
+  juice: 7,
+  sweet: 8,
+  snack: 9
+};
+function rolesFor(n, people = n) {
+  const detective = n >= 7 && people >= 2 ? 2 : 1;
   return { detective, infiltrator: Math.max(1, n - detective) };
 }
 function accusationsFor(infiltrators) {
@@ -39375,9 +39411,110 @@ var VEH_SPEED_NPC = [3, 2.7, 2.4];
 var HOOPS = { dribble: [1.8, 3.4], shoot: 1.15, playerMaxHold: 6, makeChance: 0.45 };
 var FLAG = { umbrella: 1, made: 2, scooter: 4, skate: 8 };
 
-// shared/map.ts
+// shared/staff.ts
+var STAFF = [
+  { job: "barista", x: 3.05, y: 2.06, dir: 2, cast: 9, skin: 2, hair: 1, apron: "#2f9e90", at: { x: 3.5, y: 3.4 } },
+  { job: "cashier", x: 37.42, y: 8.75, dir: 4, cast: 17, skin: 1, hair: 3, apron: "#ff8f4a", at: { x: 35.4, y: 8.6 } },
+  { job: "flowers", x: 12.15, y: 9.74, dir: 2, cast: 12, skin: 3, hair: 0, apron: "#4f9f5f", at: { x: 12, y: 11.4 }, solid: true },
+  { job: "icecream", x: 16.62, y: 25.74, dir: 2, cast: 21, skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 16.5, y: 27.4 }, solid: true },
+  { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: 20, skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } }
+];
+
+// shared/solids.ts
 var W = 40;
 var H = 32;
+var hash = (a, b) => {
+  const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+var shop = (i, j) => i >= 1 && i <= 7 && j >= 1 && j <= 7 || i >= 30 && i <= 37 && j >= 3 && j <= 10 || i >= 30 && i <= 34 && j >= 19 && j <= 24;
+var KERB_LINE = { bushes: [], lamps: [], pebbles: [], kerbs: [] };
+function kerbLine(c) {
+  const g2 = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? "grass" : shop(i, j) ? "shop" : c.ground[j * W + i], out = { bushes: [], lamps: [], pebbles: [], kerbs: [] };
+  const posts = c.decos.filter((d) => ["lamp", "campole", "tlight", "busstop", "bin", "hydrant", "statue", "tree", "bench", "gymsign", "courtgate", "mailbox"].includes(d.kind));
+  const clear = (x, y, m) => !posts.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.kind === "bench" ? 0.5 : d.kind === "statue" ? 0.35 : d.kind === "courtgate" ? 1.1 : 0)) && !RACKS.some((r) => Math.abs(x - r.x) < 1.35 && y - r.y > -0.75 && y - r.y < 0.95) && !c.pois.some((p) => Math.hypot(p.x - x, p.y - y) < 0.42) && !c.blocks.some((b) => Math.abs(b.i + 0.5 - x) < 0.72 && Math.abs(b.j + 0.5 - y) < 0.72);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    if (g2(i, j) !== "grass") continue;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nk = g2(i + dx, j + dy);
+      if (nk !== "path" && nk !== "side") continue;
+      const ex = i + 0.5 + dx * 0.46, ey = j + 0.5 + dy * 0.46, h = hash(i * 7 + dx, j * 5 + dy);
+      out.kerbs.push({ x: ex, y: ey, along: dx ? "y" : "x" });
+      if (h < 0.42) {
+        const x = i + 0.5 + dx * 0.2 + (dx ? 0 : (hash(i, j + 3) - 0.5) * 0.5), y = j + 0.5 + dy * 0.2 + (dy ? 0 : (hash(j, i + 3) - 0.5) * 0.5);
+        if (clear(x, y, 0.62) && !out.bushes.some((b) => Math.hypot(b.x - x, b.y - y) < 0.55)) out.bushes.push({ x, y, s: 0.8 + hash(i, j) * 0.5, ry: hash(j, i) * 6.28 });
+      }
+      if (h > 0.8) out.pebbles.push({ x: ex - dx * 0.1, y: ey - dy * 0.1, s: 0.6 + hash(i + 1, j) * 0.5, ry: hash(i, j + 1) * 6.28 });
+      if (nk === "path" && (i * 3 + j * 5) % 7 === 0 && h > 0.15) {
+        const x = i + 0.5 + dx * 0.34, y = j + 0.5 + dy * 0.34;
+        if (clear(x, y, 0.9) && !out.lamps.some((l) => Math.hypot(l.x - x, l.y - y) < 3 || Math.abs(l.x - l.y - (x - y)) < 0.7 && Math.hypot(l.x - x, l.y - y) < 5)) out.lamps.push({ x, y });
+      }
+    }
+  }
+  out.bushes = out.bushes.filter((b) => out.lamps.every((l) => Math.hypot(l.x - b.x, l.y - b.y) > 0.45));
+  return out;
+}
+var flowerBeds = (c) => c.decos.filter((d) => d.kind === "flowers" && d.x < 25 && d.y >= 16.5 && !c.decos.some((b) => b.kind === "bench" && Math.hypot(b.x - d.x, b.y - d.y) < 1.4)).map((d) => ({ x: d.x, y: d.y, turned: hash(d.x, d.y) <= 0.5 }));
+var grid = [];
+function buildSolids(c) {
+  KERB_LINE = kerbLine(c);
+  const out = [], dot = (kind, x, y, r) => out.push({ kind, x0: x, y0: y, x1: x, y1: y, r }), bar = (kind, x, y, a, half, r) => out.push({ kind, x0: x - Math.cos(a) * half, y0: y - Math.sin(a) * half, x1: x + Math.cos(a) * half, y1: y + Math.sin(a) * half, r });
+  const R = { lamp: 0.13, campole: 0.12, tlight: 0.11, busstop: 0.07, hydrant: 0.14, bin: 0.2, pot: 0.15, mailbox: 0.17, statue: 0.4, hedge: 0.34, gymsign: 0.12 };
+  for (const d of c.decos) {
+    if (d.kind === "tree") {
+      if (!c.blockAt[Math.floor(d.y) * W + Math.floor(d.x)]) dot("tree", d.x, d.y, 0.24);
+    } else if (d.kind === "bench") bar("bench", d.x, d.y, (d.dir ?? 0) * Math.PI / 4 + Math.PI / 2, 0.4, 0.2);
+    else if (d.kind === "chalk") dot("sign", d.x + 0.35, d.y - 1, 0.17);
+    else if (d.kind === "shelter") {
+      bar("shelter", d.x, d.y + 0.38, 0, 1.5, 0.08);
+      for (const s of [-1, 1]) dot("shelter", d.x + s * 1.5, d.y - 0.42, 0.06);
+    } else if (d.kind === "courtgate") for (const s of [-1, 1]) {
+      dot("gate", d.x, d.y + s * 1.05, 0.11);
+      bar("hedge", d.x - 0.02, d.y + s * 1.62, Math.PI / 2, 0.2, 0.18);
+    }
+    else if (R[d.kind] && !shop(Math.floor(d.x), Math.floor(d.y))) dot(d.kind, d.x, d.y, R[d.kind]);
+  }
+  for (const p of c.pois) if (p.kind === "cafe_in" || p.kind === "cafe_terrace") dot("chair", p.x, p.y, 0.18);
+  for (const r of RACKS) {
+    const y = r.y + (r.id === 0 ? 0.36 : 0);
+    if (r.kind === "bike") {
+      bar("rack", r.x, y, 0, 0.72, 0.3);
+      for (const s of [-1, 1]) dot("rack", r.x + s * 1.12, y - 0.6, 0.06);
+    } else {
+      bar("rack", r.x - 0.13, y + 0.34, 0, 0.85, 0.06);
+      bar("rack", r.x - 0.25, y + 0.02, 0, 0.55, 0.22);
+    }
+  }
+  for (const s of STAFF) if (s.solid) dot("staff", s.x, s.y, 0.17);
+  for (const b of flowerBeds(c)) bar("flowerbed", b.x, b.y, b.turned ? Math.PI / 2 : 0, 0.42, 0.24);
+  for (const b of KERB_LINE.bushes) dot("bush", b.x, b.y, 0.17 * b.s);
+  for (const l of KERB_LINE.lamps) dot("plamp", l.x, l.y, 0.1);
+  grid = Array.from({ length: W * H }, () => []);
+  for (const s of out) for (let j = Math.floor(Math.min(s.y0, s.y1) - s.r - 0.45); j <= Math.floor(Math.max(s.y0, s.y1) + s.r + 0.45); j++) for (let i = Math.floor(Math.min(s.x0, s.x1) - s.r - 0.45); i <= Math.floor(Math.max(s.x0, s.x1) + s.r + 0.45); i++) if (i >= 0 && j >= 0 && i < W && j < H) grid[j * W + i].push(s);
+  void COURT;
+  return out;
+}
+function solidDist(s, x, y) {
+  const dx = s.x1 - s.x0, dy = s.y1 - s.y0, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - s.x0) * dx + (y - s.y0) * dy) / l)) : 0;
+  return Math.hypot(x - s.x0 - dx * t, y - s.y0 - dy * t);
+}
+function solidAt(x, y, rad) {
+  const i = Math.floor(x), j = Math.floor(y);
+  if (i < 0 || j < 0 || i >= W || j >= H || !grid.length) return null;
+  let best = null, bd = -4e-3;
+  for (const s of grid[j * W + i]) {
+    const d = solidDist(s, x, y) - s.r - rad;
+    if (d < bd) {
+      bd = d;
+      best = s;
+    }
+  }
+  return best;
+}
+
+// shared/map.ts
+var W2 = 40;
+var H2 = 32;
 var ZONE_NAME = {
   plaza: "Central Plaza",
   cafe: "Cafe",
@@ -39390,11 +39527,13 @@ var ZONE_NAME = {
   records: "Records Office"
 };
 var CAMERAS = [
-  { id: 0, name: "CAM 01 \xB7 CENTRAL PLAZA", short: "Plaza", x: 16, y: 7, r: 9.5, zoom: 0.78, pole: { x: 24.5, y: 12.6 } },
-  { id: 1, name: "CAM 02 \xB7 CAFE", short: "Cafe", x: 4.5, y: 6.5, r: 7, zoom: 1, pole: { x: 9, y: 12.7 } },
-  { id: 2, name: "CAM 03 \xB7 PARK", short: "Park", x: 12.5, y: 24, r: 10.5, zoom: 0.72, pole: { x: 24.5, y: 17.6 } },
+  { id: 0, name: "CAM 01 \xB7 CENTRAL PLAZA", short: "Plaza", x: 16, y: 7, r: 9.5, zoom: 0.78, pole: { x: 24.55, y: 12.55 } },
+  { id: 1, name: "CAM 02 \xB7 CAFE", short: "Cafe", x: 4.5, y: 6.5, r: 7, zoom: 1, pole: { x: 8.9, y: 12.75 } },
+  { id: 2, name: "CAM 03 \xB7 PARK", short: "Park", x: 12.5, y: 24, r: 10.5, zoom: 0.72, pole: { x: 24.55, y: 17.55 } },
   { id: 3, name: "CAM 04 \xB7 BUS STOP", short: "Bus Stop", x: 33, y: 16.5, r: 6.5, zoom: 1.05, pole: { x: 29.4, y: 18.6 } },
-  { id: 4, name: "CAM 05 \xB7 STORE", short: "Store", x: 33.5, y: 8.5, r: 6.5, zoom: 1, pole: { x: 38.6, y: 12.6 } }
+  { id: 4, name: "CAM 05 \xB7 STORE", short: "Store", x: 33.5, y: 8.5, r: 6.5, zoom: 1, pole: { x: 39.55, y: 13.1 } },
+  // inside the City Records office: the only camera that looks behind the partition
+  { id: 5, name: "CAM 06 \xB7 RECORDS", short: "Records", x: 32.5, y: 21.9, r: 3.6, zoom: 1.35, pole: { x: 36.2, y: 24.6 } }
 ];
 var FOUNTAIN = { x: 16.5, y: 6.5 };
 var PERFORMER = { x: 16.5, y: 9.6 };
@@ -39402,10 +39541,10 @@ var STORE_IN = { x0: 31, y0: 4, x1: 36, y1: 9 };
 var OFFICE = { x0: 30, y0: 19, x1: 34, y1: 24, front: { x: 33.5, y: 19.5 }, back: { x: 33.5, y: 24.5 }, archiveY: 22 };
 var inOffice = (x, y) => x >= OFFICE.x0 && x < OFFICE.x1 + 1 && y >= OFFICE.y0 && y < OFFICE.y1 + 1;
 var inArchive = (x, y) => inOffice(x, y) && y >= OFFICE.archiveY;
-var CABINETS = [{ x: 39.5, y: 11.5, standX: 39.4, standY: 12.45, cams: [4, 3] }, { x: 1.5, y: 21.5, standX: 2.5, standY: 21.5, cams: [2, 0] }];
+var CABINETS = [{ x: 39.5, y: 11.5, standX: 39.4, standY: 12.45, cams: [4, 3, 5] }, { x: 1.5, y: 21.5, standX: 2.5, standY: 21.5, cams: [2, 0] }];
 var EXITS = [{ id: "west", x: 0.6, y: 16.5, name: "west end of the main street" }, { id: "south", x: 25.5, y: 31.2, name: "south end of the avenue" }, { id: "north", x: 28.5, y: 0.7, name: "north end of the avenue" }];
 var STORE_DOORS = [{ i: 33, j: 10 }, { i: 34, j: 10 }];
-var idx = (i, j) => j * W + i;
+var idx = (i, j) => j * W2 + i;
 function faceDir(x, y, tx, ty) {
   return (Math.round(Math.atan2(ty - y, tx - x) / (Math.PI / 4)) + 8) % 8;
 }
@@ -39417,14 +39556,14 @@ function rng(seed) {
   };
 }
 function buildCity() {
-  const ground = new Array(W * H).fill("grass");
+  const ground = new Array(W2 * H2).fill("grass");
   const blocks = [];
-  const blockAt = new Array(W * H).fill(null);
+  const blockAt = new Array(W2 * H2).fill(null);
   const decos = [];
   const pois = [];
   const r = rng(7);
   const fill = (x0, y0, x1, y1, g2) => {
-    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) if (i >= 0 && j >= 0 && i < W && j < H) ground[idx(i, j)] = g2;
+    for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) if (i >= 0 && j >= 0 && i < W2 && j < H2) ground[idx(i, j)] = g2;
   };
   let groupId = 1;
   const block = (i, j, h, kind, color, group = 0, solid = true) => {
@@ -39462,7 +39601,7 @@ function buildCity() {
   fill(3, 19, 3, 29, "path");
   fill(21, 19, 21, 29, "path");
   fill(12, 17, 12, 18, "path");
-  fill(12, 20, 12, 21, "path");
+  fill(12, 20, 12, 23, "path");
   fill(13, 24, 20, 24, "path");
   fill(5, 24, 10, 28, "water");
   fill(7, 24, 7, 28, "wood");
@@ -39521,7 +39660,7 @@ function buildCity() {
       n++;
     }
   }
-  for (const [x, y] of [[8.3, 1.3], [8.3, 12.6], [23.6, 4], [23.6, 9.5], [13.5, 12.7], [19.5, 12.7], [8.2, 6.5]]) decos.push({ kind: "lamp", x, y });
+  for (const [x, y] of [[8.35, 1.3], [23.65, 4], [8.2, 6.4], [23.65, 9.5], [15, 12.82], [20.6, 12.82]]) decos.push({ kind: "lamp", x, y });
   decos.push({ kind: "flowers", x: 13.5, y: 1.5 }, { kind: "flowers", x: 19.5, y: 1.5 });
   for (const [x, y, v] of [[10.5, 4.4, 0], [22.5, 4.4, 1], [10.5, 8.8, 1], [22.5, 9, 0]]) decos.push({ kind: "tree", x, y, v });
   const storeWall = "#9ad0f5";
@@ -39544,12 +39683,12 @@ function buildCity() {
   for (const [x, y] of [[33.5, 4.5], [32.5, 6.5], [34.5, 6.5], [32.5, 8.5], [31.5, 6.5], [36.4, 5.5], [34.5, 4.5]]) poi("store_browse", x, y, 0);
   decos.push({ kind: "sign", x: 33.9, y: 10.7, v: 1 });
   decos.push({ kind: "shelter", x: 32.5, y: 17.5 });
-  decos.push({ kind: "busstop", x: 30.4, y: 16.6 });
+  decos.push({ kind: "busstop", x: 30.3, y: 17.12 });
   for (const x of [31.5, 32.5, 33.5]) poi("bus_seat", x, 17.45, 6, true);
   for (const [x, y] of [[30.5, 16.5], [31.6, 16.4], [34.6, 16.5], [35.4, 17.3], [29.6, 17.4], [33, 16.6]]) poi("bus_wait", x, y, 0);
   block(36, 17, 1.3, "machine", "#ef476f");
   poi("vending", 36.5, 16.4, 0);
-  decos.push({ kind: "busstop", x: 9.8, y: 16.6 });
+  decos.push({ kind: "busstop", x: 8.9, y: 17.1 });
   for (const [x, y] of [[7.2, 16.5], [8.2, 16.45], [9, 16.55]]) poi("bus_wait", x, y, 6);
   block(16, 26, 1, "cart", "#ffafcc");
   poi("icecream", 16.5, 27.4, 0);
@@ -39619,44 +39758,44 @@ function buildCity() {
     block(Math.floor(c.x), Math.floor(c.y), 1.2, "cabinet", "#7f8fa8");
     poi("powerbox", c.standX, c.standY, faceDir(c.standX, c.standY, c.x, c.y));
   }
-  poi("mailbox", 23.9, 13.55, 0);
+  poi("mailbox", 23.2, 13.62, 6);
   poi("laundry", 39.4, 26.45, 6);
   block(39, 25, 1.3, "washline", "#fff3df");
   poi("home", 32.5, 25.5, 4);
   poi("home", 38.5, 25.5, 4);
   poi("home", 35.5, 29.5, 6);
   poi("home", 36.5, 27.3, 6);
-  for (const [x, y] of [[29.5, 25.5], [36.5, 21.5], [29.5, 30.5], [36.5, 30.5], [38.6, 26.6]]) decos.push({ kind: "tree", x, y, v: Math.floor(r() * 3) });
+  for (const [x, y] of [[29.5, 25.5], [36.5, 21.5], [29.5, 30.5], [36.5, 30.5]]) decos.push({ kind: "tree", x, y, v: Math.floor(r() * 3) });
   for (const [x, y] of [[24.5, 1.5], [24.5, 4.5], [24.5, 8.5], [0.5, 2.5], [0.5, 6.5], [29.5, 1.5], [32.5, 1.5], [35.5, 1.5], [38.5, 1.5], [38.6, 5.5], [38.6, 8.5], [29.5, 6.5]]) {
     decos.push({ kind: "tree", x, y, v: Math.floor(r() * 3) });
   }
-  for (const [x, y] of [[0.5, 13.5], [9.5, 13.5], [20.5, 13.5], [30.5, 13.5], [38.5, 13.5], [4.5, 16.6], [18.5, 16.6], [24.5, 16.6], [38.5, 16.6], [25.5, 3.5], [25.5, 10], [28.5, 21], [28.5, 28], [25.5, 21], [25.5, 28]]) {
-    decos.push({ kind: "lamp", x, y });
-  }
+  for (const [x, y] of [[0.45, 12.88], [2.6, 17.16], [14.1, 17.16], [20.6, 17.16], [29.35, 12.6], [33.4, 12.85], [38.7, 18.2], [29.15, 8.6], [24.82, 21.2], [24.82, 28.2], [29.2, 29.2]]) decos.push({ kind: "lamp", x, y });
+  for (const [v, x, y, dir] of [[0, 13.25, 13.84, 1], [0, 10.75, 16.16, 5], [1, 38.25, 13.84, 1], [1, 35.75, 16.16, 5], [2, 28.16, 4.75, 1], [2, 25.84, 7.25, 5], [3, 28.16, 21.75, 1], [3, 25.84, 24.25, 5]]) decos.push({ kind: "tlight", x, y, v, dir });
   for (const c of CAMERAS) decos.push({ kind: "campole", x: c.pole.x, y: c.pole.y, v: c.id });
   for (const [j, v] of [[1, 0], [9, 1], [17, 2], [27, 3]]) decos.push({ kind: "car", x: 26.5, y: j + 1, v, dir: 2 });
-  for (const [x, y] of [[23.4, 12.6], [2.2, 12.6], [29.3, 10.9], [13.6, 16.4], [35.6, 25.6], [21.4, 18.6]]) {
+  for (const [x, y] of [[22.1, 12.72], [2.2, 12.72], [29.3, 10.9], [16.4, 17.12], [35.75, 25.6], [21.4, 18.72]]) {
     decos.push({ kind: "bin", x, y });
-    poi("bin", x, y, 0);
+    poi("bin", x, y + (y > 16 && y < 18 ? -0.5 : y > 18 && y < 20 ? 0.6 : 0.5), y > 16 && y < 18 ? 2 : 6);
   }
-  for (const [x, y] of [[9.6, 13.3], [30.6, 13.25], [24.6, 16.4], [6.5, 16.4]]) decos.push({ kind: "hydrant", x, y });
+  for (const [x, y] of [[5.4, 13.16], [31.4, 13.16], [23.9, 17.14], [4.7, 17.14]]) decos.push({ kind: "hydrant", x, y });
   for (const [x, y, v] of [[8.3, 3.2, 0], [8.3, 5.8, 1], [29.4, 11.6, 2], [38.6, 11.6, 0], [3.6, 7.85, 1], [5.4, 7.85, 2]]) decos.push({ kind: "pot", x, y, v });
-  decos.push({ kind: "mailbox", x: 24.5, y: 13.4 });
+  decos.push({ kind: "mailbox", x: 23.2, y: 13.12 });
+  for (const [x, y, v] of [[6.5, 17.95, 0], [16.9, 18.1, 0.4]]) decos.push({ kind: "statue", x, y, v });
+  decos.push({ kind: "courtgate", x: COURT.x0, y: 22 });
   decos.push({ kind: "chalk", x: 8.45, y: 4.6 });
   decos.push({ kind: "shopfront", x: 37.2, y: 25, face: "l", len: 2.6, v: 1, label: "FLOWERS" });
   decos.push({ kind: "shopfront", x: 35, y: 28.3, face: "r", len: 3.2, v: 2, label: "LAUNDRY" });
-  for (const [x, y, x2, y2] of [[8.3, 1.3, 23.6, 4], [8.2, 6.5, 23.6, 9.5], [8.3, 12.6, 23.6, 4]]) decos.push({ kind: "bunting", x, y, x2, y2 });
+  for (const [x, y, x2, y2] of [[8.35, 1.3, 23.65, 4], [8.2, 6.4, 23.65, 9.5], [8.9, 12.75, 23.65, 4]]) decos.push({ kind: "bunting", x, y, x2, y2 });
   for (let x = 9; x <= 22; x += 1) if (x !== 13 && x !== 19) decos.push({ kind: "hedge", x: x + 0.5, y: 0.45 });
   for (const [x, y] of [[5, 13.5], [18, 13.5], [22, 16.5], [8, 16.5], [25.5, 8], [28.5, 6], [25.5, 25], [28.5, 24], [35.5, 22], [32, 26.5], [38, 12], [30, 12]]) poi("street_spot", x, y);
-  const walk = new Uint8Array(W * H);
-  const cost = new Float32Array(W * H);
+  const walk = new Uint8Array(W2 * H2);
+  const cost = new Float32Array(W2 * H2);
   const treeCells = /* @__PURE__ */ new Set();
-  for (const d of decos) if ((d.kind === "tree" || d.kind === "gymsign") && !blockAt[idx(Math.floor(d.x), Math.floor(d.y))]) treeCells.add(idx(Math.floor(d.x), Math.floor(d.y)));
   for (const d of decos) if (d.kind === "car") {
     treeCells.add(idx(Math.floor(d.x), Math.floor(d.y - 0.5)));
     treeCells.add(idx(Math.floor(d.x), Math.floor(d.y + 0.5)));
   }
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+  for (let j = 0; j < H2; j++) for (let i = 0; i < W2; i++) {
     const k = idx(i, j);
     const g2 = ground[k];
     const b = blockAt[k];
@@ -39672,8 +39811,22 @@ function buildCity() {
   return { ground, blocks, blockAt, decos, pois, walk, cost };
 }
 var CITY = buildCity();
+var SOLIDS = buildSolids(CITY);
+for (const p of CITY.pois) if (!p.seat && !canStand(p.x, p.y, false, 0.2)) {
+  let bd = 9, bx = p.x, by = p.y;
+  for (let r = 0.05; r <= 1.2 && bd > 8; r += 0.05) for (let a = 0; a < 24; a++) {
+    const x = p.x + Math.cos(a / 24 * 6.2832) * r, y = p.y + Math.sin(a / 24 * 6.2832) * r;
+    if (canStand(x, y, false, 0.21) && Math.floor(x) >= 0 && r < bd) {
+      bd = r;
+      bx = x;
+      by = y;
+    }
+  }
+  p.x = Math.round(bx * 100) / 100;
+  p.y = Math.round(by * 100) / 100;
+}
 function inBounds(i, j) {
-  return i >= 0 && j >= 0 && i < W && j < H;
+  return i >= 0 && j >= 0 && i < W2 && j < H2;
 }
 function isWalkable(x, y, storeClosed = false) {
   const i = Math.floor(x), j = Math.floor(y);
@@ -39682,7 +39835,13 @@ function isWalkable(x, y, storeClosed = false) {
   return CITY.walk[idx(i, j)] === 1;
 }
 function canStand(x, y, storeClosed = false, rad = 0.18) {
-  return isWalkable(x - rad, y - rad, storeClosed) && isWalkable(x + rad, y - rad, storeClosed) && isWalkable(x - rad, y + rad, storeClosed) && isWalkable(x + rad, y + rad, storeClosed);
+  return isWalkable(x - rad, y - rad, storeClosed) && isWalkable(x + rad, y - rad, storeClosed) && isWalkable(x - rad, y + rad, storeClosed) && isWalkable(x + rad, y + rad, storeClosed) && !solidAt(x, y, rad);
+}
+function canStep(ox, oy, x, y, storeClosed = false, rad = 0.18) {
+  if (!(isWalkable(x - rad, y - rad, storeClosed) && isWalkable(x + rad, y - rad, storeClosed) && isWalkable(x - rad, y + rad, storeClosed) && isWalkable(x + rad, y + rad, storeClosed))) return false;
+  const s = solidAt(x, y, rad);
+  if (!s) return true;
+  return solidDist(s, ox, oy) < s.r + rad - 5e-3 && solidDist(s, x, y) >= solidDist(s, ox, oy) - 1e-6;
 }
 function inStore(x, y) {
   return x >= STORE_IN.x0 && x < STORE_IN.x1 + 1 && y >= STORE_IN.y0 && y < STORE_IN.y1 + 1;
@@ -39714,15 +39873,16 @@ function nearestPoi(x, y, kinds, maxD = 1.4) {
   }
   return best;
 }
+var camCovers = (c, x, y, m = 0) => Math.hypot(c.x - x, c.y - y) <= c.r + m && (c.id === RECORDS_CAM ? inOffice(x, y) : !inArchive(x, y));
+var RECORDS_CAM = 5;
 function camerasSeeing(x, y) {
   const out = [];
-  if (inArchive(x, y)) return out;
-  for (const c of CAMERAS) if (Math.hypot(c.x - x, c.y - y) <= c.r) out.push(c.id);
+  for (const c of CAMERAS) if (camCovers(c, x, y)) out.push(c.id);
   return out;
 }
 function randomSpawn(rand2) {
   for (let k = 0; k < 500; k++) {
-    const x = 1 + rand2() * (W - 2), y = 1 + rand2() * (H - 2);
+    const x = 1 + rand2() * (W2 - 2), y = 1 + rand2() * (H2 - 2);
     const g2 = CITY.ground[idx(Math.floor(x), Math.floor(y))];
     if ((g2 === "side" || g2 === "plaza" || g2 === "path" || g2 === "terrace") && canStand(x, y)) return { x, y };
   }
@@ -40073,6 +40233,254 @@ function info(t) {
   return { id: t.id, ms: t.ms, at: t.at, zones: z.slice(0, 3), people: who.size, marks: t.marks, cut: t.cut };
 }
 
+// server/bodies.ts
+var APART = 0.38;
+var REACH2 = 0.85;
+var dir8 = (dx, dy) => (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+var Bodies = class {
+  constructor(sim) {
+    this.sim = sim;
+  }
+  sim;
+  /** thrown over by a vehicle, or by a bicycle */
+  onKnock = () => {
+  };
+  /** somebody in a hurry ran into somebody */
+  onBump = () => {
+  };
+  /** accidents so far, for the tests */
+  knocks = 0;
+  bumps = 0;
+  bumpAt = /* @__PURE__ */ new Map();
+  /** everybody who takes up room on the ground. Whoever sits is part of the furniture. */
+  crowd() {
+    const l = [];
+    for (const e of this.sim.ents) if (!e.hidden && !e.removed && !e.seat) l.push(e);
+    const o = this.sim.officer;
+    if (o) l.push(o);
+    for (const v of this.sim.acts.loose) l.push({ id: -v.id, x: v.x, y: v.y, dir: 0, jam: 0, slip: 0 });
+    for (const p of this.sim.transit.parked()) l.push({ id: -999, x: p.x, y: p.y, dir: 0, jam: 0, slip: 0, big: 0.24 });
+    return l;
+  }
+  near = [];
+  nearAt = -1;
+  people() {
+    if (this.nearAt !== this.sim.now) {
+      this.nearAt = this.sim.now;
+      this.near = this.crowd();
+    }
+    return this.near;
+  }
+  /** who is standing within `r` of a place */
+  at(x, y, r, not) {
+    return this.people().find((o) => o !== not && Math.hypot(o.x - x, o.y - y) < r);
+  }
+  room(b, x, y, min) {
+    for (const o of this.people()) {
+      if (o === b) continue;
+      const q = Math.hypot(o.x - x, o.y - y);
+      if (q < min + (o.big ?? 0) && q < Math.hypot(o.x - b.x, o.y - b.y) - 1e-4) return false;
+    }
+    return true;
+  }
+  /** one step towards a point, around whoever is in the way (on the right, like everybody). Returns how far it got. */
+  step(b, tx, ty, s, look = REACH2) {
+    const dx = tx - b.x, dy = ty - b.y, d = Math.hypot(dx, dy);
+    if (d < 1e-4) return 0;
+    s = Math.min(s, d);
+    const ux = dx / d, uy = dy / d, slip = this.sim.now < b.slip, closed2 = this.sim.storeClosed;
+    let lat = 0;
+    if (!slip) for (const o of this.people()) {
+      if (o === b) continue;
+      const ex = o.x - b.x, ey = o.y - b.y, q = Math.hypot(ex, ey);
+      if (q > look + (o.big ?? 0) || q < 1e-3) continue;
+      const f2 = (ex * ux + ey * uy) / q;
+      if (f2 < 0.2 || q > d + 0.3) continue;
+      const side = (ux * ey - uy * ex) / q;
+      lat += (side > 0.22 ? -1 : 1) * (look + (o.big ?? 0) - q) / look * f2 * 1.9;
+    }
+    lat = Math.max(-1.6, Math.min(1.6, lat));
+    const min = slip ? 0.13 : APART - 0.03;
+    for (const [k, sc] of [[lat, 1], [lat * 0.4, 1], [lat + 1.2, 0.8], [lat - 1.2, 0.8], [0, 1], [3, 0.6], [-3, 0.6]]) {
+      const nx = ux - uy * k, ny = uy + ux * k, l = Math.hypot(nx, ny), x = b.x + nx / l * s * sc, y = b.y + ny / l * s * sc;
+      if (!canStep(b.x, b.y, x, y, closed2 && !this.sim.insideStore(b.x, b.y), 0.16) || !this.room(b, x, y, min)) continue;
+      const m = Math.hypot(x - b.x, y - b.y);
+      b.x = x;
+      b.y = y;
+      b.dir = dir8(nx, ny);
+      b.jam = Math.max(0, b.jam - 0.15);
+      return m;
+    }
+    b.dir = dir8(dx, dy);
+    return 0;
+  }
+  /** along a path. The last leg into a chair is a straight hop. */
+  follow(b, path, pi, dist2, dt, hop = false, look = REACH2) {
+    let left = dist2;
+    for (let n = 0; n < 6 && left > 1e-3 && pi < path.length; n++) {
+      const t = path[pi], last = pi === path.length - 1, d = Math.hypot(t.x - b.x, t.y - b.y);
+      if (last && hop && d < 1.3) {
+        const s = Math.min(left, d);
+        if (d > 1e-4) {
+          b.x += (t.x - b.x) / d * s;
+          b.y += (t.y - b.y) / d * s;
+          b.dir = dir8(t.x - b.x || 1e-6, t.y - b.y);
+        }
+        left -= s;
+        if (d - s < 1e-3) pi++;
+        continue;
+      }
+      if (d < (last ? 0.05 : 0.17)) {
+        if (last && !this.at(t.x, t.y, 0.3, b)) {
+          b.x = t.x;
+          b.y = t.y;
+        }
+        pi++;
+        continue;
+      }
+      const m = this.step(b, t.x, t.y, left, look);
+      if (m < 1e-3) {
+        const who = this.at(b.x + (t.x - b.x) / d * 0.3, b.y + (t.y - b.y) / d * 0.3, APART + 0.12, b);
+        b.jam += dt;
+        if (who && "brain" in who) this.aside(who, b);
+        if (b.jam > 1.1) {
+          b.slip = this.sim.now + 1100;
+          b.jam = 0;
+        }
+        return { pi, stuck: !who };
+      }
+      left -= m;
+    }
+    return { pi, stuck: false };
+  }
+  /** excuse me: whoever stands about makes room */
+  aside(e, from2) {
+    if (!e.brain || e.pid || e.nudge || e.seat || e.activity || e.onBike || e.down || e.brain.mode === "walk" || this.sim.now < e.yieldAt) return;
+    e.yieldAt = this.sim.now + 1500;
+    const a = Math.atan2(e.y - from2.y, e.x - from2.x);
+    for (const k of [1.35, -1.35, 0.7, -0.7, 0]) {
+      const vx = Math.cos(a + k), vy = Math.sin(a + k);
+      if (canStep(e.x, e.y, e.x + vx * 0.5, e.y + vy * 0.5, false, 0.17) && this.room(e, e.x + vx * 0.5, e.y + vy * 0.5, APART) && !this.sim.onRoad(e.x + vx * 0.5, e.y + vy * 0.5)) {
+        e.nudge = { vx: vx * 1.5, vy: vy * 1.5, until: this.sim.now + 330, anim: e.anim, dir: e.dir };
+        return;
+      }
+    }
+  }
+  /** a player leans on somebody (their screen says so) */
+  push(e) {
+    const a = e.dir * Math.PI / 4, o = this.people().filter((q) => q !== e && Math.hypot(q.x - e.x, q.y - e.y) < 0.62 && (q.x - e.x) * Math.cos(a) + (q.y - e.y) * Math.sin(a) > 0).sort((p, q) => Math.hypot(p.x - e.x, p.y - e.y) - Math.hypot(q.x - e.x, q.y - e.y))[0];
+    if (o && "brain" in o) this.aside(o, e);
+  }
+  /** hit by something heavy: thrown, a moment on the ground, up again. Nobody dies in this city. */
+  knock(e, ux, uy, v, how) {
+    if (e.down || e.removed || e.hidden || e.anim === A.arrested) return;
+    const sim = this.sim, ms = how === "bike" ? 1700 : 2900;
+    this.knocks++;
+    if (e.onBike) sim.acts.leave(e);
+    sim.releaseSeat(e);
+    sim.acts.end(e);
+    e.job = false;
+    e.run = false;
+    e.nudge = null;
+    e.umbrella = false;
+    e.item = 0;
+    e.anim = A.hit;
+    e.animUntil = 0;
+    e.down = sim.now + ms;
+    const f2 = how === "bike" ? 1.1 : 1.35;
+    e.push = { vx: ux * v * f2, vy: uy * v * f2 };
+    e.dir = dir8(-ux, -uy);
+    if (e.brain) {
+      e.brain.mode = "pause";
+      e.brain.until = sim.now + ms + 500;
+    }
+    this.onKnock(e, how);
+  }
+  /** running or riding into somebody */
+  hurry(e, dx, dy, v) {
+    if (v < 2.5 || e.down || this.sim.now < (this.bumpAt.get(e.id) ?? 0)) return;
+    const l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+    for (const o of this.sim.ents) {
+      if (o === e || o.hidden || o.removed || o.seat || o.down || o.activity) continue;
+      const ex = o.x - e.x, ey = o.y - e.y, q = Math.hypot(ex, ey);
+      if (q > 0.52 || q < 0.02 || (ex * ux + ey * uy) / q < 0.55) continue;
+      this.bumpAt.set(e.id, this.sim.now + 2200);
+      if (e.brain && !e.pid && this.sim.r() < 0.8) return;
+      this.bumps++;
+      if (e.onBike && e.vehicle !== 2) {
+        this.knock(o, ux, uy, v * 0.75, "bike");
+        this.knock(e, ux, uy, v * 0.45, "bike");
+      } else if (o.brain && !o.pid) {
+        this.sim.pauseWith(o, A.stumble, 0.95);
+        o.dir = dir8(-ux, -uy);
+        if (canStep(o.x, o.y, o.x + ux * 0.2, o.y + uy * 0.2)) {
+          o.x += ux * 0.2;
+          o.y += uy * 0.2;
+        }
+      }
+      this.onBump(e, o);
+      return;
+    }
+  }
+  update(dt, now) {
+    for (const e of this.sim.ents) {
+      if (e.push) {
+        const v = Math.hypot(e.push.vx, e.push.vy), x = e.x + e.push.vx * dt, y = e.y + e.push.vy * dt;
+        if (v < 0.15 || !canStep(e.x, e.y, x, y, false, 0.16)) e.push = null;
+        else {
+          e.x = x;
+          e.y = y;
+          const k = Math.exp(-3.1 * dt);
+          e.push.vx *= k;
+          e.push.vy *= k;
+        }
+      }
+      if (e.down) {
+        if (now >= e.down) {
+          e.down = 0;
+          e.push = null;
+          if (e.anim === A.hit) e.anim = A.idle;
+        } else if (e.anim !== A.arrested) e.anim = A.hit;
+        continue;
+      }
+      const n = e.nudge;
+      if (n) {
+        if (now >= n.until || e.removed || e.hidden) {
+          e.nudge = null;
+          if (e.anim === A.walk) {
+            e.anim = n.anim;
+            e.dir = n.dir;
+          }
+        } else {
+          const x = e.x + n.vx * dt, y = e.y + n.vy * dt;
+          if (canStep(e.x, e.y, x, y, false, 0.16) && this.room(e, x, y, APART - 0.05)) {
+            e.x = x;
+            e.y = y;
+            e.anim = A.walk;
+            e.dir = dir8(n.vx, n.vy);
+          } else e.nudge = null;
+        }
+      }
+    }
+    const l = this.people();
+    for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) {
+      const p = l[a], q = l[b], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+      if (d >= 0.28) continue;
+      const ux = d > 1e-3 ? dx / d : Math.cos(a * 2.4), uy = d > 1e-3 ? dy / d : Math.sin(a * 2.4), k = Math.min(0.28 - d, 0.7 * dt);
+      for (const [o, s] of [[p, -1], [q, 1]]) {
+        if (!("brain" in o)) continue;
+        const e = o;
+        if (!e.brain || e.pid && !e.autopilot || e.activity || e.down || now < e.slip) continue;
+        const x = e.x + ux * s * k, y = e.y + uy * s * k;
+        if (canStep(e.x, e.y, x, y, false, 0.16)) {
+          e.x = x;
+          e.y = y;
+        }
+      }
+    }
+  }
+};
+
 // shared/path.ts
 var Heap = class {
   a = [];
@@ -40114,31 +40522,73 @@ var Heap = class {
     return this.a.length;
   }
 };
-var N = W * H;
+var NX = W2 * 2;
+var NY = H2 * 2;
+var N = NX * NY;
+var BODY = 0.2;
 var g = new Float32Array(N);
 var f = new Float32Array(N);
 var from = new Int32Array(N);
 var closed = new Uint8Array(N);
-function walkable(k, storeClosed) {
-  if (!CITY.walk[k]) return false;
-  if (storeClosed) {
-    const i = k % W, j = k / W | 0;
-    if (STORE_DOORS.some((d) => d.i === i && d.j === j)) return false;
+var free = [false, true].map((shut) => {
+  const a = new Uint8Array(N);
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) a[j * NX + i] = canStand(i / 2 + 0.25, j / 2 + 0.25, shut, BODY) ? 1 : 0;
+  const seen = new Uint8Array(N);
+  for (let k = 0; k < N; k++) if (a[k] && !seen[k]) {
+    const l = [k];
+    seen[k] = 1;
+    for (let q = 0; q < l.length; q++) {
+      const i = l[q] % NX, j = l[q] / NX | 0;
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const n = (j + dj) * NX + i + di;
+        if (i + di >= 0 && j + dj >= 0 && i + di < NX && j + dj < NY && a[n] && !seen[n]) {
+          seen[n] = 1;
+          l.push(n);
+        }
+      }
+    }
+    if (l.length < 40) for (const n of l) a[n] = 0;
   }
-  return true;
+  return a;
+});
+var corner = Uint8Array.from({ length: N }, (_, k) => canStand(k % NX / 2 + 0.5, (k / NX | 0) / 2 + 0.5, false, 0.17) ? 1 : 0);
+var cellCost = Float32Array.from({ length: N }, (_, k) => CITY.cost[((k / NX | 0) >> 1) * W2 + (k % NX >> 1)]);
+var costOf = (k) => cellCost[k];
+function dock(x, y, open) {
+  const ci = Math.floor(x * 2), cj = Math.floor(y * 2), tight = canStand(x, y, false, 0.17);
+  let best = -1, bd = 1.35;
+  for (let j = cj - 2; j <= cj + 2; j++) for (let i = ci - 2; i <= ci + 2; i++) {
+    if (i < 0 || j < 0 || i >= NX || j >= NY) continue;
+    const k = j * NX + i;
+    if (!open[k]) continue;
+    const px = i / 2 + 0.25, py = j / 2 + 0.25, d = Math.hypot(px - x, py - y);
+    if (d >= bd) continue;
+    let ok = true;
+    for (let t = 0.2; t < 1 && ok; t += 0.2) {
+      const qx = x + (px - x) * t, qy = y + (py - y) * t;
+      ok = tight ? canStand(qx, qy, false, 0.16) : isWalkable(qx, qy);
+    }
+    if (ok) {
+      bd = d;
+      best = k;
+    }
+  }
+  return best;
 }
 function findPath(sx, sy, tx, ty, storeClosed = false) {
-  const si = Math.floor(sx), sj = Math.floor(sy);
-  let ti = Math.floor(tx), tj = Math.floor(ty);
-  if (si < 0 || sj < 0 || si >= W || sj >= H || ti < 0 || tj < 0 || ti >= W || tj >= H) return null;
-  const start = sj * W + si;
-  let goal = tj * W + ti;
-  if (!walkable(goal, storeClosed)) return null;
+  if (!(sx >= 0 && sy >= 0 && tx >= 0 && ty >= 0 && sx < W2 && sy < H2 && tx < W2 && ty < H2)) return null;
+  const open_ = free[storeClosed ? 1 : 0];
+  if (!isWalkable(tx, ty, storeClosed)) return null;
+  const direct = canStand(tx, ty, storeClosed) && canStand(sx, sy, storeClosed);
+  if (direct && Math.hypot(tx - sx, ty - sy) < 7 && los({ x: sx, y: sy }, { x: tx, y: ty }, storeClosed)) return [{ x: sx, y: sy }, { x: tx, y: ty }];
+  const start = dock(sx, sy, open_), goal = dock(tx, ty, open_);
+  if (start < 0 || goal < 0) return null;
+  const ti = goal % NX, tj = goal / NX | 0;
   g.fill(Infinity);
   closed.fill(0);
   from.fill(-1);
   g[start] = 0;
-  f[start] = Math.hypot(ti - si, tj - sj);
+  f[start] = Math.hypot(ti - start % NX, tj - (start / NX | 0));
   const open = new Heap(f);
   open.push(start);
   let found = false;
@@ -40150,16 +40600,15 @@ function findPath(sx, sy, tx, ty, storeClosed = false) {
     }
     if (closed[cur]) continue;
     closed[cur] = 1;
-    const ci = cur % W, cj = cur / W | 0;
+    const ci = cur % NX, cj = cur / NX | 0;
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
       if (!di && !dj) continue;
       const ni = ci + di, nj = cj + dj;
-      if (ni < 0 || nj < 0 || ni >= W || nj >= H) continue;
-      const nk = nj * W + ni;
-      if (closed[nk] || !walkable(nk, storeClosed)) continue;
-      if (di && dj && (!walkable(cj * W + ni, storeClosed) || !walkable(nj * W + ci, storeClosed))) continue;
-      const step = (di && dj ? 1.414 : 1) * CITY.cost[nk];
-      const ng = g[cur] + step;
+      if (ni < 0 || nj < 0 || ni >= NX || nj >= NY) continue;
+      const nk = nj * NX + ni;
+      if (closed[nk] || !open_[nk]) continue;
+      if (di && dj && (!open_[cj * NX + ni] || !open_[nj * NX + ci] || !corner[Math.min(cj, nj) * NX + Math.min(ci, ni)])) continue;
+      const ng = g[cur] + (di && dj ? 1.414 : 1) * costOf(nk);
       if (ng < g[nk]) {
         g[nk] = ng;
         from[nk] = cur;
@@ -40169,52 +40618,263 @@ function findPath(sx, sy, tx, ty, storeClosed = false) {
     }
   }
   if (!found) return null;
-  const cells = [];
+  const pts = [];
   for (let k = goal; k !== -1; k = from[k]) {
-    cells.push(k);
+    pts.push({ x: k % NX / 2 + 0.25, y: (k / NX | 0) / 2 + 0.25 });
     if (k === start) break;
   }
-  cells.reverse();
-  const pts = cells.map((k) => ({ x: k % W + 0.5, y: (k / W | 0) + 0.5 }));
-  pts[0] = { x: sx, y: sy };
-  pts[pts.length - 1] = { x: tx, y: ty };
-  if (pts.length > 1 && !los(pts[pts.length - 2], pts[pts.length - 1], storeClosed)) pts.splice(pts.length - 1, 0, { x: ti + 0.5, y: tj + 0.5 });
-  if (pts.length > 1 && !los(pts[0], pts[1], storeClosed)) pts.splice(1, 0, { x: si + 0.5, y: sj + 0.5 });
+  pts.reverse();
+  pts.unshift({ x: sx, y: sy });
+  pts.push({ x: tx, y: ty });
   return smooth(pts, storeClosed);
 }
 function los(a, b, storeClosed) {
-  const d = Math.hypot(b.x - a.x, b.y - a.y);
-  const steps = Math.ceil(d / 0.1);
-  const baseCost = Math.max(costAt(a), costAt(b));
+  const d = Math.hypot(b.x - a.x, b.y - a.y), steps = Math.ceil(d / 0.12), base = Math.max(costAt(a.x, a.y), costAt(b.x, b.y)) + 0.01;
   for (let s = 1; s < steps; s++) {
-    const t = s / steps;
-    const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
-    for (const [ox, oy] of [[0.24, 0.24], [-0.24, 0.24], [0.24, -0.24], [-0.24, -0.24]]) {
-      const i = Math.floor(x + ox), j = Math.floor(y + oy);
-      if (i < 0 || j < 0 || i >= W || j >= H) return false;
-      const k = j * W + i;
-      if (!walkable(k, storeClosed)) return false;
-      if (CITY.cost[k] > baseCost + 0.01) return false;
-    }
+    const t = s / steps, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+    if (!canStand(x, y, storeClosed, BODY + 0.02)) return false;
+    if (costAt(x + 0.2, y + 0.2) > base || costAt(x - 0.2, y + 0.2) > base || costAt(x + 0.2, y - 0.2) > base || costAt(x - 0.2, y - 0.2) > base) return false;
   }
   return true;
 }
-function costAt(p) {
-  const i = Math.floor(p.x), j = Math.floor(p.y);
-  return CITY.cost[j * W + i] ?? 1;
+function costAt(x, y) {
+  return CITY.cost[Math.floor(y) * W2 + Math.floor(x)] ?? 1;
 }
 function smooth(pts, storeClosed) {
   if (pts.length <= 2) return pts;
   const out = [pts[0]];
   let i = 0;
   while (i < pts.length - 1) {
-    let j = pts.length - 1;
+    let j = Math.min(pts.length - 1, i + 44);
     while (j > i + 1 && !los(pts[i], pts[j], storeClosed)) j--;
     out.push(pts[j]);
     i = j;
   }
   return out;
 }
+
+// shared/pets.ts
+var P = { stand: 0, walk: 1, run: 2, sit: 3, lie: 4, sniff: 5, happy: 6, groom: 7 };
+var PETS = [
+  { kind: "dog", name: "Pa\xE7oca", look: 0, size: 1 },
+  { kind: "dog", name: "Fuma\xE7a", look: 1, size: 1.14 },
+  { kind: "dog", name: "Biscoito", look: 2, size: 0.82 },
+  { kind: "cat", name: "Mingau", look: 0, size: 1 },
+  { kind: "cat", name: "Sombra", look: 1, size: 1 },
+  { kind: "cat", name: "Canela", look: 2, size: 0.94 }
+];
+var PET_REACH = 1.05;
+
+// server/pets.ts
+var POSTS = CITY.decos.filter((d) => ["lamp", "hydrant", "bin", "tree", "tlight", "busstop"].includes(d.kind)).map((d) => ({ x: d.x, y: d.y }));
+var outside = (x, y) => canStand(x, y, false, 0.16) && !inStore(x, y) && !inOffice(x, y) && !(x > 1 && x < 8 && y > 1 && y < 8);
+var road = (x, y) => {
+  const g2 = CITY.ground[Math.floor(y) * W2 + Math.floor(x)];
+  return g2 === "road" || g2 === "cross";
+};
+var Pets = class {
+  constructor(sim) {
+    this.sim = sim;
+  }
+  sim;
+  all = [];
+  spot(near3, r = 12) {
+    for (let k = 0; k < 60; k++) {
+      const x = near3 ? near3.x + this.sim.rnd(-r, r) : this.sim.rnd(1, W2 - 1), y = near3 ? near3.y + this.sim.rnd(-r, r) : this.sim.rnd(1, H2 - 1);
+      if (x > 0.6 && y > 0.6 && x < W2 - 0.6 && y < H2 - 0.6 && outside(x, y) && !road(x, y)) return { x, y };
+    }
+    return { x: 16.5, y: 10.6 };
+  }
+  /** they are there when the match begins */
+  settle() {
+    this.all = PETS.map((q, id) => {
+      const s = this.spot();
+      return { id, kind: q.kind, x: s.x, y: s.y, a: this.sim.r() * 6.28, act: P.sit, path: [], pi: 0, speed: 1.4, until: this.sim.now + this.sim.rnd(1e3, 8e3), then: P.stand, who: null, planAt: 0, calm: 0 };
+    });
+  }
+  near(x, y, r = PET_REACH) {
+    return this.all.filter((p) => Math.hypot(p.x - x, p.y - y) < r && p.act !== P.run).sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
+  }
+  /** a hand on the head */
+  pat(e) {
+    const p = this.near(e.x, e.y);
+    if (!p) return false;
+    p.path = [];
+    p.who = null;
+    p.act = P.happy;
+    p.until = this.sim.now + 2900;
+    p.then = P.sit;
+    p.a = Math.atan2(e.y - p.y, e.x - p.x);
+    p.calm = this.sim.now + 9e3;
+    const d = Math.hypot(p.x - e.x, p.y - e.y) || 1, k = 0.92 / d, bx = e.x + (p.x - e.x) * k, by = e.y + (p.y - e.y) * k;
+    if (d < 0.92 && outside(bx, by) && canStep(p.x, p.y, bx, by, true, 0.12)) {
+      p.x = bx;
+      p.y = by;
+    }
+    e.dir = (Math.round(Math.atan2(p.y - e.y, p.x - e.x) / (Math.PI / 4)) + 8) % 8;
+    return true;
+  }
+  go(p, t, speed, then2) {
+    const w = findPath(p.x, p.y, t.x, t.y, true);
+    if (!w || w.length > 24) return false;
+    p.path = w;
+    p.pi = 1;
+    p.speed = speed;
+    p.then = then2;
+    p.act = speed > 2.2 ? P.run : P.walk;
+    return true;
+  }
+  rest(p, act, lo, hi) {
+    p.act = act;
+    p.path = [];
+    p.until = this.sim.now + this.sim.rnd(lo, hi) * 1e3;
+  }
+  next(p) {
+    const r = this.sim.r(), dog = p.kind === "dog";
+    p.who = null;
+    if (dog) {
+      if (r < 0.34) {
+        const l = POSTS.filter((q2) => Math.hypot(q2.x - p.x, q2.y - p.y) < 11 && Math.hypot(q2.x - p.x, q2.y - p.y) > 1.2), q = l[Math.floor(this.sim.r() * l.length)];
+        if (q) for (let k = 0; k < 8; k++) {
+          const a = this.sim.r() * 6.28, t = { x: q.x + Math.cos(a) * 0.46, y: q.y + Math.sin(a) * 0.46 };
+          if (outside(t.x, t.y) && !road(t.x, t.y) && this.go(p, t, 1.7, P.sniff)) return;
+        }
+      }
+      if (r < 0.6) {
+        const l = this.sim.ents.filter((e2) => !e2.hidden && !e2.removed && !e2.onBike && !e2.seat && !e2.activity && outside(e2.x, e2.y) && Math.hypot(e2.x - p.x, e2.y - p.y) < 7), e = l[Math.floor(this.sim.r() * l.length)];
+        if (e) {
+          p.who = e.id;
+          p.until = this.sim.now + this.sim.rnd(6, 13) * 1e3;
+          p.planAt = 0;
+          p.act = P.walk;
+          return;
+        }
+      }
+      if (r < 0.78) return this.rest(p, this.sim.r() < 0.5 ? P.lie : P.sit, 5, 14);
+      if (this.go(p, this.spot(p, 11), this.sim.r() < 0.2 ? 2.7 : 1.6, P.stand)) return;
+      return this.rest(p, P.sit, 3, 6);
+    }
+    if (r < 0.62) return this.rest(p, this.sim.r() < 0.45 ? P.groom : this.sim.r() < 0.55 ? P.lie : P.sit, 7, 22);
+    if (this.go(p, this.spot(p, 8), 1.05, P.sit)) return;
+    this.rest(p, P.sit, 4, 8);
+  }
+  flee(p, x, y) {
+    for (let k = 0; k < 14; k++) {
+      const a = Math.atan2(p.y - y, p.x - x) + this.sim.rnd(-0.9, 0.9), d = this.sim.rnd(2.5, 5), t = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
+      if (t.x > 0.6 && t.y > 0.6 && t.x < W2 - 0.6 && t.y < H2 - 0.6 && outside(t.x, t.y) && !road(t.x, t.y) && this.go(p, t, 3.3, P.sit)) {
+        p.who = null;
+        return;
+      }
+    }
+  }
+  update(dt, now) {
+    if (!this.all.length) this.settle();
+    for (const p of this.all) {
+      const people = this.sim.ents.filter((e) => !e.hidden && !e.removed && Math.hypot(e.x - p.x, e.y - p.y) < 2.2);
+      if (p.act !== P.run) {
+        const rush = people.find((e) => (e.onBike || e.anim === A.run) && Math.hypot(e.x - p.x, e.y - p.y) < (p.kind === "cat" ? 1.5 : 0.8)), dog = p.kind === "cat" ? this.all.find((q) => q.kind === "dog" && Math.hypot(q.x - p.x, q.y - p.y) < 1.4) : void 0;
+        if (rush || dog) {
+          const t = rush ?? dog;
+          this.flee(p, t.x, t.y);
+        }
+      }
+      if (p.who !== null) {
+        const e = this.sim.byId.get(p.who), d = e ? Math.hypot(e.x - p.x, e.y - p.y) : 99;
+        if (!e || e.hidden || e.removed || e.onBike || d > 9 || now > p.until || !outside(e.x, e.y)) {
+          p.who = null;
+          p.path = [];
+          this.rest(p, P.sit, 1.5, 5);
+          continue;
+        }
+        if (d < 1.15) {
+          p.path = [];
+          p.act = e.anim === A.walk || e.anim === A.run ? P.stand : P.sit;
+          p.a = Math.atan2(e.y - p.y, e.x - p.x);
+          continue;
+        }
+        if (now > p.planAt) {
+          p.planAt = now + 600;
+          const w = findPath(p.x, p.y, e.x, e.y, true);
+          if (w && w.length > 1) {
+            p.path = w;
+            p.pi = 1;
+          } else {
+            p.who = null;
+            continue;
+          }
+        }
+        p.speed = d > 3 ? 3 : 2.1;
+        p.act = p.speed > 2.5 ? P.run : P.walk;
+      }
+      if (p.path.length) {
+        const t = p.path[p.pi];
+        if (!t) {
+          p.path = [];
+          if (p.who === null) this.rest(p, p.then, p.then === P.sniff ? 1.6 : 1.5, p.then === P.sniff ? 3.4 : 6);
+          continue;
+        }
+        const dx = t.x - p.x, dy = t.y - p.y, d = Math.hypot(dx, dy);
+        if (d < 0.14) {
+          p.pi++;
+          continue;
+        }
+        const s = Math.min(d, p.speed * dt), ux = dx / d, uy = dy / d;
+        if (!road(p.x, p.y) && road(p.x + ux * 0.6, p.y + uy * 0.6) && !this.sim.transit.clear(p.x + ux * 0.8, p.y + uy * 0.8, ux, uy)) {
+          p.act = P.sit;
+          p.a = Math.atan2(uy, ux);
+          continue;
+        }
+        if (p.act === P.sit || p.act === P.stand) p.act = p.speed > 2.2 ? P.run : P.walk;
+        const x = p.x + ux * s, y = p.y + uy * s;
+        if (canStep(p.x, p.y, x, y, false, 0.11)) {
+          p.x = x;
+          p.y = y;
+          p.a = Math.atan2(uy, ux);
+        } else p.pi++;
+      } else if (now > p.until && p.who === null) this.next(p);
+      for (const e of people) {
+        const ex = p.x - e.x, ey = p.y - e.y, d = Math.hypot(ex, ey);
+        if (d > 0.36 || d < 1e-3 || p.act === P.happy) continue;
+        const x = p.x + ex / d * 1.6 * dt, y = p.y + ey / d * 1.6 * dt;
+        if (canStep(p.x, p.y, x, y, false, 0.11)) {
+          p.x = x;
+          p.y = y;
+          if (p.act === P.lie || p.act === P.sit || p.act === P.groom) p.act = P.stand;
+        }
+      }
+      if (p.act !== P.run && p.act !== P.happy && now > p.calm) {
+        for (const e of people) if (e.brain && !e.pid && !e.seat && !e.activity && !e.onBike && !e.down && e.brain.mode !== "act" && Math.hypot(e.x - p.x, e.y - p.y) < 0.95 && !this.sim.onRoad(e.x, e.y) && this.sim.r() < dt * 0.16) {
+          if (this.pat(e)) this.sim.pauseWith(e, A.pet, this.sim.rnd(2, 3));
+          break;
+        }
+      }
+    }
+  }
+  snap(sees) {
+    return this.all.filter((p) => !sees || sees(p.x, p.y)).map((p) => [p.id, Math.round(p.x * 100), Math.round(p.y * 100), Math.round(p.a * 57.2958), p.act]);
+  }
+};
+
+// shared/menu.ts
+var COFFEE = 2;
+var JUICE = 7;
+var SWEET = 8;
+var SNACK = 9;
+var MENU = [
+  { name: "Espresso", price: 4.5, item: COFFEE, kind: "coffee" },
+  { name: "Coffee with milk", price: 7, item: COFFEE, kind: "coffee" },
+  { name: "Cappuccino", price: 9.5, item: COFFEE, kind: "coffee" },
+  { name: "Mocha", price: 11, item: COFFEE, kind: "coffee" },
+  { name: "Orange juice", price: 8, item: JUICE, kind: "cold" },
+  { name: "Pink lemonade", price: 7.5, item: JUICE, kind: "cold" },
+  { name: "Iced matcha", price: 12, item: JUICE, kind: "cold" },
+  { name: "Cheese bread", price: 5, item: SNACK, kind: "savoury" },
+  { name: "Toasted sandwich", price: 13, item: SNACK, kind: "savoury" },
+  { name: "Chicken croquette", price: 7.5, item: SNACK, kind: "savoury" },
+  { name: "Carrot cake", price: 9, item: SWEET, kind: "sweet" },
+  { name: "Strawberry donut", price: 6.5, item: SWEET, kind: "sweet" },
+  { name: "Chocolate truffle", price: 4, item: SWEET, kind: "sweet" }
+];
 
 // shared/transit.ts
 var LANE = { east: 15.4, west: 14.36, north: 27.46 };
@@ -40224,14 +40884,15 @@ var arc = (x0, y0, cx, cy, x1, y1) => Array.from({ length: 9 }, (_, k) => {
   return { x: u * u * x0 + 2 * u * t * cx + t * t * x1, y: u * u * y0 + 2 * u * t * cy + t * t * y1 };
 });
 var { east: E, west: Wl, north: N2 } = LANE;
+var OUT = 12;
 var ROUTES = {
-  E: [{ x: -5, y: E }, { x: 45, y: E }],
-  EN: [{ x: -5, y: E }, ...arc(25.7, E, N2, E, N2, 13.6), { x: N2, y: -5 }],
-  W: [{ x: 45, y: Wl }, { x: -5, y: Wl }],
-  WN: [{ x: 45, y: Wl }, ...arc(28.6, Wl, N2, Wl, N2, 13.2), { x: N2, y: -5 }],
-  N: [{ x: N2, y: 37 }, { x: N2, y: -5 }],
-  NE: [{ x: N2, y: 37 }, ...arc(N2, 16.6, N2, E, 28.7, E), { x: 45, y: E }],
-  NW: [{ x: N2, y: 37 }, ...arc(N2, 16.2, N2, Wl, 25.4, Wl), { x: -5, y: Wl }]
+  E: [{ x: -5 - OUT, y: E }, { x: 45 + OUT, y: E }],
+  EN: [{ x: -5 - OUT, y: E }, ...arc(25.7, E, N2, E, N2, 13.6), { x: N2, y: -5 - OUT }],
+  W: [{ x: 45 + OUT, y: Wl }, { x: -5 - OUT, y: Wl }],
+  WN: [{ x: 45 + OUT, y: Wl }, ...arc(28.6, Wl, N2, Wl, N2, 13.2), { x: N2, y: -5 - OUT }],
+  N: [{ x: N2, y: 37 + OUT }, { x: N2, y: -5 - OUT }],
+  NE: [{ x: N2, y: 37 + OUT }, ...arc(N2, 16.6, N2, E, 28.7, E), { x: 45 + OUT, y: E }],
+  NW: [{ x: N2, y: 37 + OUT }, ...arc(N2, 16.2, N2, Wl, 25.4, Wl), { x: -5 - OUT, y: Wl }]
 };
 var track = (pts) => {
   const at = [0];
@@ -40251,17 +40912,26 @@ function lightAt(k, t) {
   const c = ((t + k * LIGHT.shift) % LIGHT.cycle + LIGHT.cycle) % LIGHT.cycle;
   return c < LIGHT.green ? 2 : c < LIGHT.green + LIGHT.yellow ? 1 : 0;
 }
-var CAR = { len: 1.75, wid: 0.9, speed: 3.3, kinds: ["car_sedan", "car_taxi", "car_wagon", "car_hatch"] };
+var CAR = {
+  len: 1.75,
+  wid: 0.9,
+  speed: 3.3,
+  kinds: ["car_sedan", "car_taxi", "car_wagon", "car_hatch", "car_beetle", "car_pickup", "car_van", "car_sport", "car_jeep"],
+  /** paint: chosen by the number of the car, so every screen shows the same. The taxi is always yellow. */
+  paints: ["#3f8fe0", "#e94f45", "#38b586", "#f4f1ea", "#7a5cc8", "#ff9a3c", "#2f3a5c", "#f28fb0", "#8fd0e8", "#b8c24a", "#a8323e", "#5a6472"]
+};
 var TAXI = 1;
 var BUS_LINE = { len: 4.4, wid: 1.2, lane: 15.38, speed: 3.6, dwell: 9, away: 17, seats: 10, stops: [{ x: 8, name: "Cafe stop" }, { x: 33.5, name: "Bus Stop" }], doorY: 16.45, reach: 1.5 };
 var TAXI_STAND = { x: 20.5, y: 16.45, wait: 14, again: 40 };
 
 // server/transit.ts
+var MIX = [5, 4, 4, 4, 3, 3, 2.4, 1.2, 2];
 var LEN = (b) => b ? BUS_LINE.len : CAR.len;
 var ROAD = (x, y) => {
-  const g2 = CITY.ground[Math.floor(y) * W + Math.floor(x)];
-  return x < 0 || y < 0 || x >= W || y >= H || g2 === "road" || g2 === "cross";
+  const g2 = CITY.ground[Math.floor(y) * W2 + Math.floor(x)];
+  return x < 0 || y < 0 || x >= W2 || y >= H2 || g2 === "road" || g2 === "cross";
 };
+var LEAD = OUT / BUS_LINE.speed;
 var Transit = class {
   constructor(sim) {
     this.sim = sim;
@@ -40306,7 +40976,7 @@ var Transit = class {
     if (this.checked(e)) return "The officer is checking everybody at the door. Wait for the next one, or find another way.";
     this.sim.releaseSeat(e);
     if (e.activity) this.sim.acts.end(e);
-    if (e.onBike) return "Park first.";
+    if (e.onBike) this.sim.acts.leave(e);
     e.aboard = true;
     e.hidden = true;
     e.boardedAt = this.sim.now;
@@ -40341,7 +41011,7 @@ var Transit = class {
       if (b.stop < k) return left + run(b.x, L.stops[k].x, k - b.stop - 1);
       return left + run(b.x, 45, 0) + L.away + run(-4, L.stops[k].x, k);
     }
-    if (b.phase === "away") return Math.max(0, (b.until - now) / 1e3) + run(-4, L.stops[k].x, k);
+    if (b.phase === "away") return Math.max(0, (b.until - now) / 1e3) + LEAD + run(-4, L.stops[k].x, k);
     return b.stop <= k ? run(b.x, L.stops[k].x, k - b.stop) : run(b.x, 45, 0) + L.away + run(-4, L.stops[k].x, k);
   }
   // ---------- taxi ----------
@@ -40353,6 +41023,8 @@ var Transit = class {
     if (this.sim.now < this.taxiAgain) return `No taxi free for ${Math.ceil((this.taxiAgain - this.sim.now) / 1e3)} s.`;
     const c = this.add("E", TAXI);
     if (!c) return "The street is blocked. Try again in a moment.";
+    c.s = OUT * 0.7;
+    c.x += c.s;
     c.fare = { until: 0, done: false };
     return null;
   }
@@ -40371,19 +41043,28 @@ var Transit = class {
   // ---------- cars ----------
   add(route, kind) {
     const p = along(TRACKS[route], 0);
-    if (this.cars.some((c2) => Math.hypot(c2.x - p.x, c2.y - p.y) < 3.2) || APPROACH[route] === "e" && this.bus.phase === "run" && this.bus.x < 0) return null;
-    const c = { id: this.nextId++, kind, route, s: 0, v: CAR.speed, x: p.x, y: p.y, a: p.a, brake: false, horn: 0, stuck: 0 };
+    if (this.cars.some((c2) => Math.hypot(c2.x - p.x, c2.y - p.y) < 3.2) || APPROACH[route] === "e" && this.bus.phase === "run" && this.bus.x < 5 - OUT) return null;
+    const c = { id: this.nextId++, kind, route, s: 0, v: CAR.speed, x: p.x, y: p.y, a: p.a, brake: false, horn: 0, stuck: 0, seen: 0, shock: 0 };
     if (this.nextId > 900) this.nextId = 1;
     this.cars.push(c);
     return c;
+  }
+  /** which car comes next: ordinary ones often, vans and the odd sports car now and then */
+  model() {
+    let x = this.sim.r() * MIX.reduce((s, w) => s + w, 0);
+    for (let k = 0; k < MIX.length; k++) {
+      x -= MIX[k];
+      if (x <= 0) return k;
+    }
+    return 0;
   }
   spawn(now) {
     if (this.first) {
       this.first = false;
       for (const [r, f2] of [["E", 0.3], ["W", 0.25], ["N", 0.3], ["W", 0.7]]) if (this.cars.length < this.want) {
-        const c = this.add(r, Math.floor(this.sim.r() * 4));
+        const c = this.add(r, this.model());
         if (c) {
-          c.s = TRACKS[r].len * f2;
+          c.s = OUT + (TRACKS[r].len - 2 * OUT) * f2;
           const p = along(TRACKS[r], c.s);
           c.x = p.x;
           c.y = p.y;
@@ -40391,20 +41072,21 @@ var Transit = class {
         }
       }
     }
-    if (now < this.spawnAt || this.cars.length >= this.want) return;
+    if (now < this.spawnAt || this.cars.length >= this.want + 5 || this.cars.filter((c) => c.s > OUT * 0.9 && c.s < TRACKS[c.route].len - OUT).length >= this.want) return;
     this.spawnAt = now + 900 + this.sim.r() * 2600;
     const l = ["E", "E", "EN", "W", "W", "WN", "N", "N", "NE", "NW"];
-    this.add(l[Math.floor(this.sim.r() * l.length)], [0, 0, 1, 2, 2, 3, 3][Math.floor(this.sim.r() * 7)]);
+    this.add(l[Math.floor(this.sim.r() * l.length)], this.model());
   }
   /** people on the road right now */
   onRoad = [];
   /** free distance ahead of a vehicle's nose, up to `max` */
-  ahead(route, s, len, wid, self, max) {
+  ahead(route, s, len, wid, self, max, blind = false) {
     const T = TRACKS[route], nose = s + len / 2;
     let best = max, person = false;
     for (let d = 0.15; d < best; d += 0.45) {
       const p = along(T, nose + d), nx = -Math.sin(p.a), ny = Math.cos(p.a);
       for (const q of this.onRoad) {
+        if (blind && !q.pet) continue;
         const dx = q.x - p.x, dy = q.y - p.y;
         if (Math.abs(dx * nx + dy * ny) < wid / 2 + 0.34 && Math.abs(dx * Math.cos(p.a) + dy * Math.sin(p.a)) < 0.45) {
           if (d < best) {
@@ -40454,22 +41136,73 @@ var Transit = class {
     const c = Math.abs(Math.cos(a)) * len / 2, s = Math.abs(Math.sin(a)) * len / 2;
     return x + c > 25.2 && x - c < 28.6 && y + s > 13.8 && y - s < 16.4;
   }
-  drive(v, free, top, dt) {
-    const safe = Math.sqrt(Math.max(0, 2 * 6.5 * Math.max(0, free - 0.12))), goal = Math.min(top, safe);
+  drive(v, free2, top, dt) {
+    const safe = Math.sqrt(Math.max(0, 2 * 6.5 * Math.max(0, free2 - 0.12))), goal = Math.min(top, safe);
     return goal < v ? Math.max(goal, v - 9 * dt) : Math.min(goal, v + 2.6 * dt);
   }
-  /** may somebody step onto the road here now? */
-  clear(x, y) {
+  /** somebody in the road looks again before walking into the next lane */
+  coming(x, y, ux, uy) {
+    const near3 = (cx, cy, a, hl, hw, v) => {
+      if (v < 1) return false;
+      const ca = Math.cos(a), sa = Math.sin(a), lat = (px, py) => Math.abs(-(px - cx) * sa + (py - cy) * ca), u = (x - cx) * ca + (y - cy) * sa;
+      return u > -hl && u < hl + 0.5 + v * 0.95 && lat(x, y) > hw + 0.14 && lat(x + ux * 0.6, y + uy * 0.6) < hw + 0.2;
+    };
+    return this.cars.some((c) => near3(c.x, c.y, c.a, CAR.len / 2, CAR.wid / 2, c.v)) || this.bus.phase !== "away" && near3(this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2, this.bus.v);
+  }
+  /** a car that stands still is something to walk around */
+  parked() {
+    const l = [];
+    for (const c of this.cars) if (c.v < 1) for (const k of [-0.62, 0, 0.62]) l.push({ x: c.x + Math.cos(c.a) * k, y: c.y + Math.sin(c.a) * k });
+    return l;
+  }
+  /** may somebody step onto the road here now? With a direction, both lanes are looked at. */
+  clear(x, y, ux = 0, uy = 0) {
+    return this.free(x, y, 0) && (!(ux || uy) || this.free(x + ux * 1.1, y + uy * 1.1, 0.7));
+  }
+  free(x, y, late) {
     for (const c of this.cars) {
       const dx = x - c.x, dy = y - c.y, u = dx * Math.cos(c.a) + dy * Math.sin(c.a), v = Math.abs(-dx * Math.sin(c.a) + dy * Math.cos(c.a));
-      if (v < 1 && u > -1.3 && u < 1.2 + c.v * 1.1) return false;
+      if (v < 1 && u > -1.3 && u < (c.v < 0.4 ? 1.05 : 1.2 + c.v * (1.1 + late))) return false;
     }
-    if (this.bus.phase !== "away" && Math.abs(y - BUS_LINE.lane) < 1.1 && x > this.bus.x - 2.6 && x < this.bus.x + 2.5 + this.bus.v * 1.1) return false;
+    if (this.bus.phase !== "away" && Math.abs(y - BUS_LINE.lane) < 1.1 && x > this.bus.x - 2.6 && x < this.bus.x + 2.5 + this.bus.v * (1.1 + late)) return false;
     return true;
   }
   /** is this spot inside a vehicle? */
   hits(x, y) {
     return this.cars.some((c) => this.inBox(x, y, c.x, c.y, c.a, CAR.len / 2 + 0.08, CAR.wid / 2 + 0.08)) || this.bus.phase !== "away" && this.inBox(x, y, this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2);
+  }
+  /** the body of a vehicle against the bodies of people: thrown over if it was moving, pushed aside if it was not */
+  strike(cx, cy, a, len, wid, v, how, hit) {
+    const ca = Math.cos(a), sa = Math.sin(a);
+    for (const e of this.sim.ents) {
+      if (e.hidden || e.removed || e.aboard) continue;
+      const dx = e.x - cx, dy = e.y - cy, u = dx * ca + dy * sa, w = -dx * sa + dy * ca, hl = len / 2 + 0.13, hw = wid / 2 + 0.12;
+      if (Math.abs(u) > hl || Math.abs(w) > hw || !ROAD(e.x, e.y)) continue;
+      const front = u > hl - 0.5;
+      if (v > 1.1 && front && !e.down) {
+        const side = w >= 0 ? 0.35 : -0.35;
+        this.sim.bodies.knock(e, ca - sa * side, sa + ca * side, v, how);
+        hit();
+        continue;
+      }
+      const out = Math.abs(hl - u) < hw - Math.abs(w) && front ? { x: cx + ca * (hl + 0.02) - sa * w, y: cy + sa * (hl + 0.02) + ca * w } : { x: cx + ca * u - sa * Math.sign(w || 1) * (hw + 0.02), y: cy + sa * u + ca * Math.sign(w || 1) * (hw + 0.02) };
+      if (canStand(out.x, out.y, false, 0.12)) {
+        e.x = out.x;
+        e.y = out.y;
+        if (e.pid && !e.autopilot) this.sim.shoved.add(e.pid);
+      }
+    }
+    for (const p of this.sim.pets.all) {
+      const dx = p.x - cx, dy = p.y - cy, u = dx * ca + dy * sa, w = -dx * sa + dy * ca;
+      if (Math.abs(u) < len / 2 + 0.3 && Math.abs(w) < wid / 2 + 0.15) {
+        const s = Math.sign(w || 1) * (wid / 2 + 0.2);
+        const x = cx + ca * u - sa * s, y = cy + sa * u + ca * s;
+        if (canStand(x, y, false, 0.1)) {
+          p.x = x;
+          p.y = y;
+        }
+      }
+    }
   }
   update(dt, now) {
     this.t += dt;
@@ -40478,9 +41211,24 @@ var Transit = class {
     for (const e of this.sim.ents) if (!e.hidden && !e.removed && ROAD(e.x, e.y)) this.onRoad.push(e);
     const o = this.sim.officer;
     if (o && ROAD(o.x, o.y)) this.onRoad.push(o);
+    for (const e of this.sim.ents) if (!e.hidden && !e.removed && !e.down && (e.anim === A.walk || e.anim === A.run && ROAD(e.x, e.y))) {
+      const a = e.dir * Math.PI / 4, x = e.x + Math.cos(a) * 0.45, y = e.y + Math.sin(a) * 0.45;
+      if (ROAD(x, y) && !(e.brain && !e.pid && (e.brain.bold ?? 0) > now)) this.onRoad.push({ x, y });
+    }
+    for (const p of this.sim.pets.all) if (ROAD(p.x, p.y)) this.onRoad.push({ x: p.x, y: p.y, pet: true });
     for (const c of [...this.cars]) {
       const T = TRACKS[c.route];
       let { d, person } = this.ahead(c.route, c.s, CAR.len, CAR.wid, c, 5);
+      if (person) {
+        if (!c.seen) c.seen = now + 300 + this.sim.r() * 280;
+        if (now < c.seen && c.v > 1) {
+          const b = this.ahead(c.route, c.s, CAR.len, CAR.wid, c, 5, true);
+          d = b.d;
+          person = b.person;
+        }
+      } else if (c.seen && now > c.seen + 400) c.seen = 0;
+      if (c.stuck > 5) d = Math.max(d, 0.14);
+      if (now < c.shock) d = 0;
       d = Math.min(d, this.line(c.route, c.s, CAR.len, c));
       if (c.fare && !c.fare.done) {
         const f2 = TAXI_STAND.x - 0.2 - c.x;
@@ -40503,13 +41251,21 @@ var Transit = class {
       c.x = p.x;
       c.y = p.y;
       c.a = p.a;
-      if (person && v < 0.1) {
+      this.strike(c.x, c.y, c.a, CAR.len, CAR.wid, c.v, "car", () => {
+        c.shock = now + 2600;
+        c.v *= 0.35;
+        if (now > c.horn) {
+          c.horn = now + 5e3;
+          this.onHorn(c.x, c.y);
+        }
+      });
+      if (person && v < 0.7) {
         c.stuck += dt;
         if (c.stuck > 1.6 && now > c.horn) {
           c.horn = now + 6e3;
           this.onHorn(c.x, c.y);
         }
-      } else c.stuck = 0;
+      } else c.stuck = Math.max(0, c.stuck - dt * 2);
       if (c.s >= T.len) this.cars = this.cars.filter((q) => q !== c);
     }
     this.updateBus(dt, now);
@@ -40518,10 +41274,10 @@ var Transit = class {
     const b = this.bus;
     if (!this.busOn) return;
     if (b.phase === "away") {
-      if (!b.until) b.until = now + 6e3;
-      if (now >= b.until && !this.cars.some((c) => APPROACH[c.route] === "e" && c.x < 1)) {
+      if (!b.until) b.until = now + 6e3 - LEAD * 1e3;
+      if (now >= b.until && !this.cars.some((c) => APPROACH[c.route] === "e" && c.x < 2 - OUT)) {
         b.phase = "run";
-        b.x = -4;
+        b.x = -4 - OUT;
         b.v = BUS_LINE.speed;
         b.stop = 0;
         b.lap++;
@@ -40536,12 +41292,16 @@ var Transit = class {
         for (const e of this.sim.ents) if (e.brain?.act?.kind === "board" && !e.hidden) this.sim.startNext(e);
       }
     } else {
-      const s = b.x + 5;
+      const s = b.x + 5 + OUT;
       let d = Math.min(this.ahead("E", s, BUS_LINE.len, BUS_LINE.wid, null, 6).d, this.line("E", s, BUS_LINE.len, b));
       const st = BUS_LINE.stops[b.stop];
       if (st) d = Math.min(d, Math.max(0, st.x - b.x));
       b.v = this.drive(b.v, d + 0.1, BUS_LINE.speed, dt);
       b.x += b.v * dt;
+      this.strike(b.x, BUS_LINE.lane, 0, BUS_LINE.len, BUS_LINE.wid, b.v, "bus", () => {
+        b.v *= 0.4;
+        this.onHorn(b.x, BUS_LINE.lane);
+      });
       if (st && st.x - b.x < 0.08) {
         b.x = st.x;
         b.v = 0;
@@ -40552,14 +41312,14 @@ var Transit = class {
       }
       if (b.x > 45) {
         b.phase = "away";
-        b.until = now + BUS_LINE.away * 1e3;
+        b.until = now + (BUS_LINE.away - LEAD) * 1e3;
         b.v = 0;
         b.stop = 0;
         for (const e of this.aboard) if (e.pid) this.onOut(e);
       }
     }
     for (const e of this.sim.ents) if (e.aboard) {
-      e.x = Math.max(0.5, Math.min(W - 0.5, b.phase === "away" ? 39.5 : b.x));
+      e.x = Math.max(0.5, Math.min(W2 - 0.5, b.phase === "away" ? 39.5 : b.x));
       e.y = BUS_LINE.lane;
     }
   }
@@ -40649,10 +41409,10 @@ var ActivitySystem = class {
     return CITY.pois.filter((p) => p.kind === kind);
   }
   freeStation(kind, near3) {
-    let free = this.stations(kind).filter((p) => !this.taken.has(p.id));
-    if (!free.length) return null;
-    if (near3) free = free.sort((a, b) => Math.hypot(a.x - near3.x, a.y - near3.y) - Math.hypot(b.x - near3.x, b.y - near3.y));
-    return near3 ? free[0] : free[Math.floor(this.sim.r() * free.length)];
+    let free2 = this.stations(kind).filter((p) => !this.taken.has(p.id));
+    if (!free2.length) return null;
+    if (near3) free2 = free2.sort((a, b) => Math.hypot(a.x - near3.x, a.y - near3.y) - Math.hypot(b.x - near3.x, b.y - near3.y));
+    return near3 ? free2[0] : free2[Math.floor(this.sim.r() * free2.length)];
   }
   reserve(p, e) {
     this.taken.set(p.id, e.id);
@@ -40710,6 +41470,7 @@ var ActivitySystem = class {
     if (rack < 0 || this.bikes[rack] <= 0 || e.onBike) return false;
     this.end(e);
     this.bikes[rack]--;
+    e.hue = (rack * 3 + this.bikes[rack]) % 6;
     e.onBike = true;
     e.vehicle = VEH_OF[RACKS[rack].kind];
     e.anim = A.bike;
@@ -40731,11 +41492,56 @@ var ActivitySystem = class {
     return true;
   }
   /** a rider vanished (arrest, autopilot switch, disconnect): the bike goes back to any rack with room */
+  /** vehicles left in the street, by whoever did not feel like taking them back */
+  loose = [];
+  looseId = 1;
+  /** hop off here: the vehicle stays, at arm's length and never on the road */
+  leave(e) {
+    if (!e.onBike) return;
+    e.onBike = false;
+    if (e.anim === A.bike) e.anim = A.idle;
+    const a = e.dir * Math.PI / 4;
+    let bx = e.x, by = e.y, ok = false;
+    for (let r = 0.42; r < 3.2 && !ok; r += 0.2) for (const k of [Math.PI / 2, -Math.PI / 2, Math.PI, 0, 2.2, -2.2, 0.8, -0.8]) {
+      const x = e.x + Math.cos(a + k) * r, y = e.y + Math.sin(a + k) * r;
+      if (canStand(x, y, false, 0.2) && !this.sim.onRoad(x, y) && !inStore(x, y) && !inOffice(x, y) && !this.loose.some((v) => Math.hypot(v.x - x, v.y - y) < 0.6)) {
+        bx = x;
+        by = y;
+        ok = true;
+        break;
+      }
+    }
+    if (!ok) {
+      e.onBike = true;
+      this.returnBike(e);
+      return;
+    }
+    this.loose.push({ id: this.looseId++, x: bx, y: by, a, veh: e.vehicle, hue: e.hue, at: this.now() });
+    e.actions.push({ type: "bike", zone: zoneAt(e.x, e.y), mounted: false });
+  }
+  looseNear(x, y, reach = 1.25) {
+    return this.loose.filter((v) => Math.hypot(v.x - x, v.y - y) <= reach).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y))[0];
+  }
+  take(e, id) {
+    const v = this.loose.find((q) => q.id === id);
+    if (!v || e.onBike || Math.hypot(v.x - e.x, v.y - e.y) > 1.6) return false;
+    this.end(e);
+    this.loose = this.loose.filter((q) => q !== v);
+    e.onBike = true;
+    e.vehicle = v.veh;
+    e.hue = v.hue;
+    e.anim = A.bike;
+    e.umbrella = false;
+    e.item = 0;
+    e.actions.push({ type: "bike", zone: zoneAt(e.x, e.y), mounted: true });
+    return true;
+  }
   returnBike(e) {
     if (!e.onBike) return;
     e.onBike = false;
     const k = this.bikes.findIndex((n, i) => n < RACKS[i].cap && VEH_OF[RACKS[i].kind] === e.vehicle);
     if (k >= 0) this.bikes[k]++;
+    else this.loose.push({ id: this.looseId++, x: RACKS[0].standX, y: RACKS[0].standY, a: 0, veh: e.vehicle, hue: e.hue, at: this.now() });
     if (e.anim === A.bike) e.anim = A.idle;
   }
   speedFor(e, base) {
@@ -40988,11 +41794,12 @@ var PERSONAS = {
   tourist: { mapboard: 3, wander: 3, fountain: 2, browse: 1, phoneSpot: 2, icecream: 1, bike: 0.7 },
   athlete: { gym: 3, hoops: 3, bike: 2.2, parkWalk: 2, icecream: 0.4, wander: 0.8, buyStore: 0.5 },
   // works at City Records: the people who have every reason to be in the archive
-  clerk: { archive: 4, records: 1.6, buyCafe: 1.6, busWait: 1, use: 1, wander: 1, phoneSpot: 0.6 }
+  clerk: { archive: 4.4, records: 1.6, buyCafe: 1.4, busWait: 0.9, use: 1, wander: 1, phoneSpot: 0.6 }
 };
 var PERSONA_LIST = Object.keys(PERSONAS).filter((p) => p !== "clerk");
 var ERRANDS = ["vending", "newsstand", "mapboard", "bin", "mailbox", "bin"];
 var BUY_KINDS = ["store_counter", "cafe_counter"];
+var LINE = ["store_counter", "cafe_counter", "vending", "newsstand", "icecream", "lockers", "records_desk", "records_terminal", "laundry"];
 var USE_KINDS = ["vending", "newsstand", "mapboard", "fountain", "icecream", "bin", "mailbox", "lockers", "records_desk"];
 function dirOf(dx, dy) {
   const a = Math.atan2(dy, dx);
@@ -41019,6 +41826,8 @@ var Sim = class {
   power = null;
   tournament = null;
   acts = new ActivitySystem(this);
+  bodies = new Bodies(this);
+  pets = new Pets(this);
   event = null;
   onNotify = () => {
   };
@@ -41069,13 +41878,20 @@ var Sim = class {
         activity: null,
         onBike: false,
         vehicle: 0,
+        hue: 0,
         run: false,
         breath: RUN.stamina,
         job: false,
         aboard: false,
         boardedAt: 0,
         lap: 0,
-        ringing: false
+        ringing: false,
+        down: 0,
+        push: null,
+        nudge: null,
+        jam: 0,
+        slip: 0,
+        yieldAt: 0
       };
       if (!pid) e.brain = this.newBrain(clerks-- > 0 ? "clerk" : void 0);
       this.ents.push(e);
@@ -41224,7 +42040,7 @@ var Sim = class {
       case "buyStore":
         return at(p("store_counter"), A.shop, this.rnd(3, 5), { item: ITEM.bag });
       case "buyCafe":
-        return at(p("cafe_counter"), A.shop, this.rnd(3, 5), { item: ITEM.coffee, chain: this.r() < 0.6 ? 1 : 0 });
+        return at(p("cafe_counter"), A.shop, this.rnd(3, 5), { item: this.r() < 0.5 ? ITEM.coffee : this.pick(MENU).item, chain: this.r() < 0.6 ? 1 : 0 });
       case "cafeSit":
       case "terraceSit":
       case "benchPark":
@@ -41258,7 +42074,7 @@ var Sim = class {
       case "records":
         return at(p("records_desk"), this.r() < 0.6 ? A.shop : A.wait, this.rnd(5, 12));
       case "archive":
-        return at(p(this.r() < 0.4 ? "records_terminal" : "records_archive"), A.use, this.rnd(4, 11), { chain: this.r() < 0.5 ? 1 : 0 });
+        return at(p(this.r() < 0.4 ? "records_terminal" : "records_archive"), A.use, this.rnd(5, 13), { chain: this.r() < 0.52 ? 1 : 0 });
       case "fountain":
         return this.useAct(kind, p("fountain"));
       case "mapboard":
@@ -41315,6 +42131,8 @@ var Sim = class {
         return { kind, poi: st, target: { x: st.x, y: st.y }, anim: kind === "gym" ? A.lift : A.guard, dur: this.rnd(a0, a1) };
       }
       case "bike": {
+        const stray = this.acts.loose.filter((v) => this.now - v.at > 25e3 && Math.hypot(v.x - e.x, v.y - e.y) < 14).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
+        if (stray) return { kind, target: { x: stray.x, y: stray.y }, anim: A.bike, dur: 0, stage: 0, rack: -1, stray: stray.id };
         const opts = RACKS.map((r2, k2) => ({ r: r2, k: k2 })).filter((o) => this.acts.bikes[o.k] > 0).sort((a, b) => Math.hypot(a.r.standX - e.x, a.r.standY - e.y) - Math.hypot(b.r.standX - e.x, b.r.standY - e.y));
         if (!opts.length || Math.hypot(opts[0].r.standX - e.x, opts[0].r.standY - e.y) > 22) return null;
         const { r, k } = opts[0];
@@ -41377,11 +42195,8 @@ var Sim = class {
     const b = e.brain;
     if (e.seat && act.poi?.id !== e.seat.id) this.releaseSeat(e);
     if (e.activity && act.poi?.id !== e.activity.station?.id) this.acts.end(e);
-    if (e.onBike && act.kind !== "bike") {
-      const k = this.acts.rackNear(e.x, e.y, "space", 99, e.vehicle);
-      if (k >= 0) this.acts.park(e, k);
-      else this.acts.returnBike(e);
-    }
+    if (e.onBike && act.kind !== "bike") this.acts.leave(e);
+    for (const m of [this.seatTaken, this.acts.taken]) for (const [k, v] of m) if (v === e.id && k !== act.poi?.id) m.delete(k);
     b.act = act;
     b.lastKind = act.kind;
     const closedForMe = this.storeClosed && !inStore(e.x, e.y);
@@ -41399,7 +42214,7 @@ var Sim = class {
     if (warm) {
       const k = Math.floor(this.r() * path.length);
       const pt = path[Math.min(k, path.length - 1)];
-      if (canStand(pt.x, pt.y)) {
+      if (canStand(pt.x, pt.y) && !this.onRoad(pt.x, pt.y)) {
         e.x = pt.x;
         e.y = pt.y;
         b.pi = Math.min(k + 1, path.length);
@@ -41463,27 +42278,32 @@ var Sim = class {
     }
     if (act.kind === "bike") {
       if (act.stage === 0) {
-        if (!this.acts.mount(e, act.rack)) {
+        if (!(act.stray !== void 0 ? this.acts.take(e, act.stray) : this.acts.mount(e, act.rack))) {
           b.mode = "act";
           b.until = this.now + 900;
           e.anim = A.confused;
           b.act = { ...act, kind: "confused", dur: 0.9 };
           return;
         }
-        const route = this.bikeRoute(e, act.rack);
+        const home2 = act.stray !== void 0 ? RACKS.map((r, k) => ({ r, k })).filter((o) => VEH_OF[o.r.kind] === e.vehicle && this.acts.bikes[o.k] < o.r.cap).sort((a, b2) => Math.hypot(a.r.standX - e.x, a.r.standY - e.y) - Math.hypot(b2.r.standX - e.x, b2.r.standY - e.y))[0] : null;
+        const away = act.stray === void 0 && this.r() < 0.34 && this.acts.loose.length < 4 ? this.pick(poisOf(["plaza_spot", "park_spot", "street_spot", "bike_rack"])) : null;
+        const direct = home2 ? { x: home2.r.standX, y: home2.r.standY } : away, leg = direct && findPath(e.x, e.y, direct.x, direct.y, this.storeClosed);
+        const route = act.stray !== void 0 ? leg && home2 ? { path: leg, rack: home2.k } : null : leg ? { path: leg, rack: act.rack } : this.bikeRoute(e, act.rack);
         if (!route) {
-          this.acts.park(e, act.rack);
+          this.acts.leave(e);
           this.finish(e);
           return;
         }
         act.stage = 1;
         act.rack = route.rack;
+        act.dump = !!(leg && away);
         b.path = route.path;
         b.pi = 1;
         b.mode = "walk";
         return;
       }
-      if (!this.acts.park(e, act.rack)) {
+      if (act.dump) this.acts.leave(e);
+      else if (!this.acts.park(e, act.rack)) {
         const k = this.acts.rackNear(e.x, e.y, "space", 99, e.vehicle);
         if (k >= 0) {
           const p = findPath(e.x, e.y, RACKS[k].standX, RACKS[k].standY, this.storeClosed);
@@ -41495,7 +42315,7 @@ var Sim = class {
             return;
           }
         }
-        this.acts.returnBike(e);
+        this.acts.leave(e);
       }
       b.mode = "act";
       b.until = this.now + this.rnd(0.6, 1.4) * 1e3;
@@ -41524,6 +42344,7 @@ var Sim = class {
   }
   updateBrain(e, dt) {
     const b = e.brain;
+    if (e.down) return;
     driftNeeds(b.needs, dt, e.onBike ? "ride" : e.activity ? "sport" : e.anim === A.sit ? "sit" : e.anim === A.walk ? "walk" : "idle");
     if (b.mode === "walk" && !e.onBike && b.act?.kind !== "board" && this.incident(e, dt)) return;
     if (b.mode === "walk") {
@@ -41539,30 +42360,72 @@ var Sim = class {
       }
       const running = !e.onBike && (b.act?.run || b.act?.kind === "board" || this.rain && !e.umbrella && b.act?.kind === "shelter");
       const speed = e.onBike ? VEH_SPEED_NPC[e.vehicle] : running ? 2.75 : b.speed * (this.rain && !e.umbrella ? 1.25 : 1);
-      let step = speed * dt;
-      while (step > 0 && b.pi < b.path.length) {
-        const t = b.path[b.pi];
-        const dx = t.x - e.x, dy = t.y - e.y, d = Math.hypot(dx, dy);
-        if (d < 1e-4) {
-          b.pi++;
-          continue;
-        }
-        const s = Math.min(step, d);
-        if (!e.onBike && this.kerb(e.x, e.y, e.x + dx / d * 0.55, e.y + dy / d * 0.55) && !this.transit.clear(e.x + dx / d * 0.8, e.y + dy / d * 0.8)) {
-          b.waited = (b.waited ?? 0) + dt;
-          if (b.waited < 7) {
-            e.anim = A.idle;
-            e.dir = dirOf(dx, dy);
+      const end = b.path[b.path.length - 1], poi = b.act?.poi, hop = !!poi?.seat && !e.onBike, lastLeg = b.pi === b.path.length - 1;
+      if (lastLeg && !hop && !e.onBike && end) {
+        const d = Math.hypot(end.x - e.x, end.y - e.y), who = d < 2.4 ? this.bodies.at(end.x, end.y, 0.42, e) : void 0;
+        if (who && poi && LINE.includes(poi.kind)) {
+          const ahead = this.ents.filter((o) => o !== e && o.brain?.line && o.brain.act?.poi === poi && Math.hypot(o.x - end.x, o.y - end.y) < d).length;
+          if (d < 0.8 + ahead * 0.5) {
+            b.line = (b.line ?? 0) + dt;
+            e.anim = [A.idle, A.wait, A.phone][e.id % 3];
+            e.dir = dirOf(end.x - e.x, end.y - e.y);
+            if (b.line > 13 + e.id % 5 * 2) {
+              b.line = 0;
+              this.startNext(e);
+            }
             return;
           }
-        } else if (b.waited) b.waited = 0;
-        e.x += dx / d * s;
-        e.y += dy / d * s;
-        e.dir = dirOf(dx, dy);
-        step -= s;
-        if (s >= d - 1e-6) b.pi++;
+        } else if (who && d < 1.05) {
+          b.line = 0;
+          this.arrive(e);
+          return;
+        }
       }
-      e.anim = e.onBike ? A.bike : running ? A.run : A.walk;
+      b.line = 0;
+      const t = b.path[b.pi];
+      if (t) {
+        const d = Math.hypot(t.x - e.x, t.y - e.y) || 1, ux = (t.x - e.x) / d, uy = (t.y - e.y) / d;
+        if (this.kerb(e.x, e.y, e.x + ux * 0.55, e.y + uy * 0.55) && this.now > (b.bold ?? 0) && !this.transit.clear(e.x + ux * 0.8, e.y + uy * 0.8, ux, uy)) {
+          if (!b.waited && this.r() < 0.02) b.bold = this.now + 2500;
+          b.waited = (b.waited ?? 0) + dt;
+          if (b.waited < 9) {
+            e.anim = A.idle;
+            e.dir = dirOf(ux, uy);
+            return;
+          }
+        } else if (this.now > (b.bold ?? 0) && this.onRoad(e.x, e.y) && (b.waited ?? 0) < 4 && this.transit.coming(e.x, e.y, ux, uy)) {
+          b.waited = (b.waited ?? 0) + dt;
+          e.anim = A.idle;
+          e.dir = dirOf(ux, uy);
+          return;
+        } else if (b.waited) b.waited = Math.max(0, b.waited - dt * 3);
+      }
+      const ox = e.x, oy = e.y, slowed = e.onBike && this.bodies.people().some((o) => o !== e && Math.hypot(o.x - e.x, o.y - e.y) < 1.25 && (o.x - e.x) * Math.cos(e.dir * Math.PI / 4) + (o.y - e.y) * Math.sin(e.dir * Math.PI / 4) > 0.2);
+      const f2 = this.bodies.follow(e, b.path, b.pi, speed * (slowed ? 0.45 : 1) * dt, dt, hop, e.onBike ? 1.3 : void 0);
+      b.pi = f2.pi;
+      const moved = Math.hypot(e.x - ox, e.y - oy);
+      b.slow = moved < speed * dt * 0.25 ? (b.slow ?? 0) + dt : Math.max(0, (b.slow ?? 0) - dt * 2);
+      b.lost = f2.stuck ? (b.lost ?? 0) + dt : 0;
+      if (moved > speed * dt * 0.8 && (e.onBike || running)) this.bodies.hurry(e, e.x - ox, e.y - oy, speed * (slowed ? 0.55 : 1));
+      if (b.lost > 0.7 && end) {
+        b.lost = 0;
+        const p = findPath(e.x, e.y, end.x, end.y, this.storeClosed && !this.insideStore(e.x, e.y));
+        if (p) {
+          b.path = p;
+          b.pi = 1;
+        } else {
+          this.startNext(e);
+          return;
+        }
+      }
+      if (b.slow > 9) {
+        b.slow = 0;
+        if (e.onBike) this.acts.leave(e);
+        this.startNext(e);
+        return;
+      }
+      if (e.down) return;
+      e.anim = e.onBike ? A.bike : moved < 0.02 ? A.idle : running ? A.run : A.walk;
       if (b.pi >= b.path.length) this.arrive(e);
     } else if (b.mode === "pause") {
       if (this.now >= b.until) {
@@ -41642,35 +42505,65 @@ var Sim = class {
     return null;
   }
   // ---------------- Players ----------------
+  /** one step on foot for whoever is steered by the server (robots): around people, and with a look at the traffic first. False = there is no way through. */
+  steer(e, x, y, fast = false) {
+    if (e.down) return true;
+    const d = Math.hypot(x - e.x, y - e.y) || 1, ux = (x - e.x) / d, uy = (y - e.y) / d, wait = this.now - (this.waits.get(e.id) ?? this.now);
+    const hold = !fast && (this.kerb(e.x, e.y, e.x + ux * 0.55, e.y + uy * 0.55) ? !this.transit.clear(e.x + ux * 0.8, e.y + uy * 0.8, ux, uy) : this.onRoad(e.x, e.y) && this.transit.coming(e.x, e.y, ux, uy));
+    if (hold && wait < 8e3) {
+      if (!this.waits.has(e.id)) this.waits.set(e.id, this.now);
+      return true;
+    }
+    if (!hold) this.waits.delete(e.id);
+    e.run = fast;
+    const ox = e.x, oy = e.y, od = e.dir, m = this.bodies.step(e, x, y, (fast && e.breath > 0.2 ? RUN.speed : PLAYER_SPEED) * 0.1), nx = e.x, ny = e.y;
+    e.x = ox;
+    e.y = oy;
+    e.dir = od;
+    if (m < 1e-3) {
+      const o = this.bodies.at(e.x + ux * 0.3, e.y + uy * 0.3, 0.5, e);
+      e.jam += 0.1;
+      if (e.jam > 1) {
+        e.slip = this.now + 1100;
+        e.jam = 0;
+      }
+      this.bodies.push(e);
+      return !!o;
+    }
+    return this.playerMove(e, nx, ny, 0.1);
+  }
+  waits = /* @__PURE__ */ new Map();
   /** Validate and apply a client-reported position. Returns false if corrected. */
   topSpeed(e) {
     return this.acts.speedFor(e, e.run && !e.onBike && e.breath > -0.5 ? RUN.speed : PLAYER_SPEED);
   }
   /** `credit` = seconds of walking this step may use up */
   playerMove(e, x, y, credit) {
-    if (e.anim === A.arrested || e.removed || e.hidden) return false;
+    if (e.anim === A.arrested || e.removed || e.hidden || e.down) return false;
     const d = Math.hypot(x - e.x, y - e.y);
     const running = e.run && !e.onBike && e.breath > -0.5;
     const maxD = this.acts.speedFor(e, running ? RUN.speed : PLAYER_SPEED) * Math.max(0.05, credit) * 1.35 + 0.15;
-    if (!isFinite(x) || !isFinite(y) || d > maxD || !canStand(x, y) || this.closureBlocks(e.x, e.y, x, y)) return false;
+    if (!isFinite(x) || !isFinite(y) || d > maxD || !canStep(e.x, e.y, x, y, false, 0.155) || this.closureBlocks(e.x, e.y, x, y)) return false;
     if (d > 5e-3) {
       if (e.seat) this.releaseSeat(e);
       if (e.activity) this.acts.end(e);
-      e.dir = dirOf(x - e.x, y - e.y);
+      const vx = x - e.x, vy = y - e.y;
+      e.dir = dirOf(vx, vy);
       e.x = x;
       e.y = y;
       e.anim = e.onBike ? A.bike : running ? A.run : A.walk;
       e.lastMoveAt = this.now;
       e.animUntil = 0;
       e.job = false;
+      if (e.onBike || running) this.bodies.hurry(e, vx, vy, d / Math.max(0.05, credit) > 1.8 ? this.acts.speedFor(e, RUN.speed) : 0);
     }
     return true;
   }
   closureBlocks(ox, oy, nx, ny) {
     return closureBlocks(this.storeClosed, ox, oy, nx, ny);
   }
-  playerAction(e, type) {
-    if (e.anim === A.arrested || e.removed) return null;
+  playerAction(e, type, pick = -1) {
+    if (e.anim === A.arrested || e.removed || e.down) return null;
     if (e.aboard) {
       if (type !== "bell" && type !== "board") return null;
       if (this.transit.doorsOpen()) return this.transit.alight(e);
@@ -41683,7 +42576,7 @@ var Sim = class {
       if (e.seat) this.releaseSeat(e);
       if (e.activity) this.acts.end(e);
     };
-    if (e.onBike && type !== "activity") return "Park the bike at a rack first";
+    if (e.onBike && type !== "activity") this.acts.leave(e);
     switch (type) {
       case "activity":
         return this.playerActivity(e);
@@ -41696,6 +42589,14 @@ var Sim = class {
         stopSeat();
         e.anim = A.idle;
         e.animUntil = 0;
+        return null;
+      case "pet":
+        if (!this.pets.near(e.x, e.y)) return "It ran off";
+        stopSeat();
+        if (this.pets.pat(e)) {
+          e.anim = A.pet;
+          e.animUntil = this.now + 2600;
+        }
         return null;
       case "umbrella":
         e.umbrella = !e.umbrella;
@@ -41761,7 +42662,7 @@ var Sim = class {
         e.animUntil = this.now + 3e3;
         e.dir = p.dir;
         e.actions.push({ type: "buy", poi: p.kind, zone });
-        const item = p.kind === "cafe_counter" ? ITEM.coffee : ITEM.bag;
+        const item = p.kind === "cafe_counter" ? MENU[pick]?.item ?? ITEM.coffee : ITEM.bag;
         setTimeout(() => {
           if (e.anim === A.shop) {
             e.anim = A.idle;
@@ -41821,8 +42722,7 @@ var Sim = class {
     const zone = zoneAt(e.x, e.y);
     if (e.onBike) {
       const k = this.acts.rackNear(e.x, e.y, "space", void 0, e.vehicle);
-      if (k < 0) return this.acts.rackNear(e.x, e.y, "bike") >= 0 ? "This rack is full" : ["Ride to a bike rack to park", "Ride to the scooter stand to park", "Ride to the skate stand to park"][e.vehicle];
-      this.acts.park(e, k);
+      if (k < 0 || !this.acts.park(e, k)) this.acts.leave(e);
       return null;
     }
     if (e.activity?.id === "hoops") {
@@ -41856,12 +42756,17 @@ var Sim = class {
       this.acts.mount(e, rack);
       return null;
     }
+    const v = this.acts.looseNear(e.x, e.y);
+    if (v) {
+      this.acts.take(e, v.id);
+      return null;
+    }
     if (this.acts.rackNear(e.x, e.y, "space") >= 0) return "None left here";
     return "Nothing to do here";
   }
   setAutopilot(e, on) {
     if (e.activity) this.acts.end(e);
-    if (e.onBike) this.acts.returnBike(e);
+    if (e.onBike) this.acts.leave(e);
     e.autopilot = on;
     if (on) {
       e.brain = this.newBrain();
@@ -41903,7 +42808,10 @@ var Sim = class {
   arrest(e) {
     this.releaseSeat(e);
     this.acts.end(e);
-    this.acts.returnBike(e);
+    if (e.onBike) this.acts.leave(e);
+    e.down = 0;
+    e.push = null;
+    e.nudge = null;
     e.brain = null;
     e.anim = A.arrested;
     e.umbrella = false;
@@ -41934,10 +42842,19 @@ var Sim = class {
   cutCameras(cams, ms) {
     for (const c of cams) this.outage.set(c, this.now + ms);
   }
+  /** players somebody else moved: their own screens have to be told */
+  shoved = /* @__PURE__ */ new Set();
+  onRoad(x, y) {
+    const t = CITY.ground[Math.floor(y) * W2 + Math.floor(x)];
+    return t === "road" || t === "cross";
+  }
+  insideStore(x, y) {
+    return closureBlocks(true, 0.5, 0.5, x, y);
+  }
   /** about to step off the pavement */
   kerb(x, y, nx, ny) {
     const g2 = (a, b) => {
-      const t = CITY.ground[Math.floor(b) * W + Math.floor(a)];
+      const t = CITY.ground[Math.floor(b) * W2 + Math.floor(a)];
       return t === "road" || t === "cross";
     };
     return !g2(x, y) && g2(nx, ny);
@@ -41950,7 +42867,7 @@ var Sim = class {
   tapeAt = 0;
   loopCamera(cam, ms) {
     const c = CAMERAS[cam];
-    this.loops.set(cam, { until: this.now + ms, from: this.now, frames: this.tape.map((f2) => f2.filter((e) => Math.hypot(e[1] / 100 - c.x, e[2] / 100 - c.y) <= c.r)) });
+    this.loops.set(cam, { until: this.now + ms, from: this.now, frames: this.tape.map((f2) => f2.filter((e) => camCovers(c, e[1] / 100, e[2] / 100))) });
   }
   updateLoops(now) {
     for (const [c, l] of this.loops) if (now >= l.until) this.loops.delete(c);
@@ -41962,7 +42879,7 @@ var Sim = class {
   }
   /** sensors that see this spot live (a camera on a loop does not) */
   live(x, y) {
-    return CAMERAS.filter((c) => this.camOnline(c.id) && !this.loops.has(c.id) && Math.hypot(c.x - x, c.y - y) <= c.r);
+    return CAMERAS.filter((c) => this.camOnline(c.id) && !this.loops.has(c.id) && camCovers(c, x, y));
   }
   /** the umbrella hides the number from every eye on this person: under it, behind it, or too far off in the rain. Alias numbers change every time. */
   alias = /* @__PURE__ */ new Map();
@@ -42102,7 +43019,7 @@ var Sim = class {
         p.tx = p.hx + this.rnd(-3, 3);
         p.ty = p.hy + this.rnd(-3, 3);
       }
-      p.tx = Math.max(0.6, Math.min(W - 0.6, p.tx));
+      p.tx = Math.max(0.6, Math.min(W2 - 0.6, p.tx));
       p.ty = Math.max(0.6, Math.min(31.4, p.ty));
       return;
     }
@@ -42251,6 +43168,11 @@ var Sim = class {
         const going = (e.anim === A.walk || e.anim === A.run) && now - e.lastMoveAt <= 300;
         if ((e.anim === A.walk || e.anim === A.run) && !going) e.anim = A.idle;
         e.breath = e.anim === A.run ? e.breath - dt : Math.min(RUN.stamina, e.breath + dt * RUN.recover);
+        if (e.down) {
+          e.lastMoveAt = 0;
+          if (!e.autopilot) this.shoved.add(e.pid);
+          continue;
+        }
         if (e.onBike) e.anim = A.bike;
         if (e.animUntil && now > e.animUntil) {
           e.anim = A.idle;
@@ -42262,6 +43184,8 @@ var Sim = class {
     this.officer?.update(dt, now);
     for (const [c, t] of this.outage) if (now >= t) this.outage.delete(c);
     this.transit.update(dt, now);
+    this.bodies.update(dt, now);
+    this.pets.update(dt, now);
     this.updateLoops(now);
     this.updatePigeon(dt, now);
     this.air.update(dt);
@@ -42275,7 +43199,7 @@ var Sim = class {
     for (const n of this.ents) {
       if (n.removed || n.hidden) continue;
       if (filter && !filter(n)) continue;
-      e.push([n.id, Math.round(n.x * 100), Math.round(n.y * 100), n.dir, n.anim, n.item, (n.umbrella ? FLAG.umbrella : 0) | (n.anim === A.shoot && n.activity?.made ? FLAG.made : 0) | (n.onBike ? n.vehicle === 1 ? FLAG.scooter : n.vehicle === 2 ? FLAG.skate : 0 : 0)]);
+      e.push([n.id, Math.round(n.x * 100), Math.round(n.y * 100), n.dir, n.anim, n.item, (n.umbrella ? FLAG.umbrella : 0) | (n.anim === A.shoot && n.activity?.made ? FLAG.made : 0) | (n.onBike ? (n.vehicle === 1 ? FLAG.scooter : n.vehicle === 2 ? FLAG.skate : 0) | n.hue << 4 : 0)]);
     }
     return {
       t: this.now,
@@ -42288,6 +43212,8 @@ var Sim = class {
       rain: this.rain,
       cam: this.activeCam,
       bikes: [...this.acts.bikes],
+      left: this.acts.loose.length ? this.acts.loose.filter((v) => !filter || this.seenAt(v.x, v.y)).map((v) => [Math.round(v.x * 100), Math.round(v.y * 100), Math.round(v.a * 57.2958), v.veh, v.hue]) : void 0,
+      pets: this.pets.snap(filter ? (x, y) => this.seenAt(x, y) : void 0),
       ball: this.acts.court.loose ? [Math.round(this.acts.court.loose.x * 100), Math.round(this.acts.court.loose.y * 100)] : void 0,
       power: this.power || this.outage.size ? { off: !!this.power, camsOff: CAMERAS.map((c) => c.id).filter((id) => !this.camOnline(id)) } : void 0,
       off: this.officer?.snap(),
@@ -42311,8 +43237,7 @@ var Sim = class {
   }
   /** an online camera that covers this spot, or -1 */
   camAt(x, y) {
-    if (inArchive(x, y)) return -1;
-    for (const c of CAMERAS) if (this.camOnline(c.id) && !this.loops.has(c.id) && Math.hypot(c.x - x, c.y - y) <= c.r + 0.5) return c.id;
+    for (const c of CAMERAS) if (this.camOnline(c.id) && !this.loops.has(c.id) && camCovers(c, x, y, 0.5)) return c.id;
     return -1;
   }
   /** the archive walls hide what happens inside from the street */
@@ -42329,23 +43254,23 @@ var Sim = class {
     }
     if (now < t.nextFill) return;
     t.nextFill = now + 2500;
-    const free = this.ents.filter((o) => o.brain && !o.pid && !o.hidden && !o.removed && !o.activity && !o.onBike && o.anim !== A.arrested && o.brain.act?.kind !== "watch" && o.brain.act?.kind !== "board").sort((a, b) => Math.hypot(a.x - COURT.rim.x, a.y - COURT.rim.y) - Math.hypot(b.x - COURT.rim.x, b.y - COURT.rim.y));
+    const free2 = this.ents.filter((o) => o.brain && !o.pid && !o.hidden && !o.removed && !o.activity && !o.onBike && o.anim !== A.arrested && o.brain.act?.kind !== "watch" && o.brain.act?.kind !== "board").sort((a, b) => Math.hypot(a.x - COURT.rim.x, a.y - COURT.rim.y) - Math.hypot(b.x - COURT.rim.x, b.y - COURT.rim.y));
     const spot = this.acts.freeStation("hoop_spot");
-    if (spot && free.length) {
-      const e = free.shift();
+    if (spot && free2.length) {
+      const e = free2.shift();
       this.acts.reserve(spot, e);
       const [a0, a1] = ACTIVITIES.hoops.npcDur;
       this.assign(e, { kind: "hoops", poi: spot, target: { x: spot.x, y: spot.y }, anim: A.guard, dur: this.rnd(a0, a1) });
     }
     const fans = this.ents.filter((o) => o.brain?.act?.kind === "watch" && !o.hidden).length;
-    if (fans < 7 && free.length) {
-      const e = free[Math.floor(this.r() * Math.min(6, free.length))];
+    if (fans < 7 && free2.length) {
+      const e = free2[Math.floor(this.r() * Math.min(6, free2.length))];
       const a = this.courtFan();
       if (a) this.assign(e, a);
     }
   }
   static seenByCameras(e) {
-    for (const c of CAMERAS) if (Math.hypot(c.x - e.x, c.y - e.y) <= c.r + 0.5) return true;
+    for (const c of CAMERAS) if (camCovers(c, e.x, e.y, 0.5)) return true;
     return false;
   }
   pickFollowTarget() {
@@ -42689,7 +43614,7 @@ function makeOperation(S, id, lie) {
   };
   const N3 = (n) => String(n).padStart(2, "0");
   const mailbox = poisOf("mailbox")[0], lockers = poisOf("lockers")[0], term = poisOf("records_terminal")[0], desk = poisOf("records_desk")[0], store = poisOf("store_counter")[0], cafe = poisOf("cafe_counter")[0];
-  const dare = id === "leave" ? null : { id: pick(Object.keys(DARES)), failed: false };
+  const dare = id === "leave" ? null : { id: pick(Object.keys(DARES).filter((d) => d !== "unseen" || id !== "files")), failed: false };
   const base = { id, at: 0, done: false, back: 0, tripped: false, dare, bonus: false, t0: S.sim.now, marks: 0 };
   const drop = (kind, thing, from2) => {
     const bin = poi("bin", from2, 11), bench = poi(["bench_park", "bench_plaza"], from2, 9), st = standBy(bench);
@@ -42719,13 +43644,13 @@ function makeOperation(S, id, lie) {
         S.later(14e3, () => S.remember(a, desk, "Visitor card issued", "The front desk of City Records handed out a visitor card for the archive."));
       })
     ], 2);
-    const target = folders ? { label: "Photograph two folders in the archive", tip: "City Records, by the bus stop. The front door is on camera and full of people. The back door is a blind spot with a door sensor.", kind: "do", need: "card", count: 2, options: shelves.map((p, k) => opt("folder" + k, k ? "Photograph the folder on the back shelf" : "Photograph the folder by the wall", "Any order. The second one trips the cabinet alarm", at(p), 3.6, A.use, 0.85, (a) => {
+    const target = folders ? { label: "Photograph two folders in the archive", tip: "City Records, by the bus stop. There is a camera behind the partition too. Go in while the clerks are at it, or see to the camera first: its pole is outside, by the green house. The back door has a sensor.", kind: "do", need: "card", count: 2, options: shelves.map((p, k) => opt("folder" + k, k ? "Photograph the folder on the back shelf" : "Photograph the folder by the wall", "Any order. The second one trips the cabinet alarm", at(p), 3.6, A.use, 0.85, (a) => {
       if ((target.did?.length ?? 0) >= 1) {
         a.carry = { kind: "files", owner: a.pid };
         S.alarm(a, p, "Cabinet left open", "An archive cabinet at City Records was left open. Two folders are out of place.");
         S.crime(a, p, "Records photographed", 34);
       }
-    })) } : { label: "Copy the records in the archive", tip: "City Records, by the bus stop. The front door is on camera and full of people. The back door is a blind spot with a door sensor.", kind: "do", need: "card", options: [
+    })) } : { label: "Copy the records in the archive", tip: "City Records, by the bus stop. There is a camera behind the partition too. Go in while the clerks are at it, or see to the camera first: its pole is outside, by the green house. The back door has a sensor.", kind: "do", need: "card", options: [
       opt("copy", "Copy the records at the terminal", "You can stop and come back: the copy keeps its progress", at(term), 9, A.use, 1, (a) => {
         a.carry = { kind: "files", owner: a.pid };
         S.crime(a, term, "Records copied", 40);
@@ -42869,10 +43794,14 @@ var Officer = class {
   }
   sim;
   ev;
+  id = 0;
   x = 24.5;
   y = 12.6;
   dir = 2;
   anim = A.idle;
+  jam = 0;
+  slip = 0;
+  lost = 0;
   mode = "patrol";
   who = null;
   target = null;
@@ -43014,20 +43943,25 @@ var Officer = class {
     return true;
   }
   walk(dt, speed) {
-    let step = speed * this.pace * dt;
-    while (step > 0 && this.pi < this.path.length) {
-      const t = this.path[this.pi], dx = t.x - this.x, dy = t.y - this.y, d = Math.hypot(dx, dy);
-      if (d < 1e-4) {
-        this.pi++;
-        continue;
+    const n = speed * this.pace * dt, t = this.path[this.pi];
+    if (t && speed < 2 && !this.sim.onRoad(this.x, this.y)) {
+      const d = Math.hypot(t.x - this.x, t.y - this.y) || 1, ux = (t.x - this.x) / d, uy = (t.y - this.y) / d;
+      if (this.sim.onRoad(this.x + ux * 0.55, this.y + uy * 0.55) && !this.sim.transit.clear(this.x + ux * 0.8, this.y + uy * 0.8, ux, uy)) {
+        this.anim = A.idle;
+        this.face(t.x, t.y);
+        return false;
       }
-      const s = Math.min(step, d);
-      this.x += dx / d * s;
-      this.y += dy / d * s;
-      this.face(t.x, t.y);
-      step -= s;
-      if (s >= d - 1e-6) this.pi++;
     }
+    const f2 = this.sim.bodies.follow(this, this.path, this.pi, n, dt);
+    this.pi = f2.pi;
+    if (f2.stuck) {
+      this.lost += dt;
+      if (this.lost > 0.5) {
+        this.lost = 0;
+        const e = this.path[this.path.length - 1];
+        if (!e || !this.route(e)) this.pi = this.path.length;
+      }
+    } else this.lost = 0;
     const there = this.pi >= this.path.length;
     this.anim = there ? A.idle : speed > 2 ? A.run : A.walk;
     return there;
@@ -43133,7 +44067,7 @@ var Officer = class {
   nextBeat() {
     if (this.area) for (let k = 0; k < 20; k++) {
       const p = { x: this.area.x + this.sim.rnd(-5, 5), y: this.area.y + this.sim.rnd(-5, 5) };
-      if (p.x > 0 && p.y > 0 && p.x < W && p.y < 32 && canStand(p.x, p.y) && !["road", "cross"].includes(CITY.ground[Math.floor(p.y) * W + Math.floor(p.x)])) return p;
+      if (p.x > 0 && p.y > 0 && p.x < W2 && p.y < 32 && canStand(p.x, p.y) && !["road", "cross"].includes(CITY.ground[Math.floor(p.y) * W2 + Math.floor(p.x)])) return p;
     }
     this.beat = (this.beat + (this.sim.r() < 0.72 ? 1 : this.sim.r() < 0.5 ? 2 : BEAT.length - 1)) % BEAT.length;
     return BEAT[this.beat];
@@ -43247,7 +44181,7 @@ var Officer = class {
     }
     for (let k = 0; k < 40 && left.length < 3; k++) {
       const a = this.sim.rnd(0, 6.283), d = this.sim.rnd(2.5, 6), p = { x: l.x + Math.cos(a) * d, y: l.y + Math.sin(a) * d };
-      if (p.x > 0.5 && p.y > 0.5 && p.x < W - 0.5 && p.y < 31.5 && canStand(p.x, p.y) && !inStore(p.x, p.y) && (!inOffice(p.x, p.y) || k > 25) && left.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 2.5) && findPath(this.x, this.y, p.x, p.y, false)) left.push(p);
+      if (p.x > 0.5 && p.y > 0.5 && p.x < W2 - 0.5 && p.y < 31.5 && canStand(p.x, p.y) && !inStore(p.x, p.y) && (!inOffice(p.x, p.y) || k > 25) && left.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 2.5) && findPath(this.x, this.y, p.x, p.y, false)) left.push(p);
     }
     this.hunt = { id, warrant, left, until: this.sim.now + 15e3, look: 0 };
     this.mode = "search";
@@ -43382,6 +44316,8 @@ var Agent = class {
   /** stones in the pocket */
   stones = STONE.each;
   stoneAt = 0;
+  /** times the officer asked them something */
+  stops = 0;
   camAt = 0;
   tipAt = 0;
   tips = [];
@@ -43410,7 +44346,7 @@ var STORY = {
   shadow1: "took a secret picture",
   shadow2: "sent the picture"
 };
-var GOOD_POSES = /* @__PURE__ */ new Set([A.sit, A.shop, A.talk, A.lift, A.dribble, A.shoot, A.guard, A.watch, A.wave]);
+var GOOD_POSES = /* @__PURE__ */ new Set([A.sit, A.shop, A.talk, A.lift, A.dribble, A.shoot, A.guard, A.watch, A.wave, A.pet]);
 var near2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 var OpsSystem = class {
   constructor(sim, hooks) {
@@ -43505,8 +44441,8 @@ var OpsSystem = class {
   }
   // ====================================================== operations ======================================================
   add(pid, ent, not, force) {
-    const taken = [...this.agents.values()].filter((a2) => a2.pid !== pid).map((a2) => a2.op.id), l = OPS.filter((k) => k !== not), free = l.filter((k) => !taken.includes(k));
-    const op = makeOperation(this, force ?? this.pick(free.length ? free : l));
+    const taken = [...this.agents.values()].filter((a2) => a2.pid !== pid).map((a2) => a2.op.id), l = OPS.filter((k) => k !== not), free2 = l.filter((k) => !taken.includes(k));
+    const op = makeOperation(this, force ?? this.pick(free2.length ? free2 : l));
     const a = this.agents.get(pid);
     if (a) {
       a.op = op;
@@ -43555,6 +44491,16 @@ var OpsSystem = class {
   }
   /** seconds between the last job and the way out */
   lieLow = 28;
+  /** training: the officer only bothers people when the lesson says so */
+  lesson = false;
+  /** the more infiltrators, the thinner one officer is spread: the police side grows with them */
+  crowd(n, len) {
+    const k = Math.min(4, Math.max(0, n - 1));
+    this.eyes = 1 + 0.15 * k;
+    this.officer.pace = 1 + 0.07 * k;
+    this.officer.quick = 1 - 0.2 * k;
+    this.lieLow = LIE_LOW[len] + 10 * k;
+  }
   /** the job is done and every way out is open */
   mayLeave(a) {
     return !!a && a.op.id === "leave" && a.op.at === a.op.stages.length - 1;
@@ -43642,7 +44588,8 @@ var OpsSystem = class {
     if (!a) return "Nothing to do here";
     if (!this.hooks.live()) return "Not now: operations are on hold.";
     const e = a.ent;
-    if (e.onBike) return "Park first.";
+    if (e.onBike) this.sim.acts.leave(e);
+    if (e.down) return "Get up first.";
     if (e.aboard) return "Not on the bus.";
     if (a.job) {
       this.stop(a);
@@ -43715,6 +44662,30 @@ var OpsSystem = class {
       this.tellPlayer(a, `A rival left the ${CONTRABAND[d.kind]} here, and it is exactly what you need.`, "objective");
     } else this.tellPlayer(a, `You made the ${CONTRABAND[d.kind]} of a rival disappear.`, "objective");
     return true;
+  }
+  /** thrown over by a car: the job stops, and whatever they carried lies in the street for anybody to see */
+  fallen(e, how) {
+    const a = this.agentOf(e.id), who = !e.pid || e.autopilot ? null : e.pid;
+    if (a?.job) this.stop(a);
+    if (a?.carry && a.carry.kind !== "card") {
+      const c = a.carry;
+      this.sim.drops.push({ x: e.x, y: e.y, kind: c.kind, pid: c.owner, hidden: false });
+      a.carry = null;
+      e.item = 0;
+      this.hooks.player(a.pid, "notice", { text: `You dropped the ${CONTRABAND[c.kind]} when you fell!`, kind: "watched" });
+    } else if (who) this.hooks.player(who, "notice", { text: how === "bike" ? "You crashed! Watch where you ride." : "You were run over! Look before you cross.", kind: "watched" });
+    if (how !== "bike") {
+      this.officer.say(`Accident at the ${ZONE_NAME[zoneAt(e.x, e.y)]}: a pedestrian was hit. They are getting up.`);
+      this.sim.gather(e.x, e.y, 7, 4, 5);
+    }
+  }
+  /** ran into somebody: people remember that */
+  bumped(e) {
+    const a = this.agentOf(e.id);
+    if (a) {
+      a.heat = Math.min(100, a.heat + 6);
+      this.hooks.player(a.pid, "notice", { text: "You ran into somebody. People are looking.", kind: "watched" });
+    }
   }
   /** put the thing down. Next to a bin it goes inside, where somebody has to search for it. */
   ditch(pid) {
@@ -44102,7 +45073,10 @@ var OpsSystem = class {
     this.asked = { id, q, choice: null, loiter, trail };
     if (e.pid && !e.autopilot) {
       const a = this.agentOf(id);
-      if (a) a.stopUntil = this.officer.until;
+      if (a) {
+        a.stopUntil = this.officer.until;
+        a.stops++;
+      }
       this.hooks.player(e.pid, "stopped", { ms: OFFICER.askMs, ask: q.ask, answers: q.answers.map((x) => ({ say: x.say, truth: x.truth })) });
       return OFFICER.askMs;
     }
@@ -44153,7 +45127,7 @@ var OpsSystem = class {
       if (e.pid && !e.autopilot) this.hooks.player(e.pid, "released", r);
     }, bad = out === "silent" || out === "contradicted";
     if (a) a.heat = Math.max(0, Math.min(100, a.heat + (out === "silent" ? 30 : out === "contradicted" ? 25 : out === "unknown" ? 5 : -4)));
-    if (bad) this.officer.tail(id, OFFICER.tailMs);
+    if (bad && !this.lesson) this.officer.tail(id, OFFICER.tailMs);
     if (a?.carry?.kind === "card" || !a && !mule && e.brain?.persona === "clerk") {
       tell({ found: false, card: true, out });
       if (a) a.heat = Math.min(100, a.heat + 10);
@@ -44304,7 +45278,7 @@ var OpsSystem = class {
       else this.idle.set(e.id, { x: e.x, y: e.y, s: 0 });
     }
     const o = this.officer;
-    if (o.mode !== "patrol" || now < this.loiterAt || now < o.readyAt) return;
+    if (this.lesson || o.mode !== "patrol" || now < this.loiterAt || now < o.readyAt) return;
     const l = this.sim.ents.filter((e) => (this.idle.get(e.id)?.s ?? 0) >= 9 && o.sees(e) && this.sim.sameRoom(o.x, o.y, e.x, e.y) && now - (this.botheredAt.get(e.id) ?? -1e9) > 45e3).sort((a, b) => this.idle.get(b.id).s - this.idle.get(a.id).s)[0];
     if (l && !o.chase(l.id)) {
       this.loiterer = l.id;
@@ -44347,7 +45321,7 @@ var OpsSystem = class {
         const n = j.opt.noise;
         h += 1.5 * n;
         if (cam) {
-          h += 3 * n;
+          h += (inArchive(e.x, e.y) ? 1 : 3) * n;
           up.push("Working on camera");
         } else if (fly || bird) {
           h += 3 * n;
@@ -44374,7 +45348,7 @@ var OpsSystem = class {
     }
     const calm = GOOD_POSES.has(e.anim) && !a.job, standing = e.anim === A.idle && !a.job;
     const held = this.officer.mode === "check" && this.officer.who === e.id;
-    a.still = standing && !held ? a.still + dt : 0;
+    a.still = standing && !held ? a.still + dt * (poisOf(["cafe_counter", "store_counter"]).some((c) => near2(c, e) < 1.3) ? 0.3 : 1) : 0;
     if (e.anim === A.run && a.seen) {
       h += 5;
       up.push("Running where people can see");
@@ -44656,6 +45630,496 @@ function pickCondition(r) {
   return "calm";
 }
 
+// server/coach.ts
+var outdoors2 = (p) => !inStore(p.x, p.y) && !inOffice(p.x, p.y);
+var Coach = class {
+  constructor(side, sim, ops, pid, me, robots, emit) {
+    this.side = side;
+    this.sim = sim;
+    this.ops = ops;
+    this.pid = pid;
+    this.me = me;
+    this.robots = robots;
+    this.emit = emit;
+    ops.lesson = side === "infiltrator";
+    this.steps = side === "infiltrator" ? this.infiltrator() : this.detective();
+    this.next();
+  }
+  side;
+  sim;
+  ops;
+  pid;
+  me;
+  robots;
+  emit;
+  i = -1;
+  steps;
+  t0 = 0;
+  notes = [];
+  sent = "";
+  note(k, v) {
+    this.notes.push({ k, v });
+  }
+  /** the robots wait for the lesson to reach them */
+  holds() {
+    return this.side === "detective" && this.i < 2;
+  }
+  /** nobody leaves town before the last lesson */
+  stays(pid) {
+    return this.side === "detective" && this.i < this.steps.length - 1 && this.ops.agents.get(pid)?.op.id === "leave";
+  }
+  next() {
+    this.i++;
+    this.t0 = this.sim.now;
+    this.notes = [];
+    const s = this.steps[this.i];
+    if (!s) {
+      this.i = this.steps.length;
+      this.emit(null);
+      return;
+    }
+    s.on?.();
+    this.send();
+  }
+  view() {
+    const s = this.steps[this.i];
+    return s ? { i: this.i, n: this.steps.length, title: s.title, text: s.text, ...s.touch ? { touch: s.touch } : {}, at: s.at?.() ?? null, ...s.hint ? { hint: s.hint() } : {}, ...this.side === "infiltrator" && this.i < 3 ? { quiet: true } : {} } : null;
+  }
+  send() {
+    const v = this.view(), k = JSON.stringify(v);
+    if (k !== this.sent) {
+      this.sent = k;
+      this.emit(v);
+    }
+  }
+  update() {
+    const s = this.steps[this.i];
+    if (!s) return;
+    if (s.ok()) this.next();
+    else this.send();
+  }
+  secs() {
+    return (this.sim.now - this.t0) / 1e3;
+  }
+  saw(k, f2 = () => true) {
+    return this.notes.some((n) => n.k === k && f2(n.v));
+  }
+  infiltrator() {
+    const me = this.me, { sim, ops } = this, a = () => ops.agents.get(this.pid);
+    let from2 = { x: me.x, y: me.y }, walked = 0, flown = false;
+    const bench = () => {
+      const l = poisOf(["bench_park", "bench_plaza", "cafe_terrace"]).filter((q) => !sim.ents.some((e) => e.seat?.id === q.id)).sort((p, q) => Math.hypot(p.x - me.x, p.y - me.y) - Math.hypot(q.x - me.x, q.y - me.y))[0];
+      return l ? { x: l.x, y: l.y } : null;
+    };
+    let seat = null;
+    return [
+      { id: "walk", title: "This is you", text: "You are the one with the gold ring. Nobody else can see it. Take a walk: WASD, the arrow keys or a click.", touch: "You are the one with the gold ring. Nobody else can see it. Take a walk: press anywhere on the left and push with your thumb.", ok: () => {
+        walked += Math.hypot(me.x - from2.x, me.y - from2.y);
+        from2 = { x: me.x, y: me.y };
+        return walked > 6;
+      } },
+      { id: "calm", title: "Be boring", text: "Ordinary people sit, shop and look at their phones. Go to the marked bench and press the big button to sit down.", on: () => {
+        seat = bench();
+      }, at: () => seat, ok: () => me.anim === A.sit || me.actions.some((q) => ["sit", "buy", "talk"].includes(q.type)) },
+      { id: "ask", title: "The officer", text: "The officer is coming to ask you something. Stay where you are and pick an answer. A lie the cameras can check looks worse than the truth.", ok: () => {
+        const o = ops.officer;
+        if (this.saw("answer")) return true;
+        if (o.who !== me.id && this.secs() > 1 && Math.floor(this.secs() * 10) % 10 === 0) this.fetch(me);
+        return this.secs() > 75;
+      } },
+      { id: "job", title: "The secret job", text: "Now to work. Follow the red marker to the first step of your operation and press the big button there. If somebody comes by, just stop: you can go on later.", ok: () => a().op.at >= 1 || a().done > 0 },
+      { id: "heat", title: "Your exposure", text: "The bar with the eye says how much you stand out. Working, running and standing around push it up. Sitting, shopping and chatting bring it down. Do something ordinary until it is low.", on: () => {
+        a().heat = Math.max(a().heat, HEAT.warm + 8);
+      }, ok: () => this.secs() > 4 && a().heat < 14 },
+      { id: "drone", title: "The drone", text: "You can hear it before you see it. Whatever is inside the blue ring gets recorded. Throw stones at it (H), or get under a roof.", touch: "You can hear it before you see it. Whatever is inside the blue ring gets recorded. Throw stones at it with the stone button, or get under a roof.", on: () => {
+        flown = !sim.air.launch(Math.min(38, me.x + 7), Math.max(2, me.y - 6));
+      }, ok: () => {
+        const d = sim.drone;
+        if (!flown) return true;
+        if (!d) return true;
+        const t = this.secs();
+        sim.air.steer(me.x + Math.cos(t * 0.5) * 1.6, me.y + Math.sin(t * 0.5) * 1.6, 0);
+        if (t > 6 && !outdoors2({ x: me.x, y: me.y }) || t > 50) {
+          sim.air.recall();
+          return true;
+        }
+        return false;
+      } },
+      { id: "hand", title: "Finish it", text: "Hand the parcel over: there are two ways, choose one. Then get some distance and be nobody again.", ok: () => a().done > 0 },
+      { id: "out", title: "Get out", text: "The job alone does not win: you have to leave. On foot, by taxi or on the bus, all of them are marked. In a real match the detective will be waiting.", ok: () => false }
+    ];
+  }
+  /** the officer walks up to the trainee, wherever they are */
+  fetch(me) {
+    const o = this.ops.officer;
+    if (this.ops.order({ cmd: "check", id: me.id }) && o.mode !== "chase") o.goto(me.x, me.y);
+  }
+  detective() {
+    const { sim, ops } = this;
+    const cams = /* @__PURE__ */ new Set();
+    let up = 0, who;
+    const clue = (f2) => this.saw("clue", (v) => f2(v));
+    return [
+      { id: "cams", title: "Your eyes", text: "You see the city through its cameras, and only through them. Switch to another camera, twice.", ok: () => {
+        for (const n of this.notes) if (n.k === "cam") cams.add(n.v);
+        return cams.size >= 3 || cams.size >= 2 && this.secs() > 12;
+      } },
+      { id: "send", title: "Your legs", text: "The officer in the street does what you say. Tap a place on the picture and send them there.", ok: () => this.saw("order", (v) => ["goto", "guard", "area"].includes(v)) },
+      { id: "clue", title: "Something is going on", text: "A robot infiltrator is at work right now. Wait for an alarm or a sensor. Clues say where and when, never who.", ok: () => clue((c) => ["alarm", "camera", "sensor", "evidence", "witness", "tip"].includes(c.kind) && c.x > 0) || this.secs() > 150 },
+      { id: "scene", title: "Look for evidence", text: "Open the clue and send the officer to that place. They look for things left behind and talk to witnesses, who describe clothes.", ok: () => clue((c) => !!c.traits?.length || ["evidence", "witness"].includes(c.kind)) || this.secs() > 120 },
+      { id: "ask", title: "Ask questions", text: "Tap a person who fits the description, or anybody who looks odd, and have the officer question them. The answer lands in your case file.", ok: () => clue((c) => c.kind === "check") || this.secs() > 120 },
+      { id: "drone", title: "The drone and the pigeon", text: "Launch the drone: you fly it, and everything it sees is recorded for the case file. One battery per match. The pigeon goes where you send it and looks for people with something to hide.", ok: () => {
+        if (sim.drone) up ||= sim.now;
+        return up > 0 && (!sim.drone || sim.now - up > 14e3) || this.secs() > 90;
+      } },
+      { id: "warrant", title: "The warrant", text: "Sure about somebody? Tap them and sign a warrant. The officer still has to catch them. In this lesson only, you get a hint about one of them:", hint: () => {
+        const l = this.robots();
+        if (!who || !l.includes(who)) who = l[0];
+        return who ? [exactTop(who.app).text, ...traitsOf(who.app).filter((t) => t.kind !== "top").map((t) => t.text)].slice(0, 3) : [];
+      }, ok: () => this.saw("arrest", (v) => v === true) }
+    ];
+  }
+};
+
+// server/bots.ts
+var BOT_NAMES = ["Bipe", "Fa\xEDsca", "Parafuso", "Lata", "Mola", "Turbo", "Pixel", "Chip", "Tuque", "Zunido", "Plugue", "Antena"];
+var HAND = { easy: { care: 0.35, tricks: 0.08, slip: 0.45, rest: 1.5, rush: 62, stone: 0.02 }, normal: { care: 0.8, tricks: 0.25, slip: 0, rest: 1, rush: 50, stone: 0.05 }, hard: { care: 0.95, tricks: 0.45, slip: 0, rest: 0.8, rush: 42, stone: 0.1 } };
+var InfiltratorBot = class {
+  constructor(sim, ops, pid, me, r, level = "normal") {
+    this.sim = sim;
+    this.ops = ops;
+    this.pid = pid;
+    this.me = me;
+    this.r = r;
+    this.level = level;
+    this.run = this.play();
+  }
+  sim;
+  ops;
+  pid;
+  me;
+  r;
+  level;
+  plan = [];
+  tricks = 0;
+  over = false;
+  stopped = 0;
+  run;
+  /** a tenth of a second */
+  step() {
+    if (!this.over && !this.me.removed) this.run.next();
+  }
+  /** the officer asks a question */
+  asked(q) {
+    this.stopped = this.sim.now + 3e3;
+    const risky = q.answers.find((z) => z.truth).say.includes("Records"), wrong = this.r() < HAND[this.level].slip, i = wrong ? Math.floor(this.r() * q.answers.length) : q.answers.findIndex((z) => z.truth !== risky);
+    this.sim.later(1500 + this.r() * 3e3, () => {
+      if (!this.over) this.ops.answer(this.pid, i);
+    });
+  }
+  *play() {
+    const { sim, ops, me, r } = this, p = this.pid, a = ops.agents.get(p), o = ops.officer, H4 = HAND[this.level], over = () => this.over, dist2 = (q) => Math.hypot(q.x - me.x, q.y - me.y);
+    this.plan.push(a.op.id);
+    const hunted = () => o.mode === "arrest" && o.who === me.id && o.dist(me.x, me.y) < 10;
+    const ring = (z) => {
+      for (let k = 0; k < 16; k++) {
+        const x = z.x + Math.cos(k / 16 * 6.283) * 0.7, y = z.y + Math.sin(k / 16 * 6.283) * 0.7;
+        if (canStand(x, y) && findPath(me.x, me.y, x, y)) return { x, y };
+      }
+      return null;
+    };
+    function* wait(s, until = () => false) {
+      for (let k = 0; k < s * 10 && !over() && !until(); k++) yield;
+    }
+    const go = function* (x, y, stop, fast = false) {
+      const path = findPath(me.x, me.y, x, y, sim.storeClosed);
+      if (!path) {
+        yield;
+        return;
+      }
+      let bx = me.x, by = me.y, bk = 0;
+      for (const [k, q] of path.entries()) if (k) while (dist2(q) > (k < path.length - 1 ? 0.17 : 0.05)) {
+        if (sim.now < this.stopped && !fast) {
+          yield;
+          if (over()) return;
+          continue;
+        }
+        if (!sim.steer(me, q.x, q.y, fast)) {
+          yield;
+          return;
+        }
+        if (Math.hypot(me.x - bx, me.y - by) > 0.1) {
+          bx = me.x;
+          by = me.y;
+          bk = 0;
+        } else if (++bk > 90) return;
+        yield;
+        if (over() || stop()) return;
+      }
+    }.bind(this);
+    function* relax(s, until) {
+      const seat = poisOf(["bench_park", "bench_plaza", "cafe_terrace", "bus_seat"]).filter((q) => dist2(q) > 8.5 && !sim.ents.some((e) => e.seat?.id === q.id)).sort((q, w) => dist2(q) - dist2(w))[0];
+      if (!seat) {
+        yield;
+        return;
+      }
+      let st = null;
+      for (let k = 0; k < 16 && !st; k++) {
+        const x = seat.x + Math.cos(k / 16 * 6.283) * 0.8, y = seat.y + Math.sin(k / 16 * 6.283) * 0.8;
+        if (canStand(x, y) && findPath(me.x, me.y, x, y)) st = { x, y };
+      }
+      if (!st) {
+        yield;
+        return;
+      }
+      yield* go(st.x, st.y, () => until() || hunted());
+      if (hunted()) return;
+      sim.playerAction(me, "sit");
+      yield* wait(s, () => until() || o.who === me.id);
+    }
+    const brave = r() < 0.5;
+    let way = "";
+    yield* relax((3 + r() * 8) * H4.rest, () => false);
+    while (!over()) {
+      if (hunted()) {
+        const far = poisOf(["park_spot", "bench_plaza", "bus_seat"]).sort((q2, w) => Math.hypot(w.x - o.x, w.y - o.y) - Math.hypot(q2.x - o.x, q2.y - o.y))[Math.floor(r() * 4)];
+        yield* go(far.x, far.y, () => o.who !== me.id, true);
+        continue;
+      }
+      const v = ops.view(p), s = v.stages[v.at], real = a.op.stages[a.op.at], chased = o.who === me.id && o.dist(me.x, me.y) <= 9;
+      if (chased && a.carry && a.carry.kind !== "card" && !brave) {
+        if (ops.pass(p)) ops.ditch(p);
+      }
+      if (r() < H4.stone && ops.cover(p)?.drone?.on && ops.cover(p)?.stone?.ok && o.dist(me.x, me.y) > 7) {
+        if (!ops.stone(p)) yield* wait(1.2);
+      }
+      if (v.done || !s) {
+        yield* relax(12, () => !ops.view(p).done);
+        continue;
+      }
+      if (v.id !== "leave" && (a.heat > H4.rush || a.comp)) {
+        yield* relax(12 * H4.rest, () => a.heat < 30);
+        continue;
+      }
+      if (v.id === "leave" && s.options.length) {
+        if (me.aboard) {
+          yield;
+          continue;
+        }
+        const list = s.options, q2 = list.find((z) => z.id === way) ?? (way = (list.find((z) => z.id === "bus" && r() < 0.35) ?? list[Math.floor(r() * list.length)]).id, list.find((z) => z.id === way));
+        if (dist2(q2) > 1.05) {
+          yield* go(q2.x, q2.y, hunted);
+          if (dist2(q2) > 1.1) {
+            if (r() < 0.2) way = "";
+            yield;
+          }
+          continue;
+        }
+        if (!a.job) {
+          const no = ops.operate(p);
+          if (no?.includes("officer")) way = "";
+        }
+        yield* wait(1, hunted);
+        continue;
+      }
+      if (real?.kind === "hush") {
+        const q2 = s.options[Math.floor(r() * s.options.length)];
+        if (q2) yield* go(q2.x, q2.y, () => false);
+        sim.playerAction(me, "phone");
+        yield* wait(9, () => a.op.stages[a.op.at]?.kind !== "hush");
+        continue;
+      }
+      if (real?.kind === "shadow") {
+        const q2 = s.options[0];
+        if (dist2(q2) > 4.5) yield* go(q2.x, q2.y, () => {
+          const z = ops.view(p).stages[v.at]?.options[0];
+          return !z || dist2(z) < 3.8;
+        });
+        else if (dist2(q2) < 2.2) {
+          for (let k = 0; k < 12; k++) {
+            const w = r() * 6.28, x = q2.x + Math.cos(w) * 3.4, y = q2.y + Math.sin(w) * 3.4;
+            if (canStand(x, y) && findPath(me.x, me.y, x, y)) {
+              yield* go(x, y, () => false);
+              break;
+            }
+          }
+          yield;
+        } else yield;
+        continue;
+      }
+      if (!s.options.length) {
+        yield* relax(20, () => a.op.stages[a.op.at]?.kind !== "escape");
+        continue;
+      }
+      if (v.stash && !v.carrying) {
+        yield* go(v.stash.x, v.stash.y, () => false);
+        ops.operate(p);
+        yield* wait(1);
+        continue;
+      }
+      const open = s.options.filter((z) => !z.done), q = open[Math.floor(r() * open.length)];
+      if (!q) {
+        yield;
+        continue;
+      }
+      this.plan.push(q.id);
+      if (v.at === 1 && r() < H4.tricks) {
+        const c = CAMERAS.filter((z) => dist2(z.pole) < 12 && sim.camOnline(z.id)).sort((z, w) => +camCovers(w, q.x, q.y) - +camCovers(z, q.x, q.y))[0], at = c && ring(c.pole);
+        if (at) {
+          yield* go(at.x, at.y, () => false);
+          if (!ops.camera(p, r() < 0.5 ? "cut" : "loop")) {
+            this.tricks++;
+            yield* wait(8, () => !a.job);
+          }
+        }
+      }
+      const cur = () => {
+        const w = ops.view(p);
+        return w.at === v.at && !w.done ? w.stages[v.at].options.find((z) => z.id === q.id && !z.done) : void 0;
+      };
+      for (let k = 0; k < 40 && !over() && !hunted(); k++) {
+        const w = cur();
+        if (!w || dist2(w) < 1.05) break;
+        yield* go(w.x, w.y, () => {
+          const z = cur();
+          return !z || dist2(z) < 1 || hunted();
+        });
+      }
+      if (over() || hunted()) continue;
+      if (o.dist(me.x, me.y) < 5 && r() < H4.care) {
+        yield* wait(4);
+        continue;
+      }
+      yield* wait((0.5 + r() * 2.5) * H4.rest);
+      if (!a.job && cur()) ops.operate(p);
+      yield* wait(13, () => !a.job);
+      yield;
+    }
+  }
+};
+var DESK = {
+  easy: { react: 0.5, delay: 6e3, near: 0.5, read: 0.5, sign: 4.4, check: 2.6, guard: 0.03, air: 0.3 },
+  normal: { react: 0.65, delay: 4e3, near: 0.7, read: 0.75, sign: 4, check: 2.2, guard: 0.06, air: 0.6 },
+  hard: { react: 1, delay: 1500, near: 1.2, read: 1, sign: 3.4, check: 1.6, guard: 0.12, air: 1 }
+};
+var DetectiveBot = class {
+  constructor(sim, ops, hands, r, level = "normal") {
+    this.sim = sim;
+    this.ops = ops;
+    this.hands = hands;
+    this.r = r;
+    this.level = level;
+  }
+  sim;
+  ops;
+  hands;
+  r;
+  level;
+  checks = 0;
+  fresh = [];
+  todo = null;
+  exits = 0;
+  cleared = /* @__PURE__ */ new Set();
+  next = 0;
+  fly = null;
+  camAt = 0;
+  // clues that belong together make a case; somebody is as suspicious as their two strongest cases, plus what was found on them directly
+  cases = [];
+  direct = /* @__PURE__ */ new Map();
+  cur = this.direct;
+  clue(c) {
+    this.fresh.push(c);
+  }
+  /** an arrest is over, one way or the other */
+  settled(id) {
+    this.cleared.add(id);
+  }
+  add(id, v) {
+    this.cur.set(id, (this.cur.get(id) ?? 0) + v);
+  }
+  suspicion(id) {
+    const l = this.cases.map((c) => c.sc.get(id) ?? 0).sort((p, q) => q - p);
+    return (l[0] ?? 0) + Math.max(0, l[1] ?? 0) * 0.7 + (this.direct.get(id) ?? 0);
+  }
+  visible(e) {
+    return !e.hidden && !e.removed && (this.sim.seenOnline(e) && !this.sim.veiled(e) || this.ops.officer.sees(e));
+  }
+  step() {
+    const now = this.sim.now;
+    this.steer(now);
+    if (now >= this.next) {
+      this.next = now + 1e3;
+      this.think(now);
+    }
+  }
+  steer(now) {
+    const f2 = this.fly, d = this.sim.drone;
+    if (!f2) return;
+    if (!d) {
+      this.fly = null;
+      return;
+    }
+    if (now > f2.until) {
+      this.sim.air.recall();
+      this.fly = null;
+      return;
+    }
+    f2.turn += 0.09;
+    const w = this.level === "easy" ? 0.6 : 2.4;
+    this.sim.air.steer(f2.x + Math.cos(f2.turn) * w, f2.y + Math.sin(f2.turn) * w, Math.atan2(f2.y - d.y, f2.x - d.x));
+  }
+  think(now) {
+    const { sim, ops, r } = this, D = DESK[this.level], o = ops.officer;
+    for (const c of this.fresh.splice(0)) {
+      if (["sighting", "lost", "check"].includes(c.kind) && c.who) this.cur = this.direct;
+      else {
+        let k = this.cases.find((q) => c.x > 0 && Math.hypot(q.x - c.x, q.y - c.y) < 6 && now - q.t < 25e3);
+        if (!k) this.cases.push(k = { x: c.x, y: c.y, t: now, sc: /* @__PURE__ */ new Map() });
+        this.cur = k.sc;
+      }
+      if (["alarm", "camera", "tip", "sensor"].includes(c.kind) || c.kind === "disturbance" && r() < 0.3) {
+        if (r() < D.react && c.x > 0) this.todo = { x: c.x, y: c.y, t: now + D.delay };
+        for (const e of sim.ents) if (c.x > 0 && this.visible(e) && Math.hypot(e.x - c.x, e.y - c.y) < 7) this.add(e.id, D.near);
+        if (c.x > 0) {
+          const cam = CAMERAS.map((q) => ({ id: q.id, d: Math.hypot(q.x - c.x, q.y - c.y) })).filter((q) => sim.camOnline(q.id)).sort((p, q) => p.d - q.d)[0];
+          if (cam) this.hands.look?.(cam.id);
+          if (!this.fly && r() < D.air * 0.5 && !sim.drone && !sim.air.launch(c.x, c.y)) this.fly = { x: c.x, y: c.y, until: now + 13e3, turn: r() * 6 };
+          else if (r() < D.air * 0.4) sim.sendPigeon(c.x, c.y);
+        }
+      }
+      if (c.traits && r() < D.read) for (const e of sim.ents) {
+        const t = [...traitsOf(e.app), exactTop(e.app)].map((q) => q.text);
+        for (const q of c.traits) this.add(e.id, t.includes(q) ? 0.8 : -0.8);
+      }
+      if (["sighting", "lost"].includes(c.kind) && c.who) this.add(c.who, 2);
+      if (c.kind === "check" && c.who) {
+        this.checks++;
+        if (c.strength === 3) this.add(c.who, 6);
+        else this.add(c.who, c.tags?.includes("Story does not match") || c.tags?.includes("Said nothing") ? 1.6 : c.strength === 2 ? 0.4 : -1.2);
+      }
+      if (c.title === "Somebody is about to leave") this.exits = now + 9e4;
+    }
+    if (now > this.camAt) {
+      this.camAt = now + 9e3 + r() * 8e3;
+      if (!this.todo) this.hands.look?.(Math.floor(r() * CAMERAS.length));
+    }
+    const best = sim.ents.filter((e) => !e.removed && !this.cleared.has(e.id)).map((e) => [e.id, this.suspicion(e.id)]).sort((p, q) => q[1] - p[1]), free2 = this.hands.warrant() === null;
+    if (this.hands.left() > 0 && free2 && best[0]?.[1] >= D.sign - (now < this.exits || this.hands.clock() < 80 ? 0.9 : 0) && this.visible(sim.byId.get(best[0][0])) && !this.hands.arrest(best[0][0])) return;
+    if (free2 && (o.mode === "patrol" || o.mode === "hold" || o.mode === "guard" && this.todo)) {
+      if (this.todo && now >= this.todo.t) {
+        ops.order({ cmd: "goto", x: this.todo.x, y: this.todo.y });
+        this.todo = null;
+      } else if (now < this.exits && r() < D.guard) {
+        const q = [[33.5, 16.6], [20.5, 16.6], [2, 16.5], [25.5, 29.5], [28.5, 2.5]][Math.floor(r() * 5)];
+        ops.order({ cmd: "guard", x: q[0], y: q[1] });
+      } else for (const [id, s] of best.slice(0, 3)) {
+        const e = sim.byId.get(id);
+        if (s >= D.check && this.visible(e) && !ops.order({ cmd: "check", id })) break;
+      }
+    }
+  }
+};
+
 // server/room.ts
 function rand() {
   return Math.random();
@@ -44669,7 +46133,14 @@ var Room = class {
   hostId = "";
   players = /* @__PURE__ */ new Map();
   state = "lobby";
-  settings = { length: "standard" };
+  settings = { length: "standard", level: "normal", side: "any" };
+  /** people the host sent away: they cannot come back to this room */
+  banned = /* @__PURE__ */ new Set();
+  brains = /* @__PURE__ */ new Map();
+  desks = [];
+  /** a lesson for one person */
+  training = null;
+  coach = null;
   io;
   emptySince = 0;
   /** whoever opened the room gets it back after a trip to another app */
@@ -44714,11 +46185,15 @@ var Room = class {
   }
   connectedCount() {
     let n = 0;
-    for (const p of this.players.values()) if (p.connected && !p.left) n++;
+    for (const p of this.players.values()) if (p.connected && !p.left && !p.bot) n++;
     return n;
   }
   activePlayers() {
     return [...this.players.values()].filter((p) => !p.left);
+  }
+  /** people, not robots */
+  humans() {
+    return this.activePlayers().filter((p) => !p.bot);
   }
   info(you) {
     return {
@@ -44726,7 +46201,7 @@ var Room = class {
       isPublic: this.isPublic,
       hostId: this.hostId,
       you,
-      players: this.activePlayers().map((p) => ({ id: p.id, nick: p.nick, connected: p.connected, spectator: p.spectator })),
+      players: this.activePlayers().map((p) => ({ id: p.id, nick: p.nick, connected: p.connected, spectator: p.spectator, ...p.bot ? { bot: true } : {}, ...p.flair ? { flair: p.flair } : {} })),
       state: this.state,
       settings: this.settings
     };
@@ -44737,10 +46212,14 @@ var Room = class {
   ensureHost() {
     const cur = this.players.get(this.hostId);
     if (cur && cur.connected && !cur.left) return;
-    const next = this.activePlayers().find((p) => p.connected);
+    const next = this.humans().find((p) => p.connected);
     if (next) this.hostId = next.id;
   }
   addPlayer(p) {
+    if (this.state === "lobby" && this.activePlayers().length >= MAX_PLAYERS) {
+      const b = this.activePlayers().filter((q) => q.bot).pop();
+      if (b) this.players.delete(b.id);
+    }
     this.players.set(p.id, p);
     this.founder ||= p.id;
     p.socket?.join(this.chan);
@@ -44748,7 +46227,50 @@ var Room = class {
     if (this.state !== "lobby") p.spectator = true;
     this.broadcastRoom();
     if (this.state === "match") p.socket?.emit("matchStart", this.startPayload(p));
-    if (this.state === "results" && this.results) p.socket?.emit("results", this.results);
+    if (this.state === "results" && this.results) p.socket?.emit("results", this.resultsFor(p.id));
+  }
+  rowPid = [];
+  resultsFor(pid) {
+    const me = this.rowPid.indexOf(pid);
+    return me < 0 ? this.results : { ...this.results, me };
+  }
+  /** somebody in the room complains about somebody else. When most of the others agree (two at least), that person leaves. */
+  report(by, id, why) {
+    const p = this.players.get(id);
+    if (!p || p.bot || p === by) return null;
+    (p.reports ??= /* @__PURE__ */ new Set()).add(by.token);
+    console.log(`[denuncia] ${JSON.stringify({ sala: this.code, apelido: p.nick, motivo: why, denuncias: p.reports.size })}`);
+    if (p.reports.size < Math.max(2, Math.floor((this.humans().length - 1) / 2) + 1)) return null;
+    this.banned.add(p.token);
+    p.socket?.emit("kicked");
+    p.socket?.data?.drop?.();
+    this.leave(p);
+    return p;
+  }
+  /** the host puts a robot in an empty chair */
+  addBot(by) {
+    if (by !== this.hostId || this.state !== "lobby") return null;
+    if (this.activePlayers().length >= MAX_PLAYERS) return "Room is full";
+    const used = new Set(this.activePlayers().map((p) => p.nick)), free2 = BOT_NAMES.filter((n) => !used.has(n)), nick = free2[Math.floor(rand() * free2.length)] ?? "Robot";
+    const id = "b" + Math.floor(rand() * 268435455).toString(16).padStart(7, "0");
+    this.players.set(id, { id, token: "", nick, socket: null, connected: true, spectator: false, left: false, disconnectedAt: 0, lastMove: 0, excuse: 0, bot: true, flair: `${[2, 4, 7, 9, 12, 16, 17, 20, 0, 6, 11, 21][Math.floor(rand() * 12)]}.0.99` });
+    this.broadcastRoom();
+    return null;
+  }
+  /** the host sends somebody away (or takes a robot out) */
+  kick(by, id) {
+    const p = this.players.get(id);
+    if (by !== this.hostId || !p || p.id === by || p.bot && this.state !== "lobby") return null;
+    if (p.bot) {
+      this.players.delete(id);
+      this.broadcastRoom();
+      return null;
+    }
+    this.banned.add(p.token);
+    p.socket?.emit("kicked");
+    p.socket?.data?.drop?.();
+    this.leave(p);
+    return p;
   }
   leave(p) {
     p.socket?.leave(this.chan);
@@ -44783,12 +46305,12 @@ var Room = class {
     this.ensureHost();
     this.broadcastRoom();
     if (this.state === "match") socket.emit("matchStart", this.startPayload(p));
-    if (this.state === "results" && this.results) socket.emit("results", this.results);
+    if (this.state === "results" && this.results) socket.emit("results", this.resultsFor(p.id));
   }
   /** periodic housekeeping (called every second by the server) */
   housekeeping(now) {
     for (const p of [...this.players.values()]) {
-      if (!p.connected && !p.left && this.state === "lobby" && now - p.disconnectedAt > LOBBY_WAIT) this.players.delete(p.id);
+      if (!p.bot && !p.connected && !p.left && this.state === "lobby" && now - p.disconnectedAt > LOBBY_WAIT) this.players.delete(p.id);
     }
     if (this.connectedCount() === 0) {
       if (!this.emptySince) this.emptySince = now;
@@ -44797,6 +46319,13 @@ var Room = class {
   entityOf(pid) {
     const id = this.entOf.get(pid);
     return id ? this.sim?.byId.get(id) ?? null : null;
+  }
+  /** a private room, robots to practise with, and off we go */
+  train(by, side) {
+    this.training = side;
+    this.settings = { length: "quick", level: "easy", side };
+    for (let k = side === "detective" ? 2 : 1; k > 0; k--) this.addBot(by);
+    this.start(by);
   }
   // ---------------- Match ----------------
   start(by) {
@@ -44823,12 +46352,22 @@ var Room = class {
       const j = Math.floor(rand() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    const counts = rolesFor(ps.length);
+    const people = ps.filter((p) => !p.bot), counts = rolesFor(ps.length, people.length), solo = people.length === 1 ? people[0] : null;
+    if (solo && this.settings.side !== "any") {
+      shuffled.splice(shuffled.indexOf(solo), 1);
+      if (this.settings.side === "detective") shuffled.unshift(solo);
+      else shuffled.push(solo);
+    }
+    let desk2 = shuffled.slice(0, counts.detective);
+    if (counts.detective === 2 && !desk2[0].bot !== !desk2[1].bot) {
+      const same = shuffled.filter((p) => !p.bot === !desk2[0].bot);
+      desk2 = same.length > 1 ? same.slice(0, 2) : shuffled.filter((p) => !p.bot !== !desk2[0].bot).slice(0, 2);
+    }
     this.infiltratorCount = counts.infiltrator;
-    shuffled.forEach((p, k) => {
+    for (const p of shuffled) {
       p.spectator = false;
-      this.roles.set(p.id, k < counts.detective ? "detective" : "infiltrator");
-    });
+      this.roles.set(p.id, desk2.includes(p) ? "detective" : "infiltrator");
+    }
     for (const p of this.players.values()) if (!this.roles.has(p.id)) p.spectator = true;
     const sim = new Sim(rand);
     this.sim = sim;
@@ -44838,11 +46377,21 @@ var Room = class {
     for (const [pid, id] of owner) this.entOf.set(pid, id);
     sim.onNotify = (pid, text) => this.players.get(pid)?.socket?.emit("notice", { text, kind: "chat" });
     this.unseenLooks.clear();
+    this.brains.clear();
+    this.desks = [];
+    this.coach = null;
     const desk = (ev, data) => {
+      if (ev === "clue") {
+        for (const d of this.desks) d.clue(data);
+        this.coach?.note("clue", data);
+      }
       for (const [pid, r] of this.roles) if (r === "detective") this.players.get(pid)?.socket?.emit(ev, data);
     };
     const ops = this.ops = new OpsSystem(sim, {
-      player: (pid, ev, data) => this.players.get(pid)?.socket?.emit(ev, data),
+      player: (pid, ev, data) => {
+        if (ev === "stopped") this.brains.get(pid)?.asked(data);
+        this.players.get(pid)?.socket?.emit(ev, data);
+      },
       detective: desk,
       completed: (pid) => this.opCompleted(pid),
       goal: (pid) => this.goal(pid),
@@ -44863,26 +46412,53 @@ var Room = class {
     sim.onAlias = (id, app2) => desk("look", { ...app2, id });
     this.wireAir(sim);
     sim.air.crowd([...this.roles.values()].filter((r) => r === "infiltrator").length);
+    sim.bodies.onKnock = (e, how) => {
+      ops.fallen(e, how);
+      this.io.to(this.chan).emit("sound", { k: how === "bike" ? "crash" : "thud", x: e.x, y: e.y });
+    };
+    sim.bodies.onBump = (e, o) => {
+      ops.bumped(e);
+      this.io.to(this.chan).emit("sound", { k: "bump", x: o.x, y: o.y });
+    };
     sim.transit.onHorn = (x, y) => this.io.to(this.chan).emit("sound", { k: "horn", x, y });
+    ops.crowd(counts.infiltrator, this.settings.length);
     const forcedC = process.env.FORCE_CONDITION;
-    this.applyCondition(forcedC && CONDITIONS[forcedC] ? forcedC : pickCondition(rand));
-    this.ops.lieLow = LIE_LOW[this.settings.length];
+    this.applyCondition(this.training ? "calm" : forcedC && CONDITIONS[forcedC] ? forcedC : pickCondition(rand));
+    if (this.training) ops.lieLow = 16;
     const forcedOp = process.env.FORCE_OP;
-    for (const p of walkers) {
-      ops.add(p.id, sim.byId.get(owner.get(p.id)), void 0, forcedOp);
+    const drill = (k) => this.training === "infiltrator" ? "parcel" : this.training ? ["files", "sabotage"][k % 2] : forcedOp;
+    for (const [k, p] of walkers.entries()) {
+      ops.add(p.id, sim.byId.get(owner.get(p.id)), void 0, drill(k));
       this.tasks.set(p.id, [infiltratorTasks(rand, () => sim.pickFollowTarget())[0]]);
     }
     this.accLeft = accusationsFor(counts.infiltrator);
+    this.wakeBots(ps);
     const forced = process.env.FORCE_EVENT;
     this.event = forced && EVENT_KINDS.includes(forced) ? forced : this.pickEvent();
     this.state = "match";
-    this.setPhase("prep");
+    if (this.training) {
+      const p = ps.find((q) => !q.bot);
+      this.coach = new Coach(this.training, sim, ops, p.id, this.entityOf(p.id), () => this.active().map((q) => this.entityOf(q)).filter(Boolean), (v) => this.players.get(p.id)?.socket?.emit("coach", v));
+    }
+    this.setPhase(this.training ? "sim" : "prep");
     this.broadcastRoom();
     for (const p of ps) p.socket?.emit("matchStart", this.startPayload(p));
     for (const p of this.players.values()) if (p.spectator && p.socket) p.socket.emit("matchStart", this.startPayload(p));
     this.lastTick = Date.now();
     this.timer = setInterval(() => this.tick(), 1e3 / TICK_HZ);
     return null;
+  }
+  /** gives every robot its part. From here on they only use what a person in the same chair could see and press. */
+  wakeBots(ps) {
+    const sim = this.sim, ops = this.ops, lv = this.settings.level, desks = ps.filter((p) => p.bot && this.roles.get(p.id) === "detective");
+    for (const p of ps) if (p.bot && this.roles.get(p.id) === "infiltrator") this.brains.set(p.id, new InfiltratorBot(sim, ops, p.id, this.entityOf(p.id), rand, lv));
+    if (desks.length && !this.training) this.desks = [new DetectiveBot(sim, ops, { left: () => this.accLeft, warrant: () => this.warrant, arrest: (id) => this.signWarrant(id), clock: () => this.secondsLeft(), look: (i) => {
+      sim.activeCam = i;
+    } }, rand, lv)];
+  }
+  secondsLeft() {
+    const t = PHASE_DURATIONS[this.settings.length];
+    return Math.max(0, this.phaseEnd - Date.now()) / 1e3 + (this.phase === "sim" ? t.disruption + t.investigation : this.phase === "disruption" ? t.investigation : 0) * PHASE_SCALE;
   }
   /** something else than what the whole day is about anyway */
   pickEvent() {
@@ -44896,16 +46472,16 @@ var Room = class {
     const roads = ["west", "south", "north"].slice().sort(() => rand() - 0.5);
     if (c !== "strike") o.closedExits.add(roads[0]);
     if (c === "patrols") {
-      o.officer.pace = 1.14;
+      o.officer.pace *= 1.14;
       o.closedExits.add(roads[1]);
     }
     if (c === "festival") sim.perf = { x: PERFORMER.x, y: PERFORMER.y, until: Date.now() + 36e5 };
     if (c === "fewcams") {
       sim.outage.set(Math.floor(rand() * CAMERAS.length), Date.now() + 36e5);
-      o.officer.quick = 0.5;
+      o.officer.quick *= 0.5;
     }
     if (c === "watchful") {
-      o.eyes = 1.6;
+      o.eyes *= 1.6;
       o.gossip = 2.2;
     }
     if (c === "strike") {
@@ -45010,13 +46586,14 @@ var Room = class {
       caught: this.caught.has(p.id),
       accusations: this.accusations,
       ...role === "infiltrator" ? { op: this.ops?.view(p.id), cover: this.ops?.cover(p.id) } : {},
+      ...this.training ? { training: true, coach: this.coach?.view() ?? null } : {},
       ...role === "detective" ? { clues: this.ops?.clues, officer: this.ops?.officer.state(), radio: this.ops?.radio, aliases: this.sim.aliases() } : {}
     };
   }
   setPhase(ph) {
     this.phase = ph;
     const now = Date.now();
-    if (ph !== "results") this.phaseEnd = now + PHASE_DURATIONS[this.settings.length][ph] * 1e3 * PHASE_SCALE;
+    if (ph !== "results") this.phaseEnd = now + (this.training ? 15e5 : PHASE_DURATIONS[this.settings.length][ph] * 1e3 * PHASE_SCALE);
     if (ph === "disruption" && this.event) this.sim.startEvent(this.event);
     if (ph === "investigation") {
       if (this.event !== "rain") this.sim.endEvent();
@@ -45038,7 +46615,18 @@ var Room = class {
     const sim = this.sim;
     sim.update(dt, now);
     this.updateCondition(now);
+    for (const pid of sim.shoved) {
+      const e = this.entityOf(pid);
+      if (e && !e.aboard && !e.removed) this.players.get(pid)?.socket?.emit("correct", { x: e.x, y: e.y, soft: true });
+    }
+    sim.shoved.clear();
     if (this.phase !== "prep") this.ops.update(dt);
+    for (const [pid, b] of this.brains) {
+      if (this.caught.has(pid) || this.escaped.has(pid)) b.over = true;
+      if (!this.coach?.holds() && !this.coach?.stays(pid)) b.step();
+    }
+    this.coach?.update();
+    if (this.phase !== "prep") for (const d of this.desks) d.step();
     const objectivesLive = this.phase !== "prep";
     for (const [pid, ts] of this.tasks) {
       const e = this.entityOf(pid);
@@ -45108,7 +46696,7 @@ var Room = class {
       this.checkEnd();
     }
     if (now >= this.phaseEnd) {
-      if (this.endEarly || this.phase === "investigation") this.finish();
+      if (this.endEarly || this.phase === "investigation" || this.training) this.finish();
       else this.setPhase(this.phase === "prep" ? "sim" : this.phase === "sim" ? "disruption" : "investigation");
     }
   }
@@ -45133,7 +46721,15 @@ var Room = class {
     }
     p.credit = Math.max(0, p.credit - Math.hypot(e.x - ox, e.y - oy) / (v * 1.35));
   }
-  handleAction(p, type) {
+  /** standing in front of somebody who is in the way */
+  handleExcuse(p) {
+    const now = Date.now();
+    if (this.state !== "match" || now < p.excuse) return;
+    p.excuse = now + 350;
+    const e = this.entityOf(p.id);
+    if (e && !e.autopilot && !e.aboard && !e.removed && !e.hidden && !e.down) this.sim.bodies.push(e);
+  }
+  handleAction(p, type, pick = -1) {
     if (this.state !== "match" || this.caught.has(p.id)) return;
     const e = this.entityOf(p.id);
     if (!e || e.autopilot) return;
@@ -45145,7 +46741,7 @@ var Room = class {
         return;
       }
     }
-    const err = this.sim.playerAction(e, type);
+    const err = this.sim.playerAction(e, type, pick);
     if (err) p.socket?.emit("notice", { text: err, kind: "info" });
     if (Math.hypot(e.x - ox, e.y - oy) > 0.01) p.socket?.emit("correct", { x: e.x, y: e.y });
   }
@@ -45163,7 +46759,10 @@ var Room = class {
     if (e && !e.autopilot) e.run = on;
   }
   handleAnswer(p, i) {
-    if (this.state === "match" && this.ops && !this.caught.has(p.id)) this.ops.answer(p.id, i);
+    if (this.state === "match" && this.ops && !this.caught.has(p.id)) {
+      this.ops.answer(p.id, i);
+      this.coach?.note("answer");
+    }
   }
   /** the detective's orders to the patrol officer */
   handleOfficer(p, d) {
@@ -45179,10 +46778,14 @@ var Room = class {
     }
     const err = this.ops.order(d);
     if (err) p.socket?.emit("notice", { text: err, kind: "info" });
+    else this.coach?.note("order", d.cmd);
   }
   handleCam(p, i) {
     if (this.roles.get(p.id) !== "detective" || !this.sim) return;
-    if (Number.isInteger(i) && i >= 0 && i < CAMERAS.length) this.sim.activeCam = i;
+    if (Number.isInteger(i) && i >= 0 && i < CAMERAS.length) {
+      this.sim.activeCam = i;
+      this.coach?.note("cam", i);
+    }
     this.sendDroneState(p);
   }
   /** the drone goes up: from the camera the detective is looking through, with whatever is left in its battery */
@@ -45243,28 +46846,21 @@ var Room = class {
       p.socket?.emit("notice", { text: "Accusations open once the city wakes up.", kind: "info" });
       return;
     }
-    if (this.accLeft <= 0) return;
-    if (id > 99) {
-      p.socket?.emit("notice", { text: "You need a number for a warrant. Send the officer to ask who that is.", kind: "info" });
-      return;
-    }
-    if (this.warrant !== null) {
-      p.socket?.emit("notice", { text: "The officer is already making an arrest.", kind: "info" });
-      return;
-    }
+    const no = this.signWarrant(id);
+    if (no) p.socket?.emit("notice", { text: no, kind: "info" });
+  }
+  signWarrant(id) {
+    if (this.accLeft <= 0) return "No warrants left.";
+    if (id > 99) return "You need a number for a warrant. Send the officer to ask who that is.";
+    if (this.warrant !== null) return "The officer is already making an arrest.";
     const e = this.sim.byId.get(id);
-    if (!e || e.removed || this.accusations.some((a) => a.publicId === id)) {
-      p.socket?.emit("notice", { text: "That citizen cannot be arrested right now.", kind: "info" });
-      return;
-    }
+    if (!e || e.removed || this.accusations.some((a) => a.publicId === id)) return "That citizen cannot be arrested right now.";
     const err = this.ops.officer.arrest(id);
-    if (err) {
-      p.socket?.emit("notice", { text: err, kind: "info" });
-      return;
-    }
+    if (err) return err;
     this.warrant = id;
     this.ops.tell("det", `The detective sent the officer to arrest #${String(id).padStart(2, "0")}`);
     for (const [pid, r] of this.roles) if (r === "detective") this.players.get(pid)?.socket?.emit("warrant", { id, left: this.accLeft });
+    return null;
   }
   /** the officer laid hands on the person of the warrant: now it shows who they are */
   onArrested(id) {
@@ -45278,6 +46874,8 @@ var Room = class {
     this.ops.tell("det", `The officer arrested #${String(id).padStart(2, "0")}: ${correct ? "an infiltrator" : "innocent"}`);
     this.ops.tipPaid(id, correct);
     this.accusations.push(res);
+    for (const d of this.desks) d.settled(id);
+    this.coach?.note("arrest", correct);
     if (correct) {
       this.caught.add(culprit);
       this.ops.halt(culprit);
@@ -45308,12 +46906,17 @@ var Room = class {
     const winner = stopped * 2 > rv.total || !rv.total ? "city" : "infiltrators";
     const reason = !rv.total ? "Every infiltrator left the match." : rv.escaped === 0 ? rv.caught === rv.total ? "Every infiltrator was arrested." : "Nobody made it out of the city with the job done." : `${rv.escaped} of ${rv.total} infiltrators got away with it.`;
     const correct = this.accusations.filter((a) => a.correct).length, wrong = this.accusations.length - correct, seized = this.ops ? this.ops.clues.filter((c) => c.title.startsWith("Recovered") || c.title.endsWith("had contraband")).length : 0;
-    const row = (pid, role, end, credits, half, winner2, ops = 0, how) => {
+    const pids = /* @__PURE__ */ new Map(), row0 = (pid, role, end, credits, half, winner2, ops = 0, how) => {
       const l = /* @__PURE__ */ new Map();
       for (const c of credits) if (c.pts) l.set(c.text, (l.get(c.text) ?? 0) + Math.round(c.pts));
       const p = this.players.get(pid), list = [...l].map(([text, pts]) => ({ text, pts })), sum = list.reduce((s, c) => s + c.pts, 0);
       if (half && sum > 0) list.push({ text: "Arrested: half of it is gone", pts: -Math.floor(sum / 2) });
-      return { nick: p?.nick ?? "Player", role, entityId: role === "detective" ? null : this.entOf.get(pid) ?? null, connected: !!p?.connected, end, how, ops, winner: winner2, champion: false, score: Math.max(0, list.reduce((s, c) => s + c.pts, 0)), credits: list };
+      return { nick: p?.nick ?? "Player", role, entityId: role === "detective" ? null : this.entOf.get(pid) ?? null, connected: !!p?.connected, ...p?.bot ? { bot: true } : {}, ...p?.flair ? { flair: p.flair } : {}, stops: this.ops?.agents.get(pid)?.stops ?? 0, end, how, ops, winner: winner2, champion: false, score: Math.max(0, list.reduce((s, c) => s + c.pts, 0)), credits: list };
+    };
+    const row = (...q) => {
+      const x = row0(...q);
+      pids.set(x, q[0]);
+      return x;
     };
     const order = [...this.escaped.keys()], rows = [];
     for (const [pid, role] of this.roles) {
@@ -45331,7 +46934,9 @@ var Room = class {
     const best = rows.filter((q) => q.winner && q.role === "infiltrator")[0] ?? rows.find((q) => q.winner);
     if (best) best.champion = true;
     const detPid = [...this.roles].find(([, r]) => r === "detective")?.[0];
+    this.rowPid = rows.map((q) => pids.get(q));
     this.results = {
+      id: Math.floor(rand() * 2 ** 40).toString(36),
       winner,
       reason,
       rows,
@@ -45339,19 +46944,49 @@ var Room = class {
       total: rv.total,
       condition: this.condition,
       detective: detPid ? { nick: this.players.get(detPid)?.nick ?? "Detective", correct, wrong, accuracy: this.accusations.length ? Math.round(correct / this.accusations.length * 100) : 0 } : null,
-      story: this.ops?.story ?? []
+      story: this.ops?.story ?? [],
+      ...this.training ? { training: this.training } : {}
     };
     this.state = "results";
     this.phase = "results";
-    this.io.to(this.chan).emit("results", this.results);
+    for (const p of this.players.values()) p.socket?.emit("results", this.resultsFor(p.id));
+    this.logMatch();
     for (const p of [...this.players.values()]) if (p.left) this.players.delete(p.id);
     this.ensureHost();
     this.broadcastRoom();
   }
+  /** one line per match in the server log, without names: what to look at when the numbers have to be adjusted for real people */
+  logMatch() {
+    const r = this.results;
+    if (this.training) return;
+    const people = r.rows.filter((q) => !q.bot).length;
+    console.log(`[partida] ${JSON.stringify({
+      modo: this.settings.length,
+      pessoas: people,
+      robos: r.rows.length - people,
+      nivel: r.rows.length > people ? this.settings.level : void 0,
+      dia: r.condition,
+      venceu: r.winner,
+      escaparam: r.escaped,
+      de: r.total,
+      certas: r.detective?.correct,
+      erradas: r.detective?.wrong,
+      gente: [...this.roles].filter(([pid]) => this.players.has(pid) && !this.players.get(pid).bot).map(([pid, role]) => {
+        const a = this.ops?.agents.get(pid);
+        return role === "detective" ? { papel: "detetive", pistas: this.ops?.clues.length } : { papel: "infiltrado", fim: this.escaped.get(pid)?.how ?? (this.caught.has(pid) ? "preso" : "ficou"), trabalhos: (a?.done ?? 0) + (a?.bonus ?? 0), parouEm: a && !this.escaped.has(pid) ? `${a.op.id}:${a.op.at}` : void 0, perguntas: a?.stops, exposicao: a?.heatN ? Math.round(a.heatSum / a.heatN) : void 0 };
+      })
+    })}`);
+  }
   playAgain(by) {
     if (by !== this.hostId || this.state !== "results") return;
     this.state = "lobby";
+    if (this.training) {
+      this.training = null;
+      this.settings = { length: "quick", level: "normal", side: "any" };
+      while (this.activePlayers().length < 4) this.addBot(by);
+    }
     this.sim = null;
+    this.coach = null;
     for (const p of this.players.values()) p.spectator = false;
     this.broadcastRoom();
   }
@@ -45360,12 +46995,12 @@ var Room = class {
     this.timer = null;
   }
   canJoin() {
-    return this.activePlayers().length < MAX_PLAYERS;
+    return this.activePlayers().length < MAX_PLAYERS || this.state === "lobby" && this.activePlayers().some((p) => p.bot);
   }
 };
 
 // shared/version.ts
-var VERSION = "0.73";
+var VERSION = "0.82";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
@@ -45446,6 +47081,8 @@ var packed = openPack(join(dirname(fileURLToPath(import.meta.url)), "game.pack")
 var app = (0, import_express.default)();
 app.disable("x-powered-by");
 app.get("/health", (_req, res) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Cache-Control", "no-store");
   res.json({ ok: true, version: VERSION, rooms: rooms.size });
 });
 app.get("/lan", async (req, res) => {
@@ -45457,6 +47094,26 @@ app.get("/lan", async (req, res) => {
   res.json({ urls: (await lanAddresses()).map((ip) => `http://${ip}:${PORT}`) });
 });
 var arrived = /* @__PURE__ */ new Set();
+var entry = "";
+{
+  let want = process.env.BLEND_ENTRY ?? "";
+  if (!want && packed) try {
+    want = String(JSON.parse(readFileSync2(join(dirname(fileURLToPath(import.meta.url)), "package.json"), "utf8")).blend?.entry ?? "");
+  } catch {
+  }
+  const look = async () => {
+    try {
+      const r = await fetch(want, { signal: AbortSignal.timeout(8e3) });
+      entry = r.ok && (await r.text()).includes("blend-in-entry") ? want : "";
+    } catch {
+      entry = "";
+    }
+  };
+  if (/^https?:\/\//.test(want)) {
+    void look();
+    setInterval(() => void look(), 9e5).unref();
+  }
+}
 if (process.env.BLEND_PACK) app.use((req, _res, next) => {
   const a = req.socket.remoteAddress;
   if (a && !isLocal(a) && !arrived.has(a)) {
@@ -45491,11 +47148,25 @@ function newCode() {
     if (!rooms.has(c)) return c;
   }
 }
-var cleanNick = (n) => (typeof n === "string" ? n : "").replace(/[<>&"'`]/g, "").trim().slice(0, 16) || "Player" + Math.floor(Math.random() * 900 + 100);
+var MAX_ROOMS = 300;
 var num = (v) => typeof v === "number" && isFinite(v) ? v : NaN;
 io2.on("connection", (socket) => {
   let token = "";
   let current = null;
+  socket.data.drop = () => {
+    current = null;
+  };
+  let flair = "", made = [];
+  const mayMake = () => {
+    const now = Date.now();
+    made = made.filter((t) => now - t < 6e4);
+    if (made.length >= 8 || rooms.size >= MAX_ROOMS) {
+      err("Too many rooms right now. Try again in a minute.");
+      return false;
+    }
+    made.push(now);
+    return true;
+  };
   const err = (msg) => socket.emit("err", { msg });
   const enter = (room, nick) => {
     if (current) {
@@ -45513,7 +47184,9 @@ io2.on("connection", (socket) => {
       spectator: false,
       left: false,
       disconnectedAt: 0,
-      lastMove: 0
+      lastMove: 0,
+      excuse: 0,
+      flair
     };
     current = { room, player };
     sessions.set(token, current);
@@ -45532,16 +47205,66 @@ io2.on("connection", (socket) => {
       if (s.player.socket && s.player.socket.id !== socket.id) s.player.socket.disconnect(true);
       current = s;
       s.room.reconnect(s.player, socket);
-      socket.emit("welcome", { token, resumed: true, version: VERSION });
+      socket.emit("welcome", { token, resumed: true, version: VERSION, entry });
     } else {
-      socket.emit("welcome", { token, resumed: false, version: VERSION });
+      socket.emit("welcome", { token, resumed: false, version: VERSION, entry });
     }
   });
   socket.on("create", (d) => {
-    if (!token) return;
+    if (!token || !mayMake()) return;
     const room = new Room(io2, newCode(), !!d?.isPublic);
     rooms.set(room.code, room);
     enter(room, cleanNick(d?.nick));
+    const n = Math.min(MAX_PLAYERS - 1, Math.max(0, Math.floor(num(d?.robots) || 0)));
+    if (n && current) {
+      room.settings.length = "quick";
+      for (let k = 0; k < n; k++) room.addBot(current.player.id);
+    }
+  });
+  socket.on("flair", (d) => {
+    const f2 = String(d?.f ?? "");
+    if (!/^\d{1,2}\.\d{1,2}\.\d{1,2}$/.test(f2) || f2 === flair) return;
+    flair = f2;
+    if (current) {
+      current.player.flair = f2;
+      if (current.room.state !== "match") current.room.broadcastRoom();
+    }
+  });
+  socket.on("rejoin", (d) => {
+    const code = String(d?.code ?? "").toUpperCase();
+    if (!token || current || code.length !== 4 || [...code].some((c) => !CODE_CHARS.includes(c))) return;
+    let room = rooms.get(code);
+    if (!room) {
+      if (!mayMake()) return;
+      room = new Room(io2, code, false);
+      rooms.set(code, room);
+    }
+    if (room.banned.has(token)) return err("The host closed this room to you");
+    enter(room, cleanNick(d?.nick));
+  });
+  socket.on("report", (d) => {
+    if (!current) return;
+    const why = ["nick", "cheat", "rude", "other"].includes(String(d?.why)) ? String(d.why) : "other", p = current.room.report(current.player, String(d?.id ?? ""), why);
+    if (p) sessions.delete(p.token);
+    socket.emit("notice", { text: p ? "Thank you. That person was sent away." : "Thank you. If most of the others agree, that person is sent away.", kind: "info" });
+  });
+  let told = 0;
+  socket.on("opinion", (d) => {
+    const now = Date.now();
+    if (now - told < 2e4) return;
+    told = now;
+    const tags = Array.isArray(d?.tags) ? d.tags.filter((t) => ["easy", "hard", "confusing", "slow", "lag", "long", "short", "laughed"].includes(t)) : [], fun = Math.floor(num(d?.fun));
+    if (fun >= 1 && fun <= 3) console.log(`[opiniao] ${JSON.stringify({ nota: fun, sobre: tags, versao: VERSION })}`);
+  });
+  socket.on("train", (d) => {
+    if (!token || !mayMake()) return;
+    const room = new Room(io2, newCode(), false);
+    rooms.set(room.code, room);
+    enter(room, cleanNick(d?.nick));
+    if (current?.room === room) room.train(current.player.id, d?.side === "detective" ? "detective" : "infiltrator");
+  });
+  socket.on("coachskip", () => {
+    if (current && current.room.state === "match") current.room.coach?.next();
   });
   socket.on("join", (d) => {
     if (!token) return;
@@ -45549,17 +47272,19 @@ io2.on("connection", (socket) => {
     const room = rooms.get(code);
     if (!room) return err(`Room ${code || "????"} not found`);
     if (current?.room === room) return;
+    if (room.banned.has(token)) return err("The host closed this room to you");
     enter(room, cleanNick(d?.nick));
   });
   socket.on("quick", (d) => {
     if (!token) return;
     let best = null;
     for (const r of rooms.values()) {
-      if (r.isPublic && r.state === "lobby" && r.canJoin() && r.connectedCount() > 0) {
+      if (r.isPublic && r.state === "lobby" && r.canJoin() && r.connectedCount() > 0 && !r.banned.has(token)) {
         if (!best || r.activePlayers().length > best.activePlayers().length) best = r;
       }
     }
     if (!best) {
+      if (!mayMake()) return;
       best = new Room(io2, newCode(), true);
       rooms.set(best.code, best);
     }
@@ -45574,8 +47299,22 @@ io2.on("connection", (socket) => {
   });
   socket.on("settings", (d) => {
     if (!current || current.player.id !== current.room.hostId || current.room.state !== "lobby") return;
-    if (d?.length === "quick" || d?.length === "standard") current.room.settings.length = d.length;
+    const st = current.room.settings;
+    if (d?.length === "quick" || d?.length === "standard") st.length = d.length;
+    if (d?.level === "easy" || d?.level === "normal" || d?.level === "hard") st.level = d.level;
+    if (d?.side === "any" || d?.side === "infiltrator" || d?.side === "detective") st.side = d.side;
     current.room.broadcastRoom();
+  });
+  socket.on("addbot", () => {
+    if (current) {
+      const e = current.room.addBot(current.player.id);
+      if (e) err(e);
+    }
+  });
+  socket.on("kick", (d) => {
+    if (!current) return;
+    const p = current.room.kick(current.player.id, String(d?.id ?? ""));
+    if (p) sessions.delete(p.token);
   });
   socket.on("start", () => {
     if (current) {
@@ -45589,9 +47328,12 @@ io2.on("connection", (socket) => {
   socket.on("move", (d) => {
     if (current) current.room.handleMove(current.player, num(d?.x), num(d?.y));
   });
+  socket.on("excuse", () => {
+    current?.room.handleExcuse(current.player);
+  });
   socket.on("act", (d) => {
-    const ok = ["sit", "buy", "use", "phone", "wait", "talk", "umbrella", "stand", "activity", "wave", "outfit", "board", "bell"];
-    if (current && ok.includes(d?.type)) current.room.handleAction(current.player, d.type);
+    const ok = ["sit", "buy", "use", "phone", "wait", "talk", "umbrella", "stand", "activity", "wave", "outfit", "board", "bell", "pet"];
+    if (current && ok.includes(d?.type)) current.room.handleAction(current.player, d.type, Math.floor(num(d?.pick)));
   });
   socket.on("op", (d) => {
     if (current) current.room.handleOp(current.player, String(d?.cmd ?? ""));
@@ -45635,7 +47377,7 @@ setInterval(() => {
   const now = Date.now();
   for (const [code, room] of rooms) {
     room.housekeeping(now);
-    const empty = room.activePlayers().length === 0 || room.emptySince && now - room.emptySince > 9e5;
+    const empty = room.humans().length === 0 || room.emptySince && now - room.emptySince > 9e5;
     if (empty) {
       room.dispose();
       rooms.delete(code);
@@ -45644,6 +47386,10 @@ setInterval(() => {
   }
   for (const [t, s] of sessions) if (!s.room.players.has(s.player.id)) sessions.delete(t);
 }, 1e3);
+process.once("SIGTERM", () => {
+  io2.emit("restarting");
+  setTimeout(() => process.exit(0), 1200);
+});
 http.listen(PORT, () => {
   if (!process.env.BLEND_PACK) console.log(`BLEND IN server listening on http://localhost:${PORT} (max ${MAX_PLAYERS} players/room)`);
   if (!packed && !existsSync2(dist)) console.log('No client build found \u2014 run "npm run dev" for development or "npm run build" first.');
