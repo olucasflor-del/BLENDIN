@@ -34569,12 +34569,12 @@ var require_broadcast_operator = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      to(room) {
+      to(room2) {
         const rooms2 = new Set(this.rooms);
-        if (Array.isArray(room)) {
-          room.forEach((r) => rooms2.add(r));
+        if (Array.isArray(room2)) {
+          room2.forEach((r) => rooms2.add(r));
         } else {
-          rooms2.add(room);
+          rooms2.add(room2);
         }
         return new _BroadcastOperator(this.adapter, rooms2, this.exceptRooms, this.flags);
       }
@@ -34588,8 +34588,8 @@ var require_broadcast_operator = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      in(room) {
-        return this.to(room);
+      in(room2) {
+        return this.to(room2);
       }
       /**
        * Excludes a room when emitting.
@@ -34607,12 +34607,12 @@ var require_broadcast_operator = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      except(room) {
+      except(room2) {
         const exceptRooms = new Set(this.exceptRooms);
-        if (Array.isArray(room)) {
-          room.forEach((r) => exceptRooms.add(r));
+        if (Array.isArray(room2)) {
+          room2.forEach((r) => exceptRooms.add(r));
         } else {
-          exceptRooms.add(room);
+          exceptRooms.add(room2);
         }
         return new _BroadcastOperator(this.adapter, this.rooms, exceptRooms, this.flags);
       }
@@ -34853,12 +34853,12 @@ var require_broadcast_operator = __commonJS({
        *
        * @param room - a room, or an array of rooms
        */
-      socketsJoin(room) {
+      socketsJoin(room2) {
         this.adapter.addSockets({
           rooms: this.rooms,
           except: this.exceptRooms,
           flags: this.flags
-        }, Array.isArray(room) ? room : [room]);
+        }, Array.isArray(room2) ? room2 : [room2]);
       }
       /**
        * Makes the matching socket instances leave the specified rooms.
@@ -34874,12 +34874,12 @@ var require_broadcast_operator = __commonJS({
        *
        * @param room - a room, or an array of rooms
        */
-      socketsLeave(room) {
+      socketsLeave(room2) {
         this.adapter.delSockets({
           rooms: this.rooms,
           except: this.exceptRooms,
           flags: this.flags
-        }, Array.isArray(room) ? room : [room]);
+        }, Array.isArray(room2) ? room2 : [room2]);
       }
       /**
        * Makes the matching socket instances disconnect.
@@ -34949,16 +34949,16 @@ var require_broadcast_operator = __commonJS({
        *
        * @param {String|Array} room - room or array of rooms
        */
-      join(room) {
-        return this.operator.socketsJoin(room);
+      join(room2) {
+        return this.operator.socketsJoin(room2);
       }
       /**
        * Leaves a room.
        *
        * @param {String} room
        */
-      leave(room) {
-        return this.operator.socketsLeave(room);
+      leave(room2) {
+        return this.operator.socketsLeave(room2);
       }
       /**
        * Disconnects this client.
@@ -35025,7 +35025,7 @@ var require_socket2 = __commonJS({
         if (previousSession) {
           this.id = previousSession.sid;
           this.pid = previousSession.pid;
-          previousSession.rooms.forEach((room) => this.join(room));
+          previousSession.rooms.forEach((room2) => this.join(room2));
           this.data = previousSession.data;
           previousSession.missedPackets.forEach((packet) => {
             this.packet({
@@ -35186,8 +35186,8 @@ var require_socket2 = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      to(room) {
-        return this.newBroadcastOperator().to(room);
+      to(room2) {
+        return this.newBroadcastOperator().to(room2);
       }
       /**
        * Targets a room when broadcasting. Similar to `to()`, but might feel clearer in some cases:
@@ -35201,8 +35201,8 @@ var require_socket2 = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      in(room) {
-        return this.newBroadcastOperator().in(room);
+      in(room2) {
+        return this.newBroadcastOperator().in(room2);
       }
       /**
        * Excludes a room when broadcasting.
@@ -35223,8 +35223,8 @@ var require_socket2 = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      except(room) {
-        return this.newBroadcastOperator().except(room);
+      except(room2) {
+        return this.newBroadcastOperator().except(room2);
       }
       /**
        * Sends a `message` event.
@@ -35302,9 +35302,9 @@ var require_socket2 = __commonJS({
        * @param {String} room
        * @return a Promise or nothing, depending on the adapter
        */
-      leave(room) {
-        debug("leave room %s", room);
-        return this.adapter.del(this.id, room);
+      leave(room2) {
+        debug("leave room %s", room2);
+        return this.adapter.del(this.id, room2);
       }
       /**
        * Leave all rooms.
@@ -35980,8 +35980,8 @@ var require_namespace = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      to(room) {
-        return new broadcast_operator_1.BroadcastOperator(this.adapter).to(room);
+      to(room2) {
+        return new broadcast_operator_1.BroadcastOperator(this.adapter).to(room2);
       }
       /**
        * Targets a room when emitting. Similar to `to()`, but might feel clearer in some cases:
@@ -35995,8 +35995,8 @@ var require_namespace = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      in(room) {
-        return new broadcast_operator_1.BroadcastOperator(this.adapter).in(room);
+      in(room2) {
+        return new broadcast_operator_1.BroadcastOperator(this.adapter).in(room2);
       }
       /**
        * Excludes a room when emitting.
@@ -36016,8 +36016,8 @@ var require_namespace = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      except(room) {
-        return new broadcast_operator_1.BroadcastOperator(this.adapter).except(room);
+      except(room2) {
+        return new broadcast_operator_1.BroadcastOperator(this.adapter).except(room2);
       }
       /**
        * Adds a new client.
@@ -36344,8 +36344,8 @@ var require_namespace = __commonJS({
        *
        * @param room - a room, or an array of rooms
        */
-      socketsJoin(room) {
-        return new broadcast_operator_1.BroadcastOperator(this.adapter).socketsJoin(room);
+      socketsJoin(room2) {
+        return new broadcast_operator_1.BroadcastOperator(this.adapter).socketsJoin(room2);
       }
       /**
        * Makes the matching socket instances leave the specified rooms.
@@ -36363,8 +36363,8 @@ var require_namespace = __commonJS({
        *
        * @param room - a room, or an array of rooms
        */
-      socketsLeave(room) {
-        return new broadcast_operator_1.BroadcastOperator(this.adapter).socketsLeave(room);
+      socketsLeave(room2) {
+        return new broadcast_operator_1.BroadcastOperator(this.adapter).socketsLeave(room2);
       }
       /**
        * Makes the matching socket instances disconnect.
@@ -36520,15 +36520,15 @@ var require_in_memory_adapter = __commonJS({
         if (!this.sids.has(id)) {
           this.sids.set(id, /* @__PURE__ */ new Set());
         }
-        for (const room of rooms2) {
-          this.sids.get(id).add(room);
-          if (!this.rooms.has(room)) {
-            this.rooms.set(room, /* @__PURE__ */ new Set());
-            this.emit("create-room", room);
+        for (const room2 of rooms2) {
+          this.sids.get(id).add(room2);
+          if (!this.rooms.has(room2)) {
+            this.rooms.set(room2, /* @__PURE__ */ new Set());
+            this.emit("create-room", room2);
           }
-          if (!this.rooms.get(room).has(id)) {
-            this.rooms.get(room).add(id);
-            this.emit("join-room", room, id);
+          if (!this.rooms.get(room2).has(id)) {
+            this.rooms.get(room2).add(id);
+            this.emit("join-room", room2, id);
           }
         }
       }
@@ -36538,21 +36538,21 @@ var require_in_memory_adapter = __commonJS({
        * @param {SocketId} id     the socket id
        * @param {Room}     room   the room name
        */
-      del(id, room) {
+      del(id, room2) {
         if (this.sids.has(id)) {
-          this.sids.get(id).delete(room);
+          this.sids.get(id).delete(room2);
         }
-        this._del(room, id);
+        this._del(room2, id);
       }
-      _del(room, id) {
-        const _room = this.rooms.get(room);
+      _del(room2, id) {
+        const _room = this.rooms.get(room2);
         if (_room != null) {
           const deleted = _room.delete(id);
           if (deleted) {
-            this.emit("leave-room", room, id);
+            this.emit("leave-room", room2, id);
           }
-          if (_room.size === 0 && this.rooms.delete(room)) {
-            this.emit("delete-room", room);
+          if (_room.size === 0 && this.rooms.delete(room2)) {
+            this.emit("delete-room", room2);
           }
         }
       }
@@ -36565,8 +36565,8 @@ var require_in_memory_adapter = __commonJS({
         if (!this.sids.has(id)) {
           return;
         }
-        for (const room of this.sids.get(id)) {
-          this._del(room, id);
+        for (const room2 of this.sids.get(id)) {
+          this._del(room2, id);
         }
         this.sids.delete(id);
       }
@@ -36699,7 +36699,7 @@ var require_in_memory_adapter = __commonJS({
        */
       delSockets(opts, rooms2) {
         this.apply(opts, (socket) => {
-          rooms2.forEach((room) => socket.leave(room));
+          rooms2.forEach((room2) => socket.leave(room2));
         });
       }
       /**
@@ -36718,10 +36718,10 @@ var require_in_memory_adapter = __commonJS({
         const except = this.computeExceptSids(opts.except);
         if (rooms2.size) {
           const ids = /* @__PURE__ */ new Set();
-          for (const room of rooms2) {
-            if (!this.rooms.has(room))
+          for (const room2 of rooms2) {
+            if (!this.rooms.has(room2))
               continue;
-            for (const id of this.rooms.get(room)) {
+            for (const id of this.rooms.get(room2)) {
               if (ids.has(id) || except.has(id))
                 continue;
               const socket = this.nsp.sockets.get(id);
@@ -36744,9 +36744,9 @@ var require_in_memory_adapter = __commonJS({
       computeExceptSids(exceptRooms) {
         const exceptSids = /* @__PURE__ */ new Set();
         if (exceptRooms && exceptRooms.size > 0) {
-          for (const room of exceptRooms) {
-            if (this.rooms.has(room)) {
-              this.rooms.get(room).forEach((sid) => exceptSids.add(sid));
+          for (const room2 of exceptRooms) {
+            if (this.rooms.has(room2)) {
+              this.rooms.get(room2).forEach((sid) => exceptSids.add(sid));
             }
           }
         }
@@ -36846,8 +36846,8 @@ var require_in_memory_adapter = __commonJS({
     };
     exports.SessionAwareAdapter = SessionAwareAdapter;
     function shouldIncludePacket(sessionRooms, opts) {
-      const included = opts.rooms.size === 0 || sessionRooms.some((room) => opts.rooms.has(room));
-      const notExcluded = sessionRooms.every((room) => !opts.except.has(room));
+      const included = opts.rooms.size === 0 || sessionRooms.some((room2) => opts.rooms.has(room2));
+      const notExcluded = sessionRooms.every((room2) => !opts.except.has(room2));
       return included && notExcluded;
     }
   }
@@ -38293,13 +38293,13 @@ var require_uws = __commonJS({
           });
         }
       };
-      socket_io_adapter_1.Adapter.prototype.del = function(id, room) {
-        del.call(this, id, room);
+      socket_io_adapter_1.Adapter.prototype.del = function(id, room2) {
+        del.call(this, id, room2);
         const socket = this.nsp.sockets.get(id) || this.nsp._preConnectSockets.get(id);
         if (socket && socket.conn.transport.name === "websocket") {
           const sessionId = socket.conn.id;
           const websocket = socket.conn.transport.socket;
-          const topic = `${this.nsp.name}${SEPARATOR}${room}`;
+          const topic = `${this.nsp.name}${SEPARATOR}${room2}`;
           debug("unsubscribe connection %s from topic %s", sessionId, topic);
           websocket.unsubscribe(topic);
         }
@@ -38338,8 +38338,8 @@ var require_uws = __commonJS({
         debug("subscribe connection %s to topic %s", sessionId, namespaceName);
         websocket.subscribe(namespaceName);
       }
-      rooms2.forEach((room) => {
-        const topic = `${namespaceName}${SEPARATOR}${room}`;
+      rooms2.forEach((room2) => {
+        const topic = `${namespaceName}${SEPARATOR}${room2}`;
         debug("subscribe connection %s to topic %s", sessionId, topic);
         websocket.subscribe(topic);
       });
@@ -38987,8 +38987,8 @@ var require_dist2 = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      to(room) {
-        return this.sockets.to(room);
+      to(room2) {
+        return this.sockets.to(room2);
       }
       /**
        * Targets a room when emitting. Similar to `to()`, but might feel clearer in some cases:
@@ -39000,8 +39000,8 @@ var require_dist2 = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      in(room) {
-        return this.sockets.in(room);
+      in(room2) {
+        return this.sockets.in(room2);
       }
       /**
        * Excludes a room when emitting.
@@ -39019,8 +39019,8 @@ var require_dist2 = __commonJS({
        * @param room - a room, or an array of rooms
        * @return a new {@link BroadcastOperator} instance for chaining
        */
-      except(room) {
-        return this.sockets.except(room);
+      except(room2) {
+        return this.sockets.except(room2);
       }
       /**
        * Sends a `message` event to all clients.
@@ -39203,8 +39203,8 @@ var require_dist2 = __commonJS({
        *
        * @param room - a room, or an array of rooms
        */
-      socketsJoin(room) {
-        return this.sockets.socketsJoin(room);
+      socketsJoin(room2) {
+        return this.sockets.socketsJoin(room2);
       }
       /**
        * Makes the matching socket instances leave the specified rooms.
@@ -39220,8 +39220,8 @@ var require_dist2 = __commonJS({
        *
        * @param room - a room, or an array of rooms
        */
-      socketsLeave(room) {
-        return this.sockets.socketsLeave(room);
+      socketsLeave(room2) {
+        return this.sockets.socketsLeave(room2);
       }
       /**
        * Makes the matching socket instances disconnect.
@@ -39331,7 +39331,9 @@ var A = {
   throw: 20,
   // knocked over by a vehicle, and a hand on a dog's head
   hit: 21,
-  pet: 22
+  pet: 22,
+  // lying there, and not getting up again
+  out: 23
 };
 var ITEM = {
   none: 0,
@@ -39422,6 +39424,20 @@ var STAFF = [
   { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: 20, skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } }
 ];
 
+// shared/hides.ts
+var HIDES = [
+  { id: 0, kind: "bush", x: 0.7, y: 23.2, px: 1.4, py: 22.95, name: "bush by the lake" },
+  { id: 1, kind: "bush", x: 12.7, y: 31, px: 12.7, py: 30.3, name: "bush at the south wall of the park" },
+  { id: 2, kind: "bush", x: 1.3, y: 17.75, px: 0.75, py: 18.25, name: "bush by the cafe stop" },
+  { id: 3, kind: "bush", x: 39.2, y: 3.2, px: 38.55, py: 3.7, name: "bush behind the store" },
+  { id: 4, kind: "bush", x: 9.4, y: 1.6, px: 9, py: 1.05, name: "bush in the corner of the plaza" },
+  { id: 5, kind: "car", x: 25.45, y: 28.5, px: 26.5, py: 28, name: "parked car on the avenue" },
+  { id: 6, kind: "bin", x: 29.45, y: 23.2, px: 29.4, py: 22.2, name: "container in the alley" },
+  { id: 7, kind: "sheets", x: 38.4, y: 25.55, px: 39.5, py: 25.5, name: "sheets of the laundry" }
+];
+var HIDE = { breath: 6, recover: 0.75, max: 26e3, reach: 1.15, find: 2.1, again: 22e3 };
+var hideNear = (x, y) => HIDES.map((h) => ({ h, d: Math.hypot(h.x - x, h.y - y) })).filter((q) => q.d <= HIDE.reach).sort((p, q) => p.d - q.d)[0]?.h;
+
 // shared/solids.ts
 var W = 40;
 var H = 32;
@@ -39484,6 +39500,8 @@ function buildSolids(c) {
       bar("rack", r.x - 0.25, y + 0.02, 0, 0.55, 0.22);
     }
   }
+  dot("hide", 35.6, 21.5, 0.33);
+  for (const q of HIDES) if (q.kind === "bush" || q.kind === "bin") dot("hide", q.px, q.py, q.kind === "bin" ? 0.46 : 0.42);
   for (const s of STAFF) if (s.solid) dot("staff", s.x, s.y, 0.17);
   for (const b of flowerBeds(c)) bar("flowerbed", b.x, b.y, b.turned ? Math.PI / 2 : 0, 0.42, 0.24);
   for (const b of KERB_LINE.bushes) dot("bush", b.x, b.y, 0.17 * b.s);
@@ -39925,6 +39943,7 @@ var CAST = [
   { id: "c_dancarina", w: 1, head: "bare", glasses: true, legs: "long" },
   { id: "c_pescador", w: 1, head: "bare", glasses: true, legs: "long" }
 ];
+var OFFICER_CAST = 1;
 var TOTAL = CAST.reduce((s, c) => s + c.w, 0);
 function randomCast(r, not = -1) {
   for (let t = 0; t < 8; t++) {
@@ -39964,8 +39983,8 @@ function wrongTrait(t, r) {
 }
 
 // shared/ops.ts
-var OPS = ["files", "sabotage", "parcel", "frame", "wire", "shadow", "radio", "light", "line", "friend"];
-var PAY = { files: 120, light: 120, friend: 120, sabotage: 115, parcel: 105, frame: 105, radio: 105, shadow: 90, wire: 90, line: 85, leave: 0 };
+var OPS = ["files", "sabotage", "parcel", "frame", "wire", "shadow", "radio", "light", "line", "friend", "snatch", "deal", "badge", "hit", "blaze", "wheels"];
+var PAY = { files: 120, light: 110, friend: 120, sabotage: 115, parcel: 95, frame: 105, radio: 110, shadow: 110, wire: 105, line: 100, snatch: 150, deal: 145, badge: 145, hit: 145, blaze: 145, wheels: 125, leave: 0 };
 var GOAL_OPS = { quick: 1, standard: 2 };
 var LIE_LOW = { quick: 72, standard: 34 };
 var CONTRABAND = {
@@ -39978,7 +39997,13 @@ var CONTRABAND = {
   bugs: "listening devices",
   photo: "secret photo",
   scanner: "radio scanner",
-  envelope: "sealed envelope"
+  envelope: "sealed envelope",
+  goods: "goods without papers",
+  cash: "bag of money",
+  fuel: "petrol can",
+  uniform: "police uniform",
+  vial: "little bottle",
+  evidence: "evidence box"
 };
 var OFFICER = {
   walk: 1.6,
@@ -39999,9 +40024,11 @@ var OFFICER = {
   stayMs: 9e3,
   /** running to make an arrest */
   sprint: 2.78,
+  /** nobody outruns somebody who runs for their life, however urgent it is */
+  top: 2.92,
   /** seconds of sprinting, seconds of getting the breath back, and the speed meanwhile */
-  wind: 8,
-  puff: 4,
+  wind: 7.5,
+  puff: 4.5,
   tired: 1.9,
   guardMs: 45e3,
   areaMs: 7e4,
@@ -40027,7 +40054,11 @@ var RUN = { speed: 3, stamina: 5, recover: 0.55 };
 var HEAT = { clear: 25, warm: 30, hot: 55, compromised: 78 };
 var DISTRACT_COOLDOWN = 75e3;
 var REACH = 1.25;
-var PIGEON = { r: 4.2, out: 4e4, rest: 4e4 };
+var TRACE = { max: 15e3, delay: 2200, step: 0.45, lost: 2400, crowd: 2, near: 1.75, mix: 1300 };
+var RETRACE = { secs: 110, ms: 4e3, again: 2e4, near: 2.9 };
+var AGENT = { r: 5.5, tail: 55e3, post: 7e4, rest: 16e3, burnt: 45e3 };
+var SWEEP = { r: 5.6, ms: 24e3, again: 7e4 };
+var BACKUP = { n: { quick: 1, standard: 1 }, ms: 45e3, far: 7 };
 var SCENE = {
   fresh: 5e4,
   cold: 1e5,
@@ -40036,7 +40067,8 @@ var SCENE = {
   /** a caller who names somebody blocks the line for others (ms) */
   line: 6e4
 };
-var DROP_LOOK = ["card", "files", "toolkit", "parcel", "keepsake", "ledger", "bugs", "photo", "scanner", "envelope"];
+var DROP_LOOK = ["card", "files", "toolkit", "parcel", "keepsake", "ledger", "bugs", "photo", "scanner", "envelope", "goods", "cash", "fuel", "uniform", "vial", "evidence"];
+var GRAB = { ms: 2300, n: 6 };
 
 // server/air.ts
 var outdoors = (p) => !inStore(p.x, p.y) && !inOffice(p.x, p.y);
@@ -40158,7 +40190,8 @@ var Air = class {
     f2.cars = f2.cars?.filter((c) => Math.hypot(c[1] / 100 - d.x, c[2] / 100 - d.y) < 14);
     delete f2.bikes;
     delete f2.power;
-    if (f2.pig && !this.sees(f2.pig[0] / 100, f2.pig[1] / 100)) delete f2.pig;
+    delete f2.ring;
+    if (f2.off2 && !this.sees(f2.off2.x, f2.off2.y)) delete f2.off2;
     for (const e of f2.e) if (!r.looks.some((a) => a.id === e[0])) {
       const w = sim.lookOf(e[0]);
       if (w) r.looks.push({ ...w, id: e[0] });
@@ -40272,8 +40305,7 @@ var Bodies = class {
   crowd() {
     const l = [];
     for (const e of this.sim.ents) if (!e.hidden && !e.removed && !e.seat) l.push(e);
-    const o = this.sim.officer;
-    if (o) l.push(o);
+    l.push(...this.sim.police);
     for (const v of this.sim.acts.loose) l.push({ id: -v.id, x: v.x, y: v.y, dir: 0, jam: 0, slip: 0 });
     for (const p of this.sim.transit.parked()) l.push({ id: -999, x: p.x, y: p.y, dir: 0, jam: 0, slip: 0, big: 0.24 });
     return l;
@@ -40589,7 +40621,7 @@ var free = [false, true].map((shut) => {
 var corner = Uint8Array.from({ length: N }, (_, k) => canStand(k % NX / 2 + 0.5, (k / NX | 0) / 2 + 0.5, false, 0.17) ? 1 : 0);
 var cellCost = Float32Array.from({ length: N }, (_, k) => CITY.cost[((k / NX | 0) >> 1) * W2 + (k % NX >> 1)]);
 var costOf = (k) => cellCost[k];
-function dock(x, y, open) {
+function dock(x, y, open, slim = 0.16) {
   const ci = Math.floor(x * 2), cj = Math.floor(y * 2), tight = canStand(x, y, false, 0.17);
   let best = -1, bd = 1.35;
   for (let j = cj - 2; j <= cj + 2; j++) for (let i = ci - 2; i <= ci + 2; i++) {
@@ -40601,14 +40633,14 @@ function dock(x, y, open) {
     let ok = true;
     for (let t = 0.2; t < 1 && ok; t += 0.2) {
       const qx = x + (px - x) * t, qy = y + (py - y) * t;
-      ok = tight ? canStand(qx, qy, false, 0.16) : isWalkable(qx, qy);
+      ok = tight || slim < 0.16 ? canStand(qx, qy, false, slim) : isWalkable(qx, qy);
     }
     if (ok) {
       bd = d;
       best = k;
     }
   }
-  return best;
+  return best < 0 && slim > 0.05 ? dock(x, y, open, slim - 0.055) : best;
 }
 function findPath(sx, sy, tx, ty, storeClosed = false) {
   if (!(sx >= 0 && sy >= 0 && tx >= 0 && ty >= 0 && sx < W2 && sy < H2 && tx < W2 && ty < H2)) return null;
@@ -40725,9 +40757,9 @@ var Pets = class {
   all = [];
   /** players whose animal a car pushed out of the way */
   shoved = /* @__PURE__ */ new Set();
-  spot(near3, r = 12) {
+  spot(near6, r = 12) {
     for (let k = 0; k < 60; k++) {
-      const x = near3 ? near3.x + this.sim.rnd(-r, r) : this.sim.rnd(1, W2 - 1), y = near3 ? near3.y + this.sim.rnd(-r, r) : this.sim.rnd(1, H2 - 1);
+      const x = near6 ? near6.x + this.sim.rnd(-r, r) : this.sim.rnd(1, W2 - 1), y = near6 ? near6.y + this.sim.rnd(-r, r) : this.sim.rnd(1, H2 - 1);
       if (x > 0.6 && y > 0.6 && x < W2 - 0.6 && y < H2 - 0.6 && outside(x, y) && !road(x, y)) return { x, y };
     }
     return { x: 16.5, y: 10.6 };
@@ -41072,6 +41104,8 @@ var CAR = {
 };
 var TAXI = 1;
 var POLICE = 9;
+var AMBULANCE = 10;
+var FIRETRUCK = 11;
 var BLOCK = { west: { x: 1.5, y: 16.72, a: 0.3, from: { x: -13, y: 15.4 } }, south: { x: 25, y: 30.1, a: -Math.PI / 2 - 0.3, from: { x: 27.4, y: 45 } }, north: { x: 28.95, y: 1.6, a: Math.PI / 2 + 0.3, from: { x: 27.46, y: -13 } } };
 var BUS_LINE = { len: 4.4, wid: 1.2, lane: 15.38, speed: 3.6, dwell: 9, away: 17, seats: 10, stops: [{ x: 8, name: "Cafe stop" }, { x: 33.5, name: "Bus Stop" }], doorY: 16.45, reach: 1.5 };
 var TAXI_STAND = { x: 20.5, y: 16.45, wait: 14, again: 40 };
@@ -41079,6 +41113,10 @@ var KERBS = [{ x: 18.6, y: 13.45, route: "W" }, { x: 33.2, y: 13.45, route: "W" 
 var SIGN = { brake: 1, left: 2, right: 4 };
 
 // server/transit.ts
+var PAINT = ["blue", "red", "green", "white", "purple", "orange", "dark blue", "pink", "light blue", "olive", "dark red", "grey"];
+var MODEL = ["sedan", "taxi", "estate car", "hatchback", "beetle", "pickup", "van", "sports car", "jeep"];
+var FORK = 37 + OUT - 16.75;
+var KERB_X = 26.5;
 var MIX = [5, 4, 4, 4, 3, 3, 2.4, 1.2, 2];
 var LEN = (b) => b ? BUS_LINE.len : CAR.len;
 var ROAD = (x, y) => {
@@ -41237,6 +41275,145 @@ var Transit = class {
     p.y = main ? b.from.y + (b.y - b.from.y) * s : b.from.y + (b.y - b.from.y) * p.k;
     p.a = (main ? 0 : head > 0 ? Math.PI / 2 : -Math.PI / 2) + (b.a - (main ? 0 : head > 0 ? Math.PI / 2 : -Math.PI / 2)) * s;
   }
+  // ---------- with a siren ----------
+  calls = [];
+  /** an ambulance or a fire engine comes as close to a place as the streets allow, stays for a while and leaves again */
+  rush(kind, at, stay, here, gone) {
+    let best = { route: "E", s: 0, d: 1e9 };
+    for (const r of ["E", "W", "N"]) {
+      const T = TRACKS[r];
+      for (let s = OUT + 2; s < T.len - OUT - 2; s += 0.5) {
+        const p = along(T, s), d = Math.hypot(p.x - at.x, p.y - at.y) + (r === "N" ? 0 : Math.abs(p.x - 27) < 2.4 ? 3 : 0) + (CROSSINGS.some((c) => Math.hypot(c.x - p.x, c.y - p.y) < 2) ? 1.5 : 0);
+        if (d < best.d - 0.01) best = { route: r, s, d };
+      }
+    }
+    this.calls.push({ kind, route: best.route, s: best.s, stay, here, gone, t: this.sim.now });
+  }
+  /** the road is closed here for a while: traffic waits */
+  halts = [];
+  halt(x, y, ms) {
+    this.halts.push({ x, y, until: this.sim.now + ms });
+  }
+  answerCalls(now) {
+    if (this.halts.length) this.halts = this.halts.filter((h) => now < h.until);
+    for (const q of [...this.calls]) {
+      const c = this.add(q.route, q.kind);
+      if (!c) {
+        if (now - q.t > 25e3) {
+          this.calls = this.calls.filter((z) => z !== q);
+          q.here();
+          this.sim.later(q.stay, q.gone);
+        }
+        continue;
+      }
+      this.calls = this.calls.filter((z) => z !== q);
+      c.call = { s: q.s, stay: q.stay, until: 0, done: false, here: q.here, gone: q.gone };
+      c.v = 5;
+    }
+    for (const c of this.cars) if (c.call && !c.call.until) {
+      for (const o of this.cars) if (o !== c && !o.call && o.route[0] === c.route[0] && o.s > c.s && o.s - c.s < 9) o.way = now + 1200;
+    }
+  }
+  // ---------- cars at the kerb, and whoever drives off in one ----------
+  /** two cars stand on the avenue in every match, whether anybody is interested in them or not */
+  kerb = [];
+  parkCars() {
+    const l = [0, 2, 3, 4, 5, 7, 8].sort(() => this.sim.r() - 0.5);
+    this.kerb = [{ id: 981 + Math.floor(this.sim.r() * 4) * 2, kind: l[0], x: KERB_X, y: 25.45 }, { id: 982 + Math.floor(this.sim.r() * 4) * 2, kind: l[1], x: KERB_X, y: 20.75 }];
+  }
+  door(id) {
+    const k = this.kerb.find((q) => q.id === id);
+    return k ? { x: 25.5, y: k.y } : null;
+  }
+  steal(id, e) {
+    const i = this.kerb.findIndex((q) => q.id === id);
+    if (i < 0) return null;
+    const k = this.kerb.splice(i, 1)[0];
+    this.sim.releaseSeat(e);
+    if (e.activity) this.sim.acts.end(e);
+    if (e.onBike) this.sim.acts.leave(e);
+    const c = { id: k.id, kind: k.kind, route: "N", s: 37 + OUT - k.y, v: 0, x: k.x, y: k.y, a: -Math.PI / 2, brake: false, horn: 0, stuck: 0, seen: 0, shock: 0, lat: 1, own: { e, dir: "N", fast: false, ran: /* @__PURE__ */ new Set(), t0: this.sim.now } };
+    this.cars.push(c);
+    e.hidden = true;
+    e.car = c.id;
+    e.umbrella = false;
+    e.item = 0;
+    e.job = false;
+    return c;
+  }
+  look(c) {
+    return `The car: ${PAINT[(c.id * 7 + c.kind) % PAINT.length]}, ${MODEL[c.kind % MODEL.length]}.`;
+  }
+  stolen(e) {
+    return this.cars.find((c) => c.own?.e === e);
+  }
+  /** out of the car, next to it */
+  eject(e, why) {
+    const c = this.stolen(e);
+    if (!c) return;
+    c.own = void 0;
+    c.shock = this.sim.now + 9e3;
+    e.car = void 0;
+    if (why === "out") {
+      this.cars = this.cars.filter((q) => q !== c);
+      return;
+    }
+    e.hidden = false;
+    for (const [d, k] of [[1, 0], [1, -0.7], [1, 0.7], [1.5, 0]]) for (const s of [1, -1]) {
+      const x = c.x - Math.sin(c.a) * d * s + Math.cos(c.a) * k, y = c.y + Math.cos(c.a) * d * s + Math.sin(c.a) * k;
+      if (canStand(x, y)) {
+        e.x = x;
+        e.y = y;
+        if (e.pid) this.sim.shoved.add(e.pid);
+        return;
+      }
+    }
+    e.x = c.x;
+    e.y = c.y;
+  }
+  /** the drive ends: somebody stands in the way, the street is closed, or the car is out of town */
+  onDrive = () => {
+  };
+  /** a red light, with somebody watching or not */
+  onRan = () => {
+  };
+  /** at the wheel. Returns how far the road is free, and whether the drive is over */
+  wheel(c, d, now) {
+    const o = c.own;
+    if (c.s < FORK) c.route = o.dir;
+    for (const q of this.cars) if (q !== c && !q.own && q.route[0] === "N" && q.s > c.s && q.s - c.s < 7) q.way = now + 900;
+    CROSSINGS.forEach((q, k) => {
+      const f2 = (q.x - c.x) * Math.cos(c.a) + (q.y - c.y) * Math.sin(c.a), w = Math.abs(-(q.x - c.x) * Math.sin(c.a) + (q.y - c.y) * Math.cos(c.a));
+      if (w < 1.2 && Math.abs(f2) < 0.5 && !o.ran.has(k)) {
+        o.ran.add(k);
+        if (lightNow(k, this.t, this.red) === 0) this.onRan(o.e, k, c);
+      }
+    });
+    const p = this.patrol;
+    if (p && p.k > 0.5) {
+      const f2 = (p.x - c.x) * Math.cos(c.a) + (p.y - c.y) * Math.sin(c.a), w = Math.abs(-(p.x - c.x) * Math.sin(c.a) + (p.y - c.y) * Math.cos(c.a));
+      if (w < 3 && f2 > 0 && f2 < 6) {
+        d = Math.min(d, Math.max(0, f2 - 2));
+        if (f2 < 3 && c.v < 0.5) {
+          this.onDrive(o.e, "block", c);
+          return { d: 0, over: true };
+        }
+      }
+    }
+    for (const q of this.sim.police) {
+      const f2 = (q.x - c.x) * Math.cos(c.a) + (q.y - c.y) * Math.sin(c.a), w = Math.abs(-(q.x - c.x) * Math.sin(c.a) + (q.y - c.y) * Math.cos(c.a));
+      if (w < 0.95 && f2 > 0 && f2 < 5) d = Math.min(d, Math.max(0, f2 - CAR.len / 2 - 0.45));
+      if (now - o.t0 > 2500 && c.v < 1.1 && Math.hypot(q.x - c.x, q.y - c.y) < 2.1) {
+        this.onDrive(o.e, "cop", c);
+        return { d: 0, over: true };
+      }
+    }
+    if (c.s >= TRACKS[c.route].len - OUT - 3.4) {
+      this.onDrive(o.e, "out", c);
+      return { d, over: true };
+    }
+    return { d, over: false };
+  }
   // ---------- lifts: friends, colleagues, deliveries ----------
   lift() {
     return this.cars.find((c) => c.lift && !c.lift.done);
@@ -41297,7 +41474,7 @@ var Transit = class {
         }
       }
     }
-    if (now < this.spawnAt || this.cars.length >= this.want + 5 || this.cars.filter((c) => c.s > OUT * 0.9 && c.s < TRACKS[c.route].len - OUT).length >= this.want) return;
+    if (now < this.spawnAt || this.cars.length >= this.want + 5 || this.cars.filter((c) => !c.call && c.s > OUT * 0.9 && c.s < TRACKS[c.route].len - OUT).length >= this.want) return;
     this.spawnAt = now + 900 + this.sim.r() * 2600;
     const l = ["E", "E", "EN", "W", "W", "WN", "N", "N", "NE", "NW"];
     this.add(l[Math.floor(this.sim.r() * l.length)], this.model());
@@ -41367,17 +41544,17 @@ var Transit = class {
   }
   /** somebody in the road looks again before walking into the next lane */
   coming(x, y, ux, uy) {
-    const near3 = (cx, cy, a, hl, hw, v) => {
+    const near6 = (cx, cy, a, hl, hw, v) => {
       if (v < 1) return false;
       const ca = Math.cos(a), sa = Math.sin(a), lat = (px, py) => Math.abs(-(px - cx) * sa + (py - cy) * ca), u = (x - cx) * ca + (y - cy) * sa;
       return u > -hl && u < hl + 0.5 + v * 0.95 && lat(x, y) > hw + 0.14 && lat(x + ux * 0.6, y + uy * 0.6) < hw + 0.2;
     };
-    return this.cars.some((c) => near3(c.x, c.y, c.a, CAR.len / 2, CAR.wid / 2, c.v)) || this.bus.phase !== "away" && near3(this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2, this.bus.v);
+    return this.cars.some((c) => near6(c.x, c.y, c.a, CAR.len / 2, CAR.wid / 2, c.v)) || this.bus.phase !== "away" && near6(this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2, this.bus.v);
   }
   /** a car that stands still is something to walk around */
   parked() {
     const l = [];
-    for (const c of [...this.cars, ...this.patrol ? [{ ...this.patrol, v: 0 }] : []]) if (c.v < 1) for (const k of [-0.62, 0, 0.62]) l.push({ x: c.x + Math.cos(c.a) * k, y: c.y + Math.sin(c.a) * k });
+    for (const c of [...this.cars, ...this.patrol ? [{ ...this.patrol, v: 0 }] : [], ...this.kerb.map((k) => ({ ...k, a: Math.PI / 2, v: 0 }))]) if (c.v < 1) for (const k of [-0.62, 0, 0.62]) l.push({ x: c.x + Math.cos(c.a) * k, y: c.y + Math.sin(c.a) * k });
     return l;
   }
   /** may somebody step onto the road here now? With a direction, both lanes are looked at. */
@@ -41433,14 +41610,14 @@ var Transit = class {
   update(dt, now) {
     this.t += dt;
     this.movePatrol(dt);
+    if (this.calls.length || this.halts.length || this.cars.some((c) => c.call)) this.answerCalls(now);
     this.spawn(now);
     if (this.red) this.redUntil.forEach((t, k) => {
       if (t && now > t) this.release(k);
     });
     this.onRoad = [];
     for (const e of this.sim.ents) if (!e.hidden && !e.removed && ROAD(e.x, e.y)) this.onRoad.push(e);
-    const o = this.sim.officer;
-    if (o && ROAD(o.x, o.y)) this.onRoad.push(o);
+    for (const o of this.sim.police) if (ROAD(o.x, o.y)) this.onRoad.push(o);
     for (const e of this.sim.ents) if (!e.hidden && !e.removed && !e.down && (e.anim === A.walk || e.anim === A.run && ROAD(e.x, e.y))) {
       const a = e.dir * Math.PI / 4, x = e.x + Math.cos(a) * 0.45, y = e.y + Math.sin(a) * 0.45;
       if (ROAD(x, y) && !(e.brain && !e.pid && (e.brain.bold ?? 0) > now)) this.onRoad.push({ x, y, soon: true });
@@ -41449,7 +41626,7 @@ var Transit = class {
     for (const v of this.sim.acts.loose) if (ROAD(v.x, v.y)) this.onRoad.push({ x: v.x, y: v.y, soon: true });
     for (const c of [...this.cars]) {
       const T = TRACKS[c.route];
-      let { d, person } = this.ahead(c.route, c.s, CAR.len, CAR.wid, c, 5);
+      let { d, person } = this.ahead(c.route, c.s, CAR.len, CAR.wid, c, 5, !!c.own?.fast);
       if (person) {
         if (!c.seen) c.seen = now + 300 + this.sim.r() * 280;
         if (now < c.seen && c.v > 1) {
@@ -41459,8 +41636,37 @@ var Transit = class {
         }
       } else if (c.seen && now > c.seen + 400) c.seen = 0;
       if (c.stuck > 5) d = Math.max(d, 0.14);
+      if (c.jam && c.jam > 5 && this.inJunction(c.x, c.y, CAR.len, c.a) && !this.cars.some((o) => o !== c && (o.jam ?? 0) > c.jam)) c.squeeze = now + 2600;
+      if ((c.squeeze ?? 0) > now && !person) d = Math.max(d, 0.7);
       if (now < c.shock) d = 0;
-      d = Math.min(d, this.line(c.route, c.s, CAR.len, c));
+      const siren = !!c.call, hurry = siren || (c.way ?? 0) > now || !!c.own?.fast;
+      if (!hurry) d = Math.min(d, this.line(c.route, c.s, CAR.len, c));
+      if (!siren) for (const h of this.halts) {
+        const f2 = (h.x - c.x) * Math.cos(c.a) + (h.y - c.y) * Math.sin(c.a), w = Math.abs(-(h.x - c.x) * Math.sin(c.a) + (h.y - c.y) * Math.cos(c.a));
+        if (w < 1 && f2 > 0 && f2 < 6) d = Math.min(d, Math.max(0, f2 - CAR.len / 2 - 0.7));
+      }
+      if (c.own) {
+        const w = this.wheel(c, d, now);
+        d = w.d;
+        if (!this.cars.includes(c)) continue;
+        if (w.over) d = 0;
+      }
+      if (c.call && !c.call.done) {
+        const q = c.call, f2 = q.s - c.s;
+        if (q.until) {
+          d = 0;
+          if (now > q.until) {
+            q.done = true;
+            q.gone();
+          }
+        } else {
+          d = Math.min(d, Math.max(0, f2));
+          if (f2 < 0.4 || c.v < 0.05 && f2 < 6 && (c.stuck += dt) > 3) {
+            q.until = now + q.stay;
+            q.here();
+          }
+        }
+      }
       if (c.fare && !c.fare.done) {
         const f2 = TAXI_STAND.x - 0.2 - c.x;
         if (c.fare.until) {
@@ -41491,14 +41697,20 @@ var Transit = class {
           L.who?.out();
         }
       }
-      const v = this.drive(c.v, d, CAR.speed * (this.sim.rain ? 0.85 : 1) * (this.sim.power ? 0.72 : 1), dt);
+      const v = this.drive(c.v, d, c.own ? c.own.fast ? 5.3 : 3.2 : siren ? c.call.done ? 3.6 : 5.4 : hurry ? 4.7 : CAR.speed * (this.sim.rain ? 0.85 : 1) * (this.sim.power ? 0.72 : 1), dt);
       c.brake = v < c.v - 0.01 || v < 0.05;
       c.v = v;
       c.s += v * dt;
-      const p = along(T, c.s);
+      const p = along(TRACKS[c.route], c.s);
       c.x = p.x;
       c.y = p.y;
       c.a = p.a;
+      if (c.lat) {
+        c.lat = Math.max(0, c.lat - v * dt / 2.6);
+        const q = c.lat * c.lat * (3 - 2 * c.lat);
+        c.x += (KERB_X - 27.46) * q;
+        if (v > 0.4) c.a += Math.sin(Math.PI * c.lat) * 0.32;
+      }
       this.strike(c.x, c.y, c.a, CAR.len, CAR.wid, c.v, "car", () => {
         c.shock = now + 2600;
         c.v *= 0.35;
@@ -41507,6 +41719,7 @@ var Transit = class {
           this.onHorn(c.x, c.y);
         }
       });
+      c.jam = !person && v < 0.08 && !c.own && this.inJunction(c.x, c.y, CAR.len, c.a) ? (c.jam ?? 0) + dt : 0;
       if (person && v < 0.7) {
         c.stuck += dt;
         if (c.stuck > 1.6 && now > c.horn) {
@@ -41606,13 +41819,14 @@ var Transit = class {
     const b = c.brake ? SIGN.brake : 0, f2 = c.fare && !c.fare.done ? TAXI_STAND.x - c.x : c.lift && !c.lift.done ? Math.abs(KERBS[c.lift.k].x - c.x) : 99;
     if (Math.abs(f2) < 3.5) return b | SIGN.left | SIGN.right;
     if (c.route.length < 2) return b;
+    if (c.own && c.s >= FORK + 4) return b;
     const app2 = APPROACH[c.route], to = app2 === "e" ? 25.7 - c.x : app2 === "w" ? c.x - 28.6 : c.y - 16.6;
     if (to > 6 || to < -3.4) return b;
     return b | (c.route === "EN" || c.route === "NW" ? SIGN.left : SIGN.right);
   }
   snap() {
     const b = this.bus;
-    return { cars: this.cars.map((c) => [c.id, Math.round(c.x * 100), Math.round(c.y * 100), Math.round(c.a * 57.2958), c.kind, this.signs(c)]).concat(this.patrol ? [[990, Math.round(this.patrol.x * 100), Math.round(this.patrol.y * 100), Math.round(this.patrol.a * 57.2958), POLICE, 0]] : []), bus: b.phase === "away" || !this.busOn ? null : { x: Math.round(b.x * 100) / 100, doorsOpen: b.phase === "stop" && this.sim.now < b.until - 500, n: this.aboard.length }, tl: Math.round(this.t % 14e3 * 10) / 10, ...this.red ? { red: this.red } : {} };
+    return { cars: this.cars.map((c) => [c.id, Math.round(c.x * 100), Math.round(c.y * 100), Math.round(c.a * 57.2958), c.kind, this.signs(c)]).concat(this.patrol ? [[990, Math.round(this.patrol.x * 100), Math.round(this.patrol.y * 100), Math.round(this.patrol.a * 57.2958), POLICE, 0]] : []).concat(this.kerb.map((k) => [k.id, Math.round(k.x * 100), Math.round(k.y * 100), -90, k.kind, 0])), bus: b.phase === "away" || !this.busOn ? null : { x: Math.round(b.x * 100) / 100, doorsOpen: b.phase === "stop" && this.sim.now < b.until - 500, n: this.aboard.length }, tl: Math.round(this.t % 14e3 * 10) / 10, ...this.red ? { red: this.red } : {} };
   }
 };
 
@@ -41642,7 +41856,7 @@ var StreetLife = class {
     return null;
   }
   free(e) {
-    return !!e?.brain && !e.pid && !e.hidden && !e.removed && !e.onBike && !e.activity && !e.down && e.anim !== A.arrested && !e.seat && this.company(e.id) === null;
+    return !!e?.brain && !e.pid && !e.hidden && !e.removed && !e.onBike && !e.activity && !e.down && e.anim !== A.arrested && !e.seat && !(this.sim.hunt?.isAgent(e.id) && this.sim.hunt.onDuty) && this.company(e.id) === null;
   }
   /** `e` comes along with `lead` for a while */
   join(e, lead, secs) {
@@ -41878,15 +42092,15 @@ var StreetLife = class {
   heads(now) {
     if (now < this.lookAt) return;
     this.lookAt = now + 350;
-    const sim = this.sim, o = sim.officer, run = [];
-    if (o && o.anim === A.run) run.push({ x: o.x, y: o.y, police: true, id: 0 });
+    const sim = this.sim, run = [];
+    for (const o of sim.police) if (o.anim === A.run) run.push({ x: o.x, y: o.y, police: true, id: 0 });
     for (const e of sim.ents) if (!e.hidden && !e.removed && e.anim === A.run && !e.brain?.act?.run) run.push({ x: e.x, y: e.y, police: false, id: e.id });
     for (const q of run) for (const e of sim.around(q.x, q.y, q.police ? 4.2 : 2.1)) {
       if (e.id === q.id || now < (this.turned.get(e.id) ?? 0) || e.down || !sim.sameRoom(q.x, q.y, e.x, e.y)) continue;
       this.turned.set(e.id, now + 9e3 + sim.r() * 6e3);
       if (sim.r() > (q.police ? 0.75 : 0.3)) continue;
-      const near3 = Math.hypot(e.x - q.x, e.y - q.y) < 1.5;
-      if (near3 && q.police) sim.bodies.aside(e, q);
+      const near6 = Math.hypot(e.x - q.x, e.y - q.y) < 1.5;
+      if (near6 && q.police) sim.bodies.aside(e, q);
       if (e.brain.mode === "act" && e.brain.act?.poi && !q.police) {
         e.dir = dirOf(q.x - e.x, q.y - e.y);
         continue;
@@ -42101,11 +42315,11 @@ var ActivitySystem = class {
   stations(kind) {
     return CITY.pois.filter((p) => p.kind === kind);
   }
-  freeStation(kind, near3) {
+  freeStation(kind, near6) {
     let free2 = this.stations(kind).filter((p) => !this.taken.has(p.id));
     if (!free2.length) return null;
-    if (near3) free2 = free2.sort((a, b) => Math.hypot(a.x - near3.x, a.y - near3.y) - Math.hypot(b.x - near3.x, b.y - near3.y));
-    return near3 ? free2[0] : free2[Math.floor(this.sim.r() * free2.length)];
+    if (near6) free2 = free2.sort((a, b) => Math.hypot(a.x - near6.x, a.y - near6.y) - Math.hypot(b.x - near6.x, b.y - near6.y));
+    return near6 ? free2[0] : free2[Math.floor(this.sim.r() * free2.length)];
   }
   reserve(p, e) {
     this.taken.set(p.id, e.id);
@@ -42548,6 +42762,7 @@ var Sim = class {
   }
   /** Create population. humanCount characters are owned by players (pids). Returns map pid->entity id */
   populate(pids, npcCount, poolCount = 3) {
+    this.transit.parkCars();
     const total = pids.length + npcCount + poolCount;
     const ids = Array.from({ length: total }, (_, k2) => k2 + 1);
     for (let i = ids.length - 1; i > 0; i--) {
@@ -42726,10 +42941,10 @@ var Sim = class {
     }
     return "wander";
   }
-  freeSeat(kinds, near3) {
+  freeSeat(kinds, near6) {
     let opts = poisOf(kinds).filter((p) => !this.seatTaken.has(p.id));
     if (!opts.length) return null;
-    if (near3) opts = opts.sort((a, b) => Math.hypot(a.x - near3.x, a.y - near3.y) - Math.hypot(b.x - near3.x, b.y - near3.y)).slice(0, 4);
+    if (near6) opts = opts.sort((a, b) => Math.hypot(a.x - near6.x, a.y - near6.y) - Math.hypot(b.x - near6.x, b.y - near6.y)).slice(0, 4);
     return this.pick(opts);
   }
   makeActivity(e, kind) {
@@ -42895,7 +43110,12 @@ var Sim = class {
       else if (prev.kind === "buyCafe") act = this.makeActivity(e, this.r() < 0.6 ? "terraceSit" : "cafeSit");
       if (act && act.kind === "browse") act.chain = 0;
     }
-    for (let t = 0; t < 6 && !act; t++) act = this.makeActivity(e, this.chooseKind(e));
+    const no = this.crimes;
+    if (act && no?.closed(act.target)) act = null;
+    for (let t = 0; t < 9 && !act; t++) {
+      act = this.makeActivity(e, t < 6 ? this.chooseKind(e) : "wander");
+      if (act && no?.closed(act.target)) act = null;
+    }
     if (!act) act = this.makeActivity(e, "wander");
     if (this.storeClosed && act.poi && (act.poi.kind === "store_browse" || act.poi.kind === "store_counter") && !inStore(e.x, e.y)) {
       act = { kind: "confused", target: { x: 33.5 + this.rnd(-1.2, 1.2), y: 11.7 + this.rnd(-0.3, 0.4) }, anim: A.confused, dur: this.rnd(2.5, 4) };
@@ -43061,6 +43281,7 @@ var Sim = class {
   updateBrain(e, dt) {
     const b = e.brain;
     if (e.down) return;
+    if (this.hunt && (this.hunt.walks(e, dt) || this.hunt.waits(e))) return;
     if (this.city.march && this.city.walks(e, dt)) return;
     if (this.street.walks.has(e.id) && this.street.escort(e, dt)) return;
     driftNeeds(b.needs, dt, e.onBike ? "ride" : e.activity ? "sport" : e.anim === A.sit ? "sit" : e.anim === A.walk ? "walk" : "idle");
@@ -43259,7 +43480,7 @@ var Sim = class {
   }
   /** `credit` = seconds of walking this step may use up */
   playerMove(e, x, y, credit) {
-    if (e.anim === A.arrested || e.removed || e.hidden || e.down) return false;
+    if (e.anim === A.arrested || e.removed || e.hidden || e.down || (e.held ?? 0) > this.now) return false;
     const d = Math.hypot(x - e.x, y - e.y);
     const running = e.run && !e.onBike && e.breath > -0.5;
     const maxD = this.acts.speedFor(e, running ? RUN.speed : PLAYER_SPEED) * Math.max(0.05, credit) * 1.35 + 0.15;
@@ -43283,7 +43504,7 @@ var Sim = class {
     return closureBlocks(this.storeClosed, ox, oy, nx, ny);
   }
   playerAction(e, type, pick = -1) {
-    if (e.anim === A.arrested || e.removed || e.down) return null;
+    if (e.anim === A.arrested || e.removed || e.down || e.hidden && !e.aboard || (e.held ?? 0) > this.now) return null;
     if (e.aboard) {
       if (type !== "bell" && type !== "board") return null;
       if (this.transit.doorsOpen()) return this.transit.alight(e);
@@ -43485,10 +43706,10 @@ var Sim = class {
       e.anim = A.idle;
       return null;
     }
-    const near3 = (kind, reach) => CITY.pois.filter((p) => p.kind === kind && Math.hypot(p.x - e.x, p.y - e.y) <= reach && !this.acts.taken.has(p.id)).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
+    const near6 = (kind, reach) => CITY.pois.filter((p) => p.kind === kind && Math.hypot(p.x - e.x, p.y - e.y) <= reach && !this.acts.taken.has(p.id)).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
     if (e.seat) this.releaseSeat(e);
     const inGym = e.x >= GYM.x0 - 0.5 && e.x <= GYM.x1 + 0.3 && e.y >= GYM.y0 - 0.6 && e.y <= GYM.y1 + 0.6;
-    const gym = near3("gym_station", inGym ? 6 : ACTIVITIES.gym.reach);
+    const gym = near6("gym_station", inGym ? 6 : ACTIVITIES.gym.reach);
     if (gym) {
       this.acts.begin(e, "gym", gym);
       e.actions.push({ type: "lift", zone });
@@ -43496,7 +43717,7 @@ var Sim = class {
     }
     if (inGym) return "All dumbbell stations are busy";
     const onCourt = e.x >= COURT.x0 - 0.5 && e.x <= COURT.x1 + 0.5 && e.y >= COURT.y0 - 0.6 && e.y <= COURT.y1 + 0.6;
-    const hoop = near3("hoop_spot", onCourt ? 9 : ACTIVITIES.hoops.reach);
+    const hoop = near6("hoop_spot", onCourt ? 9 : ACTIVITIES.hoops.reach);
     if (hoop) {
       this.acts.begin(e, "hoops", hoop);
       return null;
@@ -43553,8 +43774,12 @@ var Sim = class {
   aliases() {
     return [...this.alias].flatMap(([e, a]) => {
       const x = this.byId.get(e);
-      return x ? [{ ...x.app, id: a }] : [];
+      return x ? [{ ...this.faceOf(x), id: a }] : [];
     });
+  }
+  /** the stand-ins everybody has to know about */
+  uniforms(me) {
+    return this.ents.filter((e) => e.badge && !e.removed && e.id !== me).map((e) => ({ ...this.faceOf(e), id: this.aliasOf(e) }));
   }
   arrest(e) {
     this.releaseSeat(e);
@@ -43585,6 +43810,13 @@ var Sim = class {
     this.queue.push({ t: this.now + ms, fn });
   }
   officer = null;
+  /** a second one, for a while */
+  partner = null;
+  hunt = null;
+  crimes = null;
+  get police() {
+    return [this.officer, this.partner].filter((o) => !!o);
+  }
   /** objects on the ground */
   /** `on`: inside the bag of somebody who has no idea */
   drops = [];
@@ -43624,7 +43856,7 @@ var Sim = class {
   footage(cam, n) {
     const c = CAMERAS[cam], no = /* @__PURE__ */ new Map(), ids = Array.from({ length: 60 }, (_, k) => k + 1).sort(() => this.r() - 0.5), l = this.tape.slice(-n);
     if (!l.length) return [];
-    return l.map((f2) => ({ ...f2, t: f2.t - l[0].t, off: f2.off && camCovers(c, f2.off.x, f2.off.y) ? f2.off : void 0, drone: void 0, wreck: void 0, pig: void 0, left: void 0, e: f2.e.filter((e) => camCovers(c, e[1] / 100, e[2] / 100)).map((e) => {
+    return l.map((f2) => ({ ...f2, t: f2.t - l[0].t, off: f2.off && camCovers(c, f2.off.x, f2.off.y) ? f2.off : void 0, drone: void 0, wreck: void 0, off2: void 0, ring: void 0, left: void 0, e: f2.e.filter((e) => camCovers(c, e[1] / 100, e[2] / 100)).map((e) => {
       let i = no.get(e[0]);
       if (!i) no.set(e[0], i = ids[no.size % 60]);
       return [i, e[1], e[2], e[3], e[4], e[5], e[6]];
@@ -43646,10 +43878,13 @@ var Sim = class {
   alias = /* @__PURE__ */ new Map();
   aliasN = 0;
   veiled(e) {
+    if (e.badge) return true;
     if (!e.umbrella || e.anim === A.arrested) return false;
-    if (this.pigeonSees(e.x, e.y)) return false;
-    const o = this.officer;
-    if (o && Math.hypot(o.x - e.x, o.y - e.y) <= 2.6) return false;
+    if (this.police.some((o) => Math.hypot(o.x - e.x, o.y - e.y) <= 2.6)) return false;
+    {
+      const a = this.hunt?.onDuty ? this.byId.get(this.hunt.agent.id) : null;
+      if (a && Math.hypot(a.x - e.x, a.y - e.y) <= 3.2) return false;
+    }
     return !this.live(e.x, e.y).some((c) => !veiledFrom(c, e, this.rain));
   }
   aliasOf(e) {
@@ -43659,15 +43894,26 @@ var Sim = class {
       a = 101 + this.aliasN;
       while ([...this.alias.values()].includes(a)) a = a >= 190 ? 101 : a + 1;
       this.alias.set(e.id, a);
-      this.onAlias(a, e.app);
+      this.onAlias(a, this.faceOf(e), !!e.badge);
     }
     return a;
   }
   unalias(e) {
     this.alias.delete(e.id);
   }
+  /** what somebody looks like to everybody else */
+  faceOf(e) {
+    return e.badge ? { id: e.id, skin: e.app.skin, hair: 0, hairStyle: 0, shirt: 3, pants: 1, hat: 0, bag: false, cast: OFFICER_CAST } : e.app;
+  }
+  onSound = () => {
+  };
   onAlias = () => {
   };
+  /** the picture a player gets: nobody but the person inside knows who is in the uniform */
+  streetSnapshot(full, me) {
+    const l = this.ents.filter((e) => e.badge && e.id !== me && !e.hidden && !e.removed);
+    return l.length ? { ...full, e: full.e.map((f2) => l.some((e) => e.id === f2[0]) ? [this.aliasOf(this.byId.get(f2[0])), ...f2.slice(1)] : f2) } : full;
+  }
   /** the number the detective uses for somebody -> the real one */
   realId(id) {
     if (id < 100) return id;
@@ -43708,88 +43954,6 @@ var Sim = class {
       return g2;
     });
     return s;
-  }
-  // ---------------- The detective's pigeon ----------------
-  pigeon = null;
-  pigeonAt = 0;
-  onPigeon = () => {
-  };
-  sendPigeon(x, y) {
-    if (this.pigeon) return "The pigeon is already out.";
-    if (this.now < this.pigeonAt) return `The pigeon is eating. Ready in ${Math.ceil((this.pigeonAt - this.now) / 1e3)} s.`;
-    if (inStore(x, y) || inOffice(x, y)) return "The pigeon stays outdoors.";
-    const h = this.officer ?? { x: 20, y: 12 };
-    this.pigeon = { x: h.x, y: h.y, hx: x, hy: y, tx: x, ty: y, mode: "fly", yaw: Math.atan2(y - h.y, x - h.x), until: this.now + PIGEON.out, wait: 0, near: /* @__PURE__ */ new Map(), scared: false };
-    return null;
-  }
-  /** the camera on its head: whoever is close to it outdoors */
-  pigeonSees(x, y) {
-    const p = this.pigeon;
-    return !!p && !inStore(x, y) && !inOffice(x, y) && Math.hypot(p.x - x, p.y - y) <= PIGEON.r;
-  }
-  /** what a pigeon finds interesting: food first of all. Nervous people and things that do not belong to them come next. */
-  pigeonTaste = () => 0;
-  updatePigeon(dt, now) {
-    const p = this.pigeon;
-    if (!p) return;
-    const go = (v) => {
-      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), s = Math.min(d, v * dt);
-      if (d > 1e-3) {
-        p.x += dx / d * s;
-        p.y += dy / d * s;
-        p.yaw = Math.atan2(dy, dx);
-      }
-      return d <= s + 0.02;
-    };
-    if (p.mode === "home") {
-      if (go(7) || now > p.until + 9e3) {
-        this.onPigeon(p);
-        this.pigeon = null;
-        this.pigeonAt = now + PIGEON.rest;
-      }
-      return;
-    }
-    if (p.mode === "fly") {
-      if (go(6)) {
-        p.mode = "peck";
-        p.wait = now + 900;
-      }
-      return;
-    }
-    const crowd = this.ents.filter((e) => !e.hidden && !e.removed && Math.hypot(e.x - p.x, e.y - p.y) < 4.5);
-    if (crowd.some((e) => (e.anim === A.run || e.anim === A.bike) && Math.hypot(e.x - p.x, e.y - p.y) < 1.5)) p.scared = true;
-    if (p.scared || now >= p.until) {
-      const o = this.officer ?? { x: 20, y: 12 };
-      p.mode = "home";
-      p.tx = o.x;
-      p.ty = o.y;
-      return;
-    }
-    for (const e of crowd) if (Math.hypot(e.x - p.x, e.y - p.y) < 1.8) p.near.set(e.id, (p.near.get(e.id) ?? 0) + dt * (0.4 + this.pigeonTaste(e)));
-    if (p.mode === "peck") {
-      if (now < p.wait) return;
-      const best = crowd.filter((e) => Math.hypot(e.x - p.hx, e.y - p.hy) < 6).map((e) => ({ e, w: this.pigeonTaste(e) * (0.5 + this.r()) })).sort((a, b) => b.w - a.w)[0];
-      p.mode = "walk";
-      p.wait = now + 2600;
-      if (best && best.w > 0.25) {
-        const a = Math.atan2(p.y - best.e.y, p.x - best.e.x) + this.rnd(-0.9, 0.9);
-        p.tx = best.e.x + Math.cos(a) * 1.4;
-        p.ty = best.e.y + Math.sin(a) * 1.4;
-        p.eye = best.e.id;
-      } else {
-        p.tx = p.hx + this.rnd(-3, 3);
-        p.ty = p.hy + this.rnd(-3, 3);
-      }
-      p.tx = Math.max(0.6, Math.min(W2 - 0.6, p.tx));
-      p.ty = Math.max(0.6, Math.min(31.4, p.ty));
-      return;
-    }
-    if (go(1.5) || now > p.wait) {
-      p.mode = "peck";
-      p.wait = now + this.rnd(900, 2200);
-      const w = p.eye ? this.byId.get(p.eye) : void 0;
-      if (w && Math.hypot(w.x - p.x, w.y - p.y) < 3) p.yaw = Math.atan2(w.y - p.y, w.x - p.x);
-    }
   }
   /** free citizens around a point, nearest first */
   around(x, y, r) {
@@ -43962,7 +44126,6 @@ var Sim = class {
     this.bodies.update(dt, now);
     this.pets.update(dt, now);
     this.updateLoops(now);
-    this.updatePigeon(dt, now);
     this.air.update(dt);
     if (this.perf && now > this.perf.until) this.perf = null;
     if (this.storeClosed && (this.event === "closure" || this.event === "blackout") && now > this.closureUntil) this.storeClosed = false;
@@ -43993,7 +44156,9 @@ var Sim = class {
       ball: this.acts.court.loose ? [Math.round(this.acts.court.loose.x * 100), Math.round(this.acts.court.loose.y * 100)] : void 0,
       power: this.power || this.outage.size ? { off: !!this.power, camsOff: CAMERAS.map((c) => c.id).filter((id) => !this.camOnline(id)) } : void 0,
       off: this.officer?.snap(),
-      pig: this.pigeon ? [Math.round(this.pigeon.x * 100), Math.round(this.pigeon.y * 100), this.pigeon.mode === "fly" || this.pigeon.mode === "home" ? 1 : this.pigeon.mode === "walk" ? 2 : 0, Math.round(this.pigeon.yaw * 180 / Math.PI)] : void 0,
+      ...this.crimes?.snap(),
+      ...this.partner ? { off2: this.partner.snap() } : {},
+      ...this.hunt?.sweep ? { ring: [Math.round(this.hunt.sweep.x * 10), Math.round(this.hunt.sweep.y * 10), Math.round(SWEEP.r * 10), Math.max(0, Math.ceil((this.hunt.sweep.until - this.now) / 1e3))] } : {},
       drops: this.drops.length ? this.drops.filter((d) => !d.hidden && (!filter || this.seenAt(d.x, d.y))).map((d) => [DROP_LOOK.indexOf(d.kind), Math.round(d.x * 100), Math.round(d.y * 100)]) : void 0
     };
   }
@@ -44006,20 +44171,19 @@ var Sim = class {
     return this.seenAt(e.x, e.y);
   }
   seenAt(x, y) {
-    if (this.air.sees(x, y) || this.pigeonSees(x, y)) return true;
-    const o = this.officer;
-    if (o && Math.hypot(o.x - x, o.y - y) <= OFFICER.cam && this.sameRoom(o.x, o.y, x, y)) return true;
+    if (this.air.sees(x, y) || this.hunt?.agentSees(x, y) || this.hunt?.inSweep(x, y)) return true;
+    for (const o of this.police) if (Math.hypot(o.x - x, o.y - y) <= OFFICER.cam && this.sameRoom(o.x, o.y, x, y)) return true;
     return this.camAt(x, y) >= 0;
   }
   /** an online camera that covers this spot, or -1 */
   camAt(x, y) {
-    for (const c of CAMERAS) if (this.camOnline(c.id) && !this.loops.has(c.id) && camCovers(c, x, y, 0.5)) return c.id;
+    for (const c of CAMERAS) if (this.camOnline(c.id) && !this.crimes?.fog.has(c.id) && !this.loops.has(c.id) && camCovers(c, x, y, 0.5)) return c.id;
     return -1;
   }
   /** the archive walls hide what happens inside from the street */
   sameRoom(ax, ay, bx, by) {
-    const room = (x, y) => inOffice(x, y) ? y >= OFFICE.archiveY ? 2 : 1 : 0;
-    return room(ax, ay) === room(bx, by);
+    const room2 = (x, y) => inOffice(x, y) ? y >= OFFICE.archiveY ? 2 : 1 : 0;
+    return room2(ax, ay) === room2(bx, by);
   }
   /** keep the court full of players and fans while the tournament runs */
   updateTournament(now) {
@@ -44343,9 +44507,349 @@ function viewTasks(ts) {
   return ts.map((t) => ({ id: t.id, label: t.label, progress: t.done ? 1 : Math.round(t.progress * 100) / 100, done: t.done, detail: t.detail, worth: t.worth }));
 }
 
+// shared/crimes.ts
+var MOOD = { at: [20, 46, 76], calm: 0.32, eyes: 0.08, heat: 0.07, pace: 0.035, crime: 5, alarm: 3, loose: 9, missing: 16, ransom: 9, theft: 20, fire: 36, murder: 50, impostor: 18 };
+var FIRE = {
+  grow: 7,
+  out: 9,
+  notice: 3200,
+  /** ms until the engine is called */
+  engine: 13e3,
+  max: 7e4,
+  fog: 7.5,
+  r: 3.6
+};
+
+// server/capers.ts
+var CAPERS = ["snatch", "deal", "badge", "hit", "blaze", "wheels"];
+var near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+var BLAZES = [
+  { b: "records", p: { x: 35.62, y: 21.5 }, s: { x: 36.15, y: 22.3 }, n: "the crates next to City Records", t: () => poisOf("records_desk")[0], w: "the front desk of City Records" },
+  { b: "cafe", p: { x: 9, y: 1.05 }, s: { x: 9.4, y: 1.6 }, n: "the bushes next to the cafe", t: () => poisOf("cafe_counter")[0], w: "the till of the cafe" },
+  { b: "store", p: { x: 38.55, y: 3.7 }, s: { x: 39.2, y: 3.2 }, n: "the bushes behind the mini mart", t: () => poisOf("store_counter")[0], w: "the till of the mini mart" }
+];
+function makeCaper(S, id, K) {
+  const { r, pick, some, at, opt, take, away, person, N: N5, lockers, desk, base, drop, blind } = K, sim = S.sim, C = S.crimes;
+  const stall = { x: 12.5, y: 12.4 }, traits = (e) => {
+    const l = traitsOf(e.app).filter((t) => t.kind !== "top").sort(() => r() - 0.5), f2 = S.fair(l);
+    return f2.length ? f2 : l.slice(0, 1);
+  };
+  const heat = (a, n) => {
+    a.heat = Math.min(100, a.heat + n);
+  }, here = (a) => ({ x: a.ent.x, y: a.ent.y });
+  const get = (kind, thing, k) => some([
+    opt(k + "lock", `Take the ${thing} out of a locker`, "Public lockers next to the mini mart", at(lockers), 2, A.use, 0.4, take(kind)),
+    opt(k + "stall", `Take the ${thing} from behind the flower stall`, "Plaza: on camera, but always busy", at(stall), 2, A.pickup, 0.6, take(kind)),
+    opt(k + "van", `Take the ${thing} from the parked car on the avenue`, "South of the city: no camera, but a long walk", at(VAN), 2.6, A.pickup, 0.75, take(kind))
+  ], 2);
+  const cast = (n, f2 = () => true) => {
+    const l = sim.ents.filter((e) => e.brain && !e.pid && !e.hidden && !e.removed && e.brain.persona !== "clerk" && !S.hunt.isAgent(e.id)), g2 = l.filter(f2);
+    return some(g2.length >= n ? g2 : l, n).map((e) => e.id);
+  };
+  const pos = (n) => {
+    const e = n !== null ? sim.byId.get(n) : void 0;
+    return e && !e.removed && (!e.hidden || e.aboard) && e.brain ? { x: e.x, y: e.y } : null;
+  };
+  if (id === "snatch") {
+    const spots = [{ p: VAN, n: "the parked car on the avenue" }, { p: { x: 29.5, y: 24 }, n: "the container in the alley" }].filter((q) => canStand(q.p.x, q.p.y));
+    let pal = null, held = null, close = 0;
+    const cash = pick([0, 1, 2, 3, 4].map((k) => poisOf("bin")[k]).filter(Boolean).filter((q) => near(q, VAN) > 9)), quiet = blind(), chat = (k) => person("trust" + k, (n) => `Win the trust of citizen #${N5(n)}`, k ? "tourist" : "social", 3.2, (a) => {
+      const e = sim.byId.get(S.lifted.get(a.pid) ?? -1);
+      if (e) {
+        sim.street.come(e, a.ent, 110);
+        pal = e.id;
+      }
+    }, { noise: 0.12, hint: "Stand next to them and talk. They will come along" });
+    const back = (why) => {
+      const e = held;
+      held = null;
+      pal = null;
+      if (!e || e.removed || !e.hidden) return;
+      const p = poisOf("home")[0] ?? { x: 2, y: 16.6 };
+      e.hidden = false;
+      e.taken = false;
+      e.x = p.x;
+      e.y = p.y;
+      e.brain ??= sim.newBrain();
+      sim.startNext(e);
+      S.tell("det", `Citizen #${N5(e.id)} came back`);
+      S.later(5e3, () => {
+        if (e.removed) return;
+        const a = S.agents.get(owner), t = a ? traits(a.ent).slice(0, 2) : [];
+        S.clue("witness", `#${N5(e.id)} is back`, `Citizen #${N5(e.id)} turned up again, unhurt. ${why}${t.length ? ` About the person who took them they remember: ${t.map((q) => q.text).join(" and ")}.` : ""}`, p.x, p.y, 3, { traits: t.map((q) => q.text) });
+      });
+    };
+    let owner = "";
+    return { ...base, title: "Gone Missing", brief: "Make somebody disappear, ask for money, and collect it while everybody is looking for them.", undo: { cash: 4 }, cleanup: () => back("Somebody opened the door and ran."), stages: [
+      { label: "Win somebody\u2019s trust", tip: "Either of them will do. Whoever sees you two together will remember it later.", kind: "do", options: [chat(0), chat(1)] },
+      { label: "Walk them to a place nobody sees", tip: "Two places without a camera. Walk slowly and wait for them. If you run, or lose them, it was all for nothing.", kind: "lead", options: spots.map((q, k) => opt("lead" + k, `Walk together to ${q.n}`, "Slowly: they have to keep up with you", at(q.p), 0, A.idle, 0, () => {
+      }, { passive: true })), watch: (a) => {
+        owner = a.pid;
+        const e = pal !== null ? sim.byId.get(pal) : null, st = a.op.stages[1], w = pal !== null ? sim.street.walks.get(pal) : void 0;
+        if (!e || !w || w.lead !== a.ent.id) {
+          pal = null;
+          close = 0;
+          a.op.at = 0;
+          for (const o of a.op.stages[0].options) o.prog = 0;
+          a.op.marks++;
+          S.tellPlayer(a, "They got suspicious and left. Find somebody else.", "watched");
+          return;
+        }
+        const d = near(e, a.ent), on = spots.some((q) => near(q.p, a.ent) < 2);
+        st.detail = d > 4 ? `They are falling behind (${Math.ceil(d)} m)` : on && d < 2.3 ? "Here. Is anybody looking?" : `#${N5(e.id)} walks with you`;
+        close = on && d < 2.3 ? close + 0.1 : 0;
+        if (close > 0.8) {
+          close = 0;
+          S.step(a);
+        }
+      } },
+      { label: "Make them disappear", tip: "One quick push and the door is shut. They will shout. If anybody is near, wait, but not for too long.", kind: "do", options: [opt("grab", "Push them in and shut the door", "Loud. Nobody should be around", () => pos(pal), 2.2, A.use, 1, (a) => {
+        const e = pal !== null ? sim.byId.get(pal) : null;
+        if (!e) return;
+        const p = here(a), n = e.id;
+        sim.street.walks.delete(e.id);
+        sim.releaseSeat(e);
+        if (e.activity) sim.acts.end(e);
+        e.hidden = true;
+        e.taken = true;
+        e.item = 0;
+        e.umbrella = false;
+        held = e;
+        heat(a, 12);
+        const eyes = sim.around(p.x, p.y, 7).filter((o) => sim.sameRoom(o.x, o.y, p.x, p.y));
+        if (eyes.length) {
+          S.crime(a, p, "Somebody was dragged away", 24);
+          C.panic(p, 6);
+        } else heat(a, 10);
+        const t0 = sim.now;
+        S.later(17e3 + r() * 7e3, () => {
+          const t = traits(a.ent)[0], f2 = S.clue("tip", "Somebody is missing", `Nobody can find citizen #${N5(n)}. They were last seen walking with somebody${t ? `. About that person people remember: ${t.text}` : ""}.`, p.x, p.y, 3, t ? { traits: [t.text] } : {});
+          S.hunt.deed(f2.file ?? 0, `Citizen #${N5(n)} disappeared`, p.x, p.y, t0);
+          C.shock(MOOD.missing);
+          S.tell("det", `Citizen #${N5(n)} was reported missing`);
+        });
+      }, { who: () => pal })] },
+      away({ x: 25, y: 26 }, "Walk away as if nothing had happened. In a moment the whole city will be looking for them.", 9),
+      { label: "Ask for the money", tip: "Make a phone call somewhere no camera and no officer can see you.", kind: "hush", options: quiet.map((p, k) => opt("quiet" + k, `A quiet corner (${place(p)})`, "Any other blind spot will do as well", at(p), 0, A.phone, 0, () => {
+      }, { passive: true })), hold: 5, prog: 0 },
+      { label: "Collect the money", tip: "They know the place, because you told them. Look around before you go near it: somebody may be waiting. A noise somewhere else helps.", kind: "do", options: [opt("cash", `Take the money from the ${place(cash)} bin`, "The police know about this bin", at(cash), 2, A.pickup, 0.6, (a) => {
+        take("cash")(a);
+        S.crime(a, cash, "The money is gone", 10);
+      })], watch: (a) => {
+        if (a.op.told) return;
+        a.op.told = true;
+        S.later(2500, () => {
+          C.shock(MOOD.ransom);
+          S.clue("tip", "A ransom call", `Somebody wants money for the missing person. It has to be left in the bin here: ${place(cash)}. Whoever comes to get it is the one. Or somebody who found it by chance.`, cash.x, cash.y, 3);
+        });
+      } },
+      { ...away(cash, "Get away from there. Then they will open the door.", 8), end: () => back("Somebody left the door open.") }
+    ] };
+  }
+  if (id === "deal") {
+    const four = cast(4), spy = pick(four);
+    let sold = 0;
+    const sell = (n, k) => opt("sell" + k, `Sell to citizen #${N5(n)}`, "Do they keep looking at their phone? Then think again", () => pos(n), 2.8, A.talk, 0.35, (a) => {
+      const p = here(a);
+      if (++sold >= 3) a.carry = { kind: "cash", owner: a.pid };
+      if (n === spy) {
+        const t = traits(a.ent).slice(0, 2);
+        heat(a, 24);
+        a.op.marks++;
+        S.tellPlayer(a, "That was an informant! They are already talking to the police.", "watched");
+        C.shock(MOOD.alarm);
+        S.later(3500, () => {
+          S.clue("tip", "An informant called", `"Somebody has just offered me goods without papers. I took a good look: ${t.map((q) => q.text).join(", ")}."`, p.x, p.y, 3, { traits: t.map((q) => q.text) });
+          C.mobilise(p, "An informant called. I am on my way.");
+        });
+        return;
+      }
+      heat(a, 4);
+      if (r() < 0.4) S.later(9e3 + r() * 9e3, () => S.remember(a, p, "Goods without papers", `Citizen #${N5(n)} was showing something around that has no papers. They bought it from somebody here.`));
+    }, { who: () => pos(n) ? n : null });
+    return { ...base, title: "No Questions Asked", brief: "Sell goods without papers. One of your customers works for the police.", undo: { goods: 0, cash: 0 }, stages: [
+      { label: "Collect the goods", tip: "Two places this time. Pick the one that suits you.", kind: "do", options: get("goods", "goods", "goods").map((o) => ({ ...o, done: (a) => {
+        sold = 0;
+        o.done(a);
+      } })) },
+      { label: "Sell to three people", tip: "Four people are interested and one of them is an informant. Watch them for a moment before you walk up: whoever cannot stop looking at their phone is waiting for somebody like you.", kind: "do", need: "goods", count: 3, options: four.map(sell), watch: (a) => {
+        const e = sim.byId.get(spy);
+        if (e?.brain && !e.hidden && !e.removed && !e.seat && !e.activity && !e.onBike && !e.down && near(e, a.ent) < 9 && e.brain.mode === "walk" && r() < 0.012) sim.pauseWith(e, A.phone, 2.6);
+      } },
+      { label: "Get rid of the money", tip: "Either way will do. Make sure nobody is looking.", kind: "do", need: "cash", options: drop("cash", "money", { x: 20, y: 16 }) },
+      away({ x: 20, y: 16 }, "You are clean now. Get some distance and be nobody again.", 7)
+    ] };
+  }
+  if (id === "badge") {
+    const line = { x: 39.4, y: 26.45 }, shelf = poisOf("records_archive")[0], corners = [...HIDES.filter((q) => q.kind !== "sheets" && q.kind !== "car").sort(() => r() - 0.5).slice(0, 1).map((q) => ({ x: q.x, y: q.y })), ...blind()].slice(0, 2), bins = some(poisOf("bin"), 2);
+    const on = (a) => {
+      a.carry = null;
+      S.dress(a, true);
+      S.tellPlayer(a, "You look like the police now. People do what you tell them. The real officer will not.", "objective");
+    }, off = (a, p) => {
+      S.dress(a, false);
+      sim.drops.push({ kind: "uniform", x: p.x, y: p.y, pid: a.pid, hidden: true });
+    };
+    return { ...base, title: "Borrowed Uniform", brief: "Nobody stops the police. Put on a uniform and walk out with the evidence.", undo: { uniform: 0, evidence: 2 }, cleanup: (a) => {
+      if (a) S.dress(a, false);
+    }, stages: [
+      { label: "Get a uniform", tip: "The police send theirs to the laundry like everybody else.", kind: "do", options: some([
+        opt("line", "Take the uniform off the line", "Laundry: no camera, but people live here", at(standBy(line)), 2.4, A.pickup, 0.7, take("uniform")),
+        opt("ulock", "Take the uniform out of a locker", "Public lockers next to the mini mart", at(lockers), 2.6, A.use, 0.5, take("uniform")),
+        opt("ustall", "Take the uniform from behind the flower stall", "Plaza: on camera, but always busy", at(stall), 2, A.pickup, 0.6, take("uniform"))
+      ], 2) },
+      { label: "Put it on where nobody sees you", tip: "If anybody sees you change, the uniform is worth nothing.", kind: "do", need: "uniform", options: corners.map((p, k) => opt("dress" + k, `Change in a quiet corner (${place(p)})`, "Nobody may see it", at(p), 3, A.use, 0.5, on)) },
+      { label: "Clear the archive", tip: "Walk in as if you belonged there. In uniform you can also send people away. Keep away from the real officer: one look and it is over.", kind: "do", options: [opt("clear", "Tell the front desk that everybody has to leave", "They will do what a uniform says", at(desk), 2.6, A.talk, 0.1, (a) => {
+        C.evacuate("records", 34);
+        S.later(12e3 + r() * 6e3, () => {
+          S.clue("tip", "Which officer was that?", "City Records asks why an officer sent everybody out of the building. The desk has not given any such order.", desk.x, desk.y, 3);
+          C.shock(MOOD.impostor);
+          a.op.marks++;
+        });
+      })] },
+      { label: "Take the evidence", tip: "The archive is empty now, but not for long.", kind: "do", options: [opt("evid", "Take the evidence box off the shelf", "There is a camera behind the partition", at(shelf), 4.6, A.use, 0.35, (a) => {
+        a.carry = { kind: "evidence", owner: a.pid };
+        S.alarm(a, shelf, "Evidence is missing", "A box of evidence has gone from the archive of City Records. An officer was seen there, but it was not ours.");
+        S.crime(a, shelf, "Evidence taken", 24);
+      })] },
+      { label: "Get rid of the uniform", tip: "Now every real officer is looking for a false one. Change back before one of them gets close.", kind: "do", need: "evidence", options: [...bins.map((p, k) => opt("undress" + k, `Leave the uniform in the ${place(p)} bin`, "You are yourself again", at(p), 2.4, A.use, 0.5, (a) => off(a, p))), opt("undressl", "Hang the uniform back on the line", "Laundry: no camera, but people live here", at(standBy(line)), 2.4, A.use, 0.4, (a) => off(a, line))] },
+      { label: "Drop the evidence off", tip: "Either way will do. Make sure nobody is looking.", kind: "do", need: "evidence", options: drop("evidence", "evidence", shelf) }
+    ] };
+  }
+  if (id === "hit") {
+    const three = cast(3), mark = pick(three), me = sim.byId.get(mark), hint = me ? traits(me).slice(0, 1)[0]?.text ?? "" : "";
+    let known = false;
+    const ask = (n, k) => opt("ask" + k, `Ask citizen #${N5(n)} about that evening`, "Stand next to them and keep them talking", () => pos(n), 2.4, A.talk, 0.15, (a) => {
+      if (n === mark) {
+        known = true;
+        S.tellPlayer(a, `It is #${N5(n)}. They saw everything.`, "objective");
+      } else {
+        heat(a, 4);
+        S.tellPlayer(a, `#${N5(n)} knows nothing.`, "info");
+      }
+    }, { who: () => pos(n) ? n : null });
+    let how = "tool";
+    const bench = K.poi(["bench_park", "bench_plaza"]);
+    return { ...base, title: "Loose End", brief: "Somebody saw too much. Find out who, and make sure they never tell.", undo: { vial: 1, toolkit: 1 }, stages: [
+      { label: "Find out who saw you", tip: `One of these three saw something they should not have seen. Talk to them and find out which one.${hint ? ` All you know: ${hint}.` : ""}`, kind: "do", loose: true, options: three.map(ask), watch: (a) => {
+        if (known) S.step(a);
+        else if (!pos(mark) && !sim.byId.get(mark)?.hidden) {
+          known = true;
+        }
+      } },
+      { label: "Choose how", tip: "Something for their drink is quiet, and it takes a while before anybody notices. The other way is quick and loud.", kind: "do", options: [
+        r() < 0.5 ? opt("vial", "Take the little bottle out of a locker", "Quiet. It works after a quarter of a minute", at(lockers), 2.2, A.use, 0.4, (a) => {
+          how = "vial";
+          take("vial")(a);
+        }) : opt("vial", `Take the little bottle from under a bench (${place(bench)})`, "Quiet. It works after a quarter of a minute", at(standBy(bench)), 2.4, A.pickup, 0.5, (a) => {
+          how = "vial";
+          take("vial")(a);
+        }),
+        r() < 0.5 ? opt("tool", "Take the heavy tool from behind the flower stall", "Quick and loud. Nobody may be around", at(stall), 2, A.pickup, 0.6, (a) => {
+          how = "tool";
+          take("toolkit")(a);
+        }) : opt("tool", "Take the heavy tool from the parked car on the avenue", "Quick and loud. Nobody may be around", at(VAN), 2.6, A.pickup, 0.7, (a) => {
+          how = "tool";
+          take("toolkit")(a);
+        })
+      ] },
+      { label: "Silence the witness", tip: "Wait until they are alone. They go about their day, so follow them from a distance.", kind: "do", options: [Object.defineProperty(opt("kill", "", "When nobody is looking", () => pos(mark) ?? null, 1.8, A.talk, 0.55, (a) => {
+        const e = sim.byId.get(mark), p = here(a);
+        a.carry = null;
+        if (!e?.brain) return;
+        const kind = how;
+        if (kind === "vial") {
+          const t0 = sim.now;
+          heat(a, 8);
+          S.later(13e3 + r() * 4e3, () => {
+            if (e.removed || e.down || !e.brain) return;
+            if (e.hidden) {
+              e.hidden = false;
+              e.aboard = false;
+              e.indoors = false;
+            }
+            sim.pauseWith(e, A.stumble, 1.4);
+            S.later(1400, () => {
+              if (e.brain) C.strike(e, "Poisoned", "There was something in their drink. Whoever did it talked to them a little earlier.", a.pid, t0, p);
+            });
+          });
+        } else {
+          C.strike(e, "Struck down", "Somebody hit them from behind.", a.pid);
+          heat(a, 14);
+          S.crime(a, p, "A blow and a shout", 34);
+          C.panic(p, 5);
+        }
+      }, { who: () => pos(mark) ? mark : null }), "label", { get: () => how === "vial" ? `Slip it into the drink of #${N5(mark)}` : `Strike down #${N5(mark)}`, enumerable: true })], watch: (a) => {
+        a.op.stages[2].need = how === "vial" ? "vial" : "toolkit";
+        const e = sim.byId.get(mark);
+        if (e?.removed) {
+          S.step(a);
+        }
+      } },
+      away({ x: 20, y: 16 }, "Get as far away as you can before somebody finds them. Then the whole city will be up in arms.", 10)
+    ], found: (a) => {
+      S.tellPlayer(a, "They have found the body.", "watched");
+    } };
+  }
+  if (id === "blaze") {
+    const two = some(BLAZES, 2);
+    let set = null, end = 0;
+    return { ...base, title: "Smoke Screen", brief: "Where there is smoke, nobody looks at the till.", undo: { fuel: 0, cash: 0 }, stages: [
+      { label: "Get something that burns", tip: "Two places this time. Pick the one that suits you.", kind: "do", options: get("fuel", "petrol can", "fuel") },
+      { label: "Lay a fire", tip: "Smoke covers a camera and everybody runs out of the building next to it. It takes a moment to catch: do not stand there and watch.", kind: "do", need: "fuel", options: two.map((q, k) => opt("fire" + k, `Set fire to ${q.n}`, "It takes a while and it looks wrong", at(q.s), 4.4, A.use, 0.95, (a) => {
+        a.carry = null;
+        set = q;
+        end = sim.now + 46e3;
+        C.ignite(q.p);
+        S.crime(a, q.s, "A fire was laid", 24);
+        S.later(4200, () => C.evacuate(q.b, 38));
+      })) },
+      { label: "Empty the till while everybody is outside", tip: "The building next to the fire is empty now. Go in while the others run out.", kind: "do", options: [Object.defineProperty(opt("till", "", "Nobody is inside, for now", () => set?.t() ?? null, 4.2, A.use, 0.8, (a) => {
+        take("cash")(a);
+        const p = set.t();
+        S.alarm(a, p, "The till is empty", `While everybody was outside because of the fire, somebody emptied ${set.w}.`);
+        S.crime(a, p, "The till was emptied", 14);
+      }), "label", { get: () => `Empty ${set?.w ?? "the till"}`, enumerable: true })], watch: (a) => {
+        const s = Math.ceil((end - sim.now) / 1e3);
+        a.op.stages[2].detail = s > 0 ? `Everybody is outside for about ${s} s` : "They are coming back. It will be harder now";
+      } },
+      away({ x: 20, y: 14 }, "Leave the smoke behind you and be nobody again.", 9),
+      { label: "Get rid of the money", tip: "Either way will do. Make sure nobody is looking.", kind: "do", need: "cash", options: drop("cash", "money", { x: 20, y: 16 }) }
+    ] };
+  }
+  const T = sim.transit, cars = T.kerb.map((c) => c.id);
+  return { ...base, title: "Hot Wire", brief: "There is a car on the avenue somebody else would like to have. Drive it out of the city.", undo: { toolkit: 0 }, cleanup: (a) => {
+    if (a?.ent.car) T.eject(a.ent, "stop");
+  }, stages: [
+    { label: "Get something to open the door with", tip: "Two places this time. Pick the one that suits you.", kind: "do", options: get("toolkit", "toolkit", "tool") },
+    { label: "Break into one of the cars", tip: "Two cars stand at the kerb of the avenue. Halfway through the alarm goes off, so be ready to drive.", kind: "do", need: "toolkit", options: cars.map((n, k) => opt("car" + k, k ? "Break into the car further north on the avenue" : "Break into the car further south on the avenue", "The alarm goes off halfway through", () => T.door(n), 4.6, A.use, 0.9, (a) => {
+      a.carry = null;
+      const p = here(a), c = T.steal(n, a.ent);
+      if (!c) {
+        a.op.at--;
+        return;
+      }
+      S.drives(a);
+      S.crime(a, p, "A car was stolen", 18);
+      C.shock(MOOD.theft);
+      S.later(1800, () => S.clue("alarm", "Car stolen", `Somebody broke into a car on the avenue and is driving it north right now. ${T.look(c)} Close a street, or put the officer in its way.`, p.x, p.y, 3, { car: c.id }));
+    }, { tick: (a, o) => {
+      if (o.prog > 0.5 && !a.op.tripped) {
+        a.op.tripped = true;
+        const p = here(a);
+        T.onHorn(p.x, p.y);
+        S.later(900, () => T.onHorn(p.x, p.y));
+        S.alarm(a, p, "Car alarm", "The alarm of a parked car on the avenue went off.", true);
+      }
+    } })) },
+    { label: "Drive it out of the city", tip: "The road goes north. At the junction you choose: straight on, left or right. Step on it and you are faster, but red lights and people on the road will be remembered.", kind: "drive", options: [], hold: 1, prog: 0 },
+    { label: "Get lost in the city again", tip: "The buyer dropped you off. Be nobody again.", kind: "escape", options: [], from: { x: -20, y: 15 }, dist: 0, hold: 4, prog: 0 }
+  ] };
+}
+
 // server/operations.ts
 var DARES = { clean: "Never let your description go around", walk: "Do not run in front of anybody", quick: "Finish in under 2 minutes", unseen: "No camera sees you at work" };
-var near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+var near2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 var standBy = (p) => {
   for (let a = 0; a < 16; a++) {
     const x = p.x + Math.cos(a / 16 * 6.283) * 0.75, y = p.y + Math.sin(a / 16 * 6.283) * 0.75;
@@ -44355,10 +44859,10 @@ var standBy = (p) => {
 };
 var VAN = { x: 25.45, y: 27.6 };
 var place = (p) => ZONE_NAME[zoneAt(p.x, p.y)];
-function makeOperation(S, id, lie) {
+function kit(S, id) {
   const r = () => S.rand(), pick = (l) => l[Math.floor(r() * l.length)], some = (l, n) => [...l].sort(() => r() - 0.5).slice(0, n);
   const at = (p) => () => p, poi = (kind, from2, min = 0) => {
-    const l = poisOf(kind), f2 = from2 ? l.filter((p) => near(p, from2) >= min) : l;
+    const l = poisOf(kind), f2 = from2 ? l.filter((p) => near2(p, from2) >= min) : l;
     return pick(f2.length ? f2 : l);
   };
   const opt = (oid, label, hint, where, secs, anim, noise, done, x = {}) => ({ id: oid, label, hint, where, secs, prog: 0, anim, noise, done, ...x });
@@ -44388,7 +44892,7 @@ function makeOperation(S, id, lie) {
     Object.defineProperty(o, "label", { get: () => label(target()?.id ?? 0), enumerable: true });
     return o;
   };
-  const N3 = (n) => String(n).padStart(2, "0");
+  const N5 = (n) => String(n).padStart(2, "0");
   const mailbox = poisOf("mailbox")[0], lockers = poisOf("lockers")[0], term = poisOf("records_terminal")[0], desk = poisOf("records_desk")[0], store = poisOf("store_counter")[0], cafe = poisOf("cafe_counter")[0];
   const dare = id === "leave" ? null : { id: pick(Object.keys(DARES).filter((d) => d !== "unseen" || id !== "files")), failed: false };
   const base = { id, at: 0, done: false, back: 0, tripped: false, dare, bonus: false, t0: S.sim.now, marks: 0 };
@@ -44401,7 +44905,7 @@ function makeOperation(S, id, lie) {
       opt("bin", `Slip the ${thing} into the ${place(bin)} bin`, "Looks like any other errand", at(bin), 1.8, A.use, 0.35, (a) => {
         S.unload(a);
       }),
-      person("hand", (n) => `Pass the ${thing} to the contact, #${N3(n)}`, "tourist", 3.2, (a) => {
+      person("hand", (n) => `Pass the ${thing} to the contact, #${N5(n)}`, "tourist", 3.2, (a) => {
         S.unload(a);
       }),
       opt("bench", `Leave the ${thing} under a bench (${place(bench)})`, "Crouching to hide something looks odd", at(st), 2.6, A.pickup, 0.7, (a) => {
@@ -44414,14 +44918,21 @@ function makeOperation(S, id, lie) {
     const l = [];
     for (let k = 0; k < 400 && l.length < 2; k++) {
       const p = { x: 1.5 + r() * 37, y: 1.5 + r() * 29 };
-      if (canStand(p.x, p.y, false, 0.35) && [[0, 0], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].every(([dx, dy]) => !camerasSeeing(p.x + dx, p.y + dy).length) && !["records", "street"].includes(zoneAt(p.x, p.y)) && zoneAt(p.x, p.y) in ZONE_NAME && l.every((q) => near(q, p) > 9)) l.push(p);
+      if (canStand(p.x, p.y, false, 0.35) && [[0, 0], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].every(([dx, dy]) => !camerasSeeing(p.x + dx, p.y + dy).length) && !["records", "street"].includes(zoneAt(p.x, p.y)) && zoneAt(p.x, p.y) in ZONE_NAME && l.every((q) => near2(q, p) > 9)) l.push(p);
     }
     return l;
   };
+  return { r, pick, some, at, poi, opt, take, away, person, N: N5, mailbox, lockers, term, desk, store, cafe, base, drop, blind };
+}
+function makeOperation(S, id, lie) {
+  const K = kit(S, id);
+  if (CAPERS.includes(id)) return makeCaper(S, id, K);
+  const { r, pick, some, at, poi, opt, take, away, person, N: N5, mailbox, lockers, term, desk, store, cafe, base, drop, blind } = K;
+  void mailbox;
   if (id === "files") {
     const spare = poi("bin", OFFICE.front, 9), shelves = poisOf("records_archive"), folders = r() < 0.45;
     const ways = some([
-      person("lift", (n) => `Lift the card from clerk #${N3(n)}`, "clerk", 3, take("card")),
+      person("lift", (n) => `Lift the card from clerk #${N5(n)}`, "clerk", 3, take("card")),
       opt("spare", `Take the spare card under the ${place(spare)} bin`, "Quick, but you will be crouching by a bin", at(spare), 2, A.pickup, 0.5, take("card")),
       opt("pass", "Talk the front desk into a visitor card", "Nothing illegal, but the clerk will remember you", at(desk), 4.5, A.talk, 0.15, (a) => {
         take("card")(a);
@@ -44491,7 +45002,7 @@ function makeOperation(S, id, lie) {
         })
       ] },
       { label: "Hand it over", tip: "Two ways this time. The quiet one takes longer to reach.", kind: "do", need: "parcel", options: some([
-        person("contact", (n) => `Pass it to the contact, #${N3(n)}`, "tourist", 4, (a) => {
+        person("contact", (n) => `Pass it to the contact, #${N5(n)}`, "tourist", 4, (a) => {
           S.unload(a);
           a.heat = Math.min(100, a.heat + 10);
         }),
@@ -44515,7 +45026,7 @@ function makeOperation(S, id, lie) {
   if (id === "frame") {
     const spots = [["the archive terminal at City Records", term], ["the street cabinet at the end of the mini mart", { x: CABINETS[0].standX, y: CABINETS[0].standY }], ["the street cabinet in the park", { x: CABINETS[1].standX, y: CABINETS[1].standY }], ["the lockers next to the mini mart", lockers]], two = some(spots, 2);
     return { ...base, title: "False Lead", brief: "Make the city look for somebody else.", stages: [
-      { label: "Take something personal from a citizen", tip: "Whoever you pick is the one the evidence will describe.", kind: "do", options: [person("victim", (n) => `Take something from citizen #${N3(n)}`, null, 3, take("keepsake")), person("victim2", (n) => `Take something from citizen #${N3(n)}`, null, 3, take("keepsake"))] },
+      { label: "Take something personal from a citizen", tip: "Whoever you pick is the one the evidence will describe.", kind: "do", options: [person("victim", (n) => `Take something from citizen #${N5(n)}`, null, 3, take("keepsake")), person("victim2", (n) => `Take something from citizen #${N5(n)}`, null, 3, take("keepsake"))] },
       { label: "Plant it at a crime scene", tip: "Force the lock so it looks real, then leave the keepsake there.", kind: "do", need: "keepsake", options: two.map(([n, p], k) => opt("plant" + k, `Plant it at ${n}`, "The break-in alarm goes off as soon as you finish", at(p), 5.5, A.use, 0.9, (a) => {
         a.carry = null;
         const v = S.sim.byId.get(S.lifted.get(a.pid) ?? -1);
@@ -44527,29 +45038,31 @@ function makeOperation(S, id, lie) {
   }
   if (id === "wire") {
     const all = [["the cafe counter", cafe], ["the store counter", store], ["the newsstand", poisOf("newsstand")[0]], ["the city map", poisOf("mapboard")[0]], ["the fountain", poisOf("fountain")[1]], ["the front desk of City Records", desk], ["the ice cream cart", poisOf("icecream")[0]], ["the vending machine", poisOf("vending")[0]]], five = some(all, 4);
-    const kit = some([opt("kitmail", "Collect the listening devices from the mailbox", "Looks like posting a letter", at(mailbox), 1.8, A.use, 0.3, take("bugs")), opt("kitbin", "Collect the listening devices under the park bin", "Crouching by a bin looks odd", at(poisOf("bin")[5]), 2, A.pickup, 0.55, take("bugs")), person("kitman", (n) => `Get the listening devices from the contact, #${N3(n)}`, "tourist", 2.8, take("bugs"))], 2);
+    const kit2 = some([opt("kitmail", "Collect the listening devices from the mailbox", "Looks like posting a letter", at(mailbox), 1.8, A.use, 0.3, take("bugs")), opt("kitbin", "Collect the listening devices under the park bin", "Crouching by a bin looks odd", at(poisOf("bin")[5]), 2, A.pickup, 0.55, take("bugs")), person("kitman", (n) => `Get the listening devices from the contact, #${N5(n)}`, "tourist", 2.8, take("bugs"))], 2);
     const plant = { label: "Hide three listening devices", tip: "Four places will do and you need three, in any order. Each one is quick, but you are all over the city.", kind: "do", need: "bugs", count: 3, options: five.map(([n, p], k) => opt("bug" + k, `Hide one at ${n}`, "Quick, and it looks almost normal", at(p), 2.4, A.use, 0.5, (a) => {
       a.heat = Math.min(100, a.heat + 5);
+      if (plant.did?.length === 1) S.crime(a, { x: a.ent.x, y: a.ent.y }, "Something was hidden here", 8);
       if (S.rand() < 0.5) S.later(12e3 + S.rand() * 12e3, () => S.remember(a, p, "Strange device found", `Somebody found a small microphone at ${n}. There may be more of them.`));
       if ((plant.did?.length ?? 0) >= 2) a.carry = null;
     })) };
     const quiet = blind();
     return { ...base, title: "Open Ears", brief: "Hide listening devices around the city, then check that they work.", stages: [
-      { label: "Collect the listening devices", tip: "Two ways to get them today.", kind: "do", options: kit },
+      { label: "Collect the listening devices", tip: "Two ways to get them today.", kind: "do", options: kit2 },
       plant,
       { label: "Test the signal", tip: "Make a phone call somewhere no camera and no officer can see you.", kind: "hush", options: quiet.map((p, k) => opt("quiet" + k, `A quiet corner (${place(p)})`, "Any other blind spot will do as well", at(p), 0, A.phone, 0, () => {
       }, { passive: true })), hold: 6, prog: 0 }
     ] };
   }
   if (id === "shadow") {
-    const mark = person("mark", (n) => `Follow citizen #${N3(n)}`, pick(["tourist", "shopper", "wanderer", "social"]), 0, () => {
+    const mark = person("mark", (n) => `Follow citizen #${N5(n)}`, pick(["tourist", "shopper", "wanderer", "social"]), 0, () => {
     }, { passive: true, hint: "Between 2 and 6 metres. Closer looks strange, further loses them" });
     const shot = opt("shot", "", "Take out your phone when you are near them", () => mark.where(), 2.2, A.phone, 0.3, (a) => {
       take("photo")(a);
       const p = { x: a.ent.x, y: a.ent.y };
+      S.crime(a, p, "Photographed in secret", 10);
       S.later(13e3 + r() * 9e3, () => S.remember(a, p, "Somebody feels followed", "A citizen says that somebody walked behind them all the way and then took their picture."));
     }, { who: mark.who });
-    Object.defineProperty(shot, "label", { get: () => `Photograph citizen #${N3(mark.who() ?? 0)}`, enumerable: true });
+    Object.defineProperty(shot, "label", { get: () => `Photograph citizen #${N5(mark.who() ?? 0)}`, enumerable: true });
     return { ...base, title: "Long Shadow", brief: "Follow somebody without being noticed and find out what they are up to.", stages: [
       { label: "Follow them without being noticed", tip: "Stay close, not too close. Stop when they stop, and look busy.", kind: "shadow", options: [mark], hold: 20, prog: 0 },
       { label: "Take their picture", tip: "Everybody is on the phone all day. One more will not stand out.", kind: "do", options: [shot] },
@@ -44563,12 +45076,16 @@ function makeOperation(S, id, lie) {
       { label: "Get the radio scanner", tip: "Two places have one today. Pick the one that suits you.", kind: "do", options: some([
         opt("scanlock", "Take the scanner out of a locker", "Public lockers next to the mini mart", at(lockers), 2, A.use, 0.35, take("scanner")),
         opt("scannews", "Take the scanner from under the newsstand", "Plaza: on camera, but always busy", at(stand), 2.2, A.pickup, 0.6, take("scanner")),
-        person("scanman", (n) => `Get the scanner from the contact, #${N3(n)}`, "tourist", 2.8, take("scanner"))
+        person("scanman", (n) => `Get the scanner from the contact, #${N5(n)}`, "tourist", 2.8, take("scanner"))
       ], 2) },
       { label: "Stay close to the officer while it copies", tip: "Between 2 and 5 metres, without drawing attention. Sit down when they stop, walk the other side of the street, buy something. If they stop you, they will find the scanner.", kind: "eaves", need: "scanner", hold: 14, prog: 0, options: [
         opt("cop", "The officer on patrol", "Between 2 and 5 metres. Do not stare and do not run", () => ({ x: S.officer.x, y: S.officer.y }), 0, A.idle, 0, () => {
         }, { passive: true })
-      ] },
+      ], end: (a) => {
+        const p = { x: a.ent.x, y: a.ent.y };
+        S.crime(a, p, "Police radio copied", 10);
+        S.later(5e3, () => S.clue("sensor", "Police radio copied", "The radio has been copied by somebody who stood close to the officer for a while. It happened here, a moment ago.", p.x, p.y, 2));
+      } },
       away({ x: 20, y: 14 }, "Get away from the officer before anybody wonders why you were there.", 7),
       { label: "Read out the codes", tip: "Make a phone call somewhere no camera and no officer can see you.", kind: "hush", options: quiet.map((p, k) => opt("quiet" + k, `A quiet corner (${place(p)})`, "Any other blind spot will do as well", at(p), 0, A.phone, 0, () => {
       }, { passive: true })), hold: 5, prog: 0 }
@@ -44652,6 +45169,7 @@ function makeOperation(S, id, lie) {
         if (told || a.ent.aboard || a.ent.hidden) return;
         told = true;
         const p = { x: a.ent.x, y: a.ent.y };
+        S.crime(a, p, "Swap on the bus", 10);
         S.later(5e3 + r() * 4e3, () => S.remember(a, p, "Swap on the bus", "The bus driver saw one passenger hand another an envelope. One of them has just got off here."));
       } },
       away({ x: stops[1].x, y: 16.4 }, "You are clean now. Get some distance and be nobody again.", 7)
@@ -44660,7 +45178,7 @@ function makeOperation(S, id, lie) {
   if (id === "friend") {
     const two = some(poisOf(["plaza_spot", "park_spot", "street_spot"]).filter((p) => ["plaza", "park", "cafe", "street"].includes(zoneAt(p.x, p.y))), 2);
     let pal = null, near22 = 0;
-    const chat = (k) => person("chat" + k, (n) => `Get talking to citizen #${N3(n)}`, k ? "tourist" : "social", 3.2, (a) => {
+    const chat = (k) => person("chat" + k, (n) => `Get talking to citizen #${N5(n)}`, k ? "tourist" : "social", 3.2, (a) => {
       const e = S.sim.byId.get(S.lifted.get(a.pid) ?? -1);
       if (e) {
         S.sim.street.come(e, a.ent, 95);
@@ -44681,8 +45199,8 @@ function makeOperation(S, id, lie) {
           S.tellPlayer(a, "Your new friend had something else to do. Find another one.", "watched");
           return;
         }
-        const d = near(e, a.ent), here = two.some((p) => near(p, a.ent) < 1.9);
-        st.detail = d > 4 ? `They are falling behind (${Math.ceil(d)} m)` : here && d < 2.3 ? "Here we are" : `#${N3(e.id)} walks with you`;
+        const d = near2(e, a.ent), here = two.some((p) => near2(p, a.ent) < 1.9);
+        st.detail = d > 4 ? `They are falling behind (${Math.ceil(d)} m)` : here && d < 2.3 ? "Here we are" : `#${N5(e.id)} walks with you`;
         near22 = here && d < 2.3 ? near22 + 0.1 : 0;
         if (near22 > 1.2) {
           near22 = 0;
@@ -44756,6 +45274,8 @@ var Officer = class {
   /** how often the radio has crackled: people nearby hear it */
   calls = 0;
   /** faster legs (match conditions, final minutes) */
+  /** doing what the desk asked for, until */
+  ordered = 0;
   pace = 1;
   /** share of the usual paperwork */
   quick = 1;
@@ -44769,6 +45289,13 @@ var Officer = class {
   goal = null;
   since = 0;
   hunt = null;
+  /** a second officer cuts people off instead of running behind them */
+  lead = false;
+  was = { x: 0, y: 0, t: 0, vx: 0, vy: 0 };
+  /** who they lost and are looking for */
+  get prey() {
+    return this.hunt?.id ?? null;
+  }
   /** after an arrest that went nowhere */
   warrantAt = 0;
   get zone() {
@@ -44789,7 +45316,7 @@ var Officer = class {
     return !e.removed && (!e.hidden ? this.dist(e.x, e.y) <= this.sight : this.inDoor(e));
   }
   snap() {
-    return { x: Math.round(this.x * 100) / 100, y: Math.round(this.y * 100) / 100, dir: this.dir, anim: this.anim, busy: this.mode !== "patrol" && this.mode !== "guard" && this.mode !== "hold", r: this.calls, ...this.mode === "arrest" ? { sir: true } : {} };
+    return { x: Math.round(this.x * 100) / 100, y: Math.round(this.y * 100) / 100, dir: this.dir, anim: this.anim, busy: this.mode !== "patrol" && this.mode !== "guard" && this.mode !== "hold", r: this.calls, ...this.mode === "arrest" || this.mode === "grab" ? { sir: true } : {} };
   }
   state() {
     return { mode: this.mode, target: this.target, who: this.who, zone: this.zone, until: this.until || void 0, ready: this.sim.now >= this.readyAt, ...this.area ? { area: ZONE_NAME[zoneAt(this.area.x, this.area.y)] } : {}, ...this.bolo ? { bolo: this.bolo.traits } : {}, blocks: this.blocks, shut: this.shut(), ...this.block ? { block: { id: this.block.id, at: this.block.at, until: this.block.until } } : {} };
@@ -44805,7 +45332,7 @@ var Officer = class {
     this.ev.radio(text);
   }
   // ---------- orders ----------
-  goto(x, y, stay = 0) {
+  goto(x, y, stay = 0, silent = false) {
     const p = this.standable(x, y);
     if (!p || !this.route(p)) return "The officer cannot get there.";
     this.mode = "goto";
@@ -44815,6 +45342,7 @@ var Officer = class {
     this.stay = stay;
     this.brief = false;
     this.hunt = null;
+    if (silent) return null;
     this.say(stay ? `Copy. I will keep watch at the ${ZONE_NAME[zoneAt(p.x, p.y)]}.` : `Copy. On my way to the ${ZONE_NAME[zoneAt(p.x, p.y)]}.`);
     return null;
   }
@@ -44842,11 +45370,33 @@ var Officer = class {
   arrest(id) {
     const no = this.reachable(id);
     if (no) return no;
-    if (this.mode === "arrest") return "The officer is already making an arrest.";
+    if (this.mode === "arrest" || this.mode === "grab") return "The officer is already making an arrest.";
     if (this.sim.now < this.warrantAt) return `The officer is catching their breath. ${Math.ceil((this.warrantAt - this.sim.now) / 1e3)} s.`;
     this.pursue(id, "arrest");
     this.say("Copy. Moving in to make an arrest.");
     return null;
+  }
+  /** called in to help: goes after somebody without asking whether anybody sees them, starting where they were */
+  assist(id, mode, at) {
+    if (this.mode === mode && this.who === id) return;
+    const e = this.sim.byId.get(id);
+    if (!e || e.removed) return;
+    this.pursue(id, mode);
+    this.target = { x: at.x, y: at.y };
+    this.last = { x: at.x, y: at.y, t: this.sim.now + 6e3 };
+  }
+  /** the person tore themselves away */
+  shaken() {
+    if (this.mode !== "grab") return;
+    this.mode = "arrest";
+    this.trip = this.sim.now + 3e3;
+    const e = this.sim.byId.get(this.who);
+    if (e) this.last = { x: e.x, y: e.y, t: this.sim.now + 3e3 };
+    this.since = this.sim.now;
+    this.planAt = 0;
+    this.goal = null;
+    this.wind = OFFICER.wind;
+    this.say("They broke free!");
   }
   reachable(id) {
     const e = this.sim.byId.get(id);
@@ -44901,7 +45451,7 @@ var Officer = class {
     return true;
   }
   walk(dt, speed) {
-    const n = speed * this.pace * dt, t = this.path[this.pi];
+    const n = speed * this.pace * (this.sim.crimes?.pace ?? 1) * dt, t = this.path[this.pi];
     if (t && speed < 2 && !this.sim.onRoad(this.x, this.y)) {
       const d = Math.hypot(t.x - this.x, t.y - this.y) || 1, ux = (t.x - this.x) / d, uy = (t.y - this.y) / d;
       if (this.sim.onRoad(this.x + ux * 0.55, this.y + uy * 0.55) && !this.sim.transit.clear(this.x + ux * 0.8, this.y + uy * 0.8, ux, uy)) {
@@ -44910,19 +45460,41 @@ var Officer = class {
         return false;
       }
     }
-    const f2 = this.sim.bodies.follow(this, this.path, this.pi, n, dt);
+    const ox = this.x, oy = this.y, f2 = this.sim.bodies.follow(this, this.path, this.pi, n, dt);
     this.pi = f2.pi;
+    this.held = Math.hypot(this.x - ox, this.y - oy) < n * 0.2 && this.pi < this.path.length ? this.held + dt : 0;
+    if (this.held > 1.6) {
+      this.held = 0;
+      this.around(this.path[this.path.length - 1]);
+    }
     if (f2.stuck) {
       this.lost += dt;
       if (this.lost > 0.5) {
         this.lost = 0;
-        const e = this.path[this.path.length - 1];
-        if (!e || !this.route(e)) this.pi = this.path.length;
+        const e = this.path[this.path.length - 1], again = this.sim.now - this.jamAt < 5e3;
+        this.jamAt = this.sim.now;
+        if (!e || !(again && this.around(e) || this.route(e))) this.pi = this.path.length;
       }
     } else this.lost = 0;
     const there = this.pi >= this.path.length;
     this.anim = there ? A.idle : speed > 2 ? A.run : A.walk;
     return there;
+  }
+  jamAt = 0;
+  held = 0;
+  /** something stands in the way that is on no map (a parked car, a crowd): a step to the side first, then on */
+  around(e) {
+    const cars = this.sim.transit.parked(), free2 = (x, y) => canStand(x, y, false, 0.2) && cars.every((c) => Math.hypot(c.x - x, c.y - y) > 0.85);
+    for (let k = 0; k < 24; k++) {
+      const a = this.sim.rnd(0, 6.283), d = this.sim.rnd(0.8, 2.6), p = { x: this.x + Math.cos(a) * d, y: this.y + Math.sin(a) * d };
+      if (![0.5, 0.75, 1].every((f2) => free2(this.x + (p.x - this.x) * f2, this.y + (p.y - this.y) * f2))) continue;
+      const w = findPath(p.x, p.y, e.x, e.y, false);
+      if (!w) continue;
+      this.path = [{ x: this.x, y: this.y }, p, ...w.slice(1)];
+      this.pi = 1;
+      return true;
+    }
+    return false;
   }
   face(x, y) {
     const dx = x - this.x, dy = y - this.y;
@@ -44987,6 +45559,17 @@ var Officer = class {
       case "chase":
       case "arrest":
         return this.updateChase(dt, now);
+      case "grab": {
+        const e = this.sim.byId.get(this.who);
+        if (!e || e.removed) {
+          this.patrol();
+          return;
+        }
+        this.anim = A.use;
+        this.face(e.x, e.y);
+        if (now >= this.until) this.seize(e, now);
+        return;
+      }
       case "search":
         return this.updateSearch(dt, now);
       case "tail":
@@ -45121,6 +45704,16 @@ var Officer = class {
   answered() {
     if (this.mode === "check") this.until = Math.min(this.until, this.sim.now + 700);
   }
+  seize(e, now) {
+    const id = e.id;
+    this.face(e.x, e.y);
+    this.mode = "hold";
+    this.until = now + 4e3;
+    this.who = null;
+    this.target = null;
+    this.anim = A.use;
+    this.ev.arrested(id);
+  }
   updateChase(dt, now) {
     const e = this.sim.byId.get(this.who), warrant = this.mode === "arrest";
     if (!e || e.removed) {
@@ -45134,14 +45727,15 @@ var Officer = class {
     if (visible && this.dist(at.x, at.y) <= OFFICER.stop && (door || this.sim.sameRoom(this.x, this.y, at.x, at.y))) {
       if (door) this.sim.transit.alight(e);
       if (warrant) {
-        const id = e.id;
-        this.face(e.x, e.y);
-        this.mode = "hold";
-        this.until = now + 4e3;
-        this.who = null;
-        this.target = null;
-        this.anim = A.use;
-        this.ev.arrested(id);
+        const ms = this.ev.grabbed?.(e.id) ?? 0;
+        if (ms) {
+          this.face(e.x, e.y);
+          this.mode = "grab";
+          this.until = now + ms;
+          this.anim = A.use;
+          return;
+        }
+        this.seize(e, now);
         return;
       }
       this.mode = "check";
@@ -45151,7 +45745,7 @@ var Officer = class {
     }
     if (now >= this.planAt && (!this.goal || Math.hypot(this.goal.x - l.x, this.goal.y - l.y) > 0.7 || this.pi >= this.path.length)) {
       this.planAt = now + 400;
-      const p = this.standable(l.x, l.y);
+      const f2 = this.lead && visible ? this.ahead(l, now) : l, p = this.standable(f2.x, f2.y) ?? this.standable(l.x, l.y);
       this.goal = { x: l.x, y: l.y };
       if (!p || !this.route(p)) this.path = [];
     }
@@ -45163,16 +45757,31 @@ var Officer = class {
       this.say("The street is slippery!");
       return;
     }
-    const there = this.walk(dt, this.calm ? 1.95 : !warrant ? OFFICER.hurry : this.wind > 0 ? OFFICER.sprint : OFFICER.tired);
+    const there = this.walk(dt, this.calm ? 1.95 : !warrant ? OFFICER.hurry : this.wind > 0 ? Math.min(OFFICER.sprint, OFFICER.top / (this.pace * (this.sim.crimes?.pace ?? 1))) : OFFICER.tired);
     if (e.aboard && !door) {
       this.giveUp(e.id, l, warrant, true);
       return;
     }
-    if (now - this.since > (warrant ? 48e3 : 5e4)) {
+    if (now - this.since > (warrant ? 42e3 : 5e4)) {
       this.giveUp(e.id, l, warrant, false);
       return;
     }
     if (!visible && (there || now - l.t > 9e3)) this.beginSearch(e.id, warrant, false);
+  }
+  /** where somebody who keeps running like this will be in a moment */
+  ahead(l, now) {
+    const w = this.was, dt = (now - w.t) / 1e3;
+    if (dt > 0.3) {
+      if (dt < 1.5) {
+        w.vx = (l.x - w.x) / dt;
+        w.vy = (l.y - w.y) / dt;
+      } else w.vx = w.vy = 0;
+      w.x = l.x;
+      w.y = l.y;
+      w.t = now;
+    }
+    const k = Math.min(2.6, this.dist(l.x, l.y) / 3.2);
+    return { x: Math.max(0.6, Math.min(W2 - 0.6, l.x + w.vx * k)), y: Math.max(0.6, Math.min(31.4, l.y + w.vy * k)) };
   }
   /** lost them: look behind the corners nearby before giving up */
   beginSearch(id, warrant, bus) {
@@ -45185,12 +45794,22 @@ var Officer = class {
       const a = this.sim.rnd(0, 6.283), d = this.sim.rnd(2.5, 6), p = { x: l.x + Math.cos(a) * d, y: l.y + Math.sin(a) * d };
       if (p.x > 0.5 && p.y > 0.5 && p.x < W2 - 0.5 && p.y < 31.5 && canStand(p.x, p.y) && !inStore(p.x, p.y) && (!inOffice(p.x, p.y) || k > 25) && left.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 2.5) && findPath(this.x, this.y, p.x, p.y, false)) left.push(p);
     }
-    this.hunt = { id, warrant, left, until: this.sim.now + 15e3, look: 0 };
+    for (const q of HIDES) if (Math.hypot(q.x - l.x, q.y - l.y) < 7.5 && this.sim.r() < 0.62) {
+      const p = this.standable(q.x, q.y);
+      if (p && findPath(this.x, this.y, p.x, p.y, false)) left.unshift(p);
+    }
+    left.splice(5);
+    this.hunt = { id, warrant, left, until: this.sim.now + 17e3, look: 0 };
     this.mode = "search";
     this.path = [];
     this.pi = 0;
     this.target = { x: l.x, y: l.y };
     this.say("I lost them. Searching the area.");
+  }
+  /** somebody was in there */
+  found(id, warrant) {
+    this.say(`Out of there! It is #${String(id).padStart(2, "0")}.`);
+    this.pursue(id, warrant ? "arrest" : "chase");
   }
   updateSearch(dt, now) {
     const h = this.hunt;
@@ -45206,8 +45825,19 @@ var Officer = class {
       this.since = Math.max(s, now - 3e4);
       return;
     }
+    {
+      const id = this.ev.peek?.(this.x, this.y);
+      if (id) {
+        this.found(id, h.warrant && id === h.id);
+        return;
+      }
+    }
     if (now < h.look) {
       this.anim = A.watch;
+      return;
+    }
+    if (now > h.until + 5e3) {
+      this.giveUp(h.id, this.last ?? this, h.warrant, false);
       return;
     }
     if (this.pi >= this.path.length) {
@@ -45230,6 +45860,879 @@ var Officer = class {
     this.readyAt = this.sim.now + 3e3;
     if (warrant) this.warrantAt = this.sim.now + OFFICER.warrantMs;
     this.ev.lost(id, l.x, l.y, warrant, bus);
+  }
+};
+
+// server/hunt.ts
+var dirOf4 = (dx, dy) => (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+var near3 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+var N3 = (n) => String(n).padStart(2, "0");
+var Hunt = class {
+  constructor(S) {
+    this.S = S;
+  }
+  S;
+  /** where everybody has been, once a second, and whether anybody on the police side saw it */
+  log = /* @__PURE__ */ new Map();
+  logAt = 0;
+  deeds = [];
+  traces = [];
+  nextId = 1;
+  agent = null;
+  sweep = null;
+  sweepAt = 0;
+  backups = 0;
+  unit = null;
+  unitUntil = 0;
+  away = false;
+  stepsAt = 0;
+  busy = null;
+  key = "";
+  keyAt = 0;
+  /** who a camera follows, and since when */
+  track = null;
+  /** infiltrators and whoever has been behind them: seconds, and how far they have walked meanwhile */
+  behind = /* @__PURE__ */ new Map();
+  walked = /* @__PURE__ */ new Map();
+  /** the training city has no agent */
+  quiet = false;
+  /** a longer match leaves more time between two uses of a tool */
+  rest = 1;
+  get sim() {
+    return this.S.sim;
+  }
+  // ====================================================== footprints ======================================================
+  /** a crime somebody could see: where do they go now? */
+  crime(e, p, title, file, seen) {
+    const now = this.sim.now;
+    this.deeds.push({ file, title, x: p.x, y: p.y, t: now });
+    if (this.deeds.length > 14) this.deeds.shift();
+    if (!seen) return;
+    this.traces = this.traces.filter((t) => t.ent !== e || t.v.end);
+    this.traces.push({ v: { id: this.nextId++, file, at: now, pts: [], zone: "", about: 0 }, ent: e, t0: now, seenAt: now, mix: 0, wait: [{ t: now, x: e.x, y: e.y }], done: 0 });
+    if (this.traces.length > 8) this.traces.shift();
+  }
+  /** something that came to light only later: the archive can compare it with where people were */
+  deed(file, title, x, y, t) {
+    this.deeds.push({ file, title, x, y, t });
+    if (this.deeds.length > 14) this.deeds.shift();
+  }
+  onTrail(e) {
+    return this.traces.some((t) => t.ent === e && !t.done);
+  }
+  /** new clothes: the footprints lead to somebody who is not there any more */
+  changed(e) {
+    for (const t of this.traces) if (t.ent === e && !t.done) this.stopTrace(t, "clothes");
+  }
+  stopTrace(t, why) {
+    t.done = this.sim.now;
+    const p = t.wait[t.wait.length - 1] ?? { x: t.ent.x, y: t.ent.y }, about = this.sim.ents.filter((o) => !o.hidden && !o.removed && near3(o, p) < 3).length, z = ZONE_NAME[zoneAt(p.x, p.y)];
+    this.sim.later(TRACE.delay, () => {
+      t.v.end = why;
+      t.v.about = about;
+      t.v.zone = z;
+      this.S.desk("trace", t.v);
+    });
+  }
+  updateTraces(dt, now) {
+    for (const t of this.traces) {
+      if (!t.done) {
+        const e = t.ent;
+        if (e.removed) {
+          t.done = now;
+          t.v.end = "time";
+        } else if (e.aboard) this.stopTrace(t, "bus");
+        else {
+          const seen = !e.hidden && this.sim.seenOnline(e) && !this.sim.veiled(e), l = t.wait[t.wait.length - 1];
+          if (seen) {
+            t.seenAt = now;
+            if (!l || near3(l, e) >= TRACE.step) t.wait.push({ t: now, x: e.x, y: e.y });
+          }
+          const mates = seen && now - t.t0 > 2500 ? this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && near3(o, e) < TRACE.near).length : 0;
+          t.mix = mates >= TRACE.crowd ? t.mix + dt * 1e3 : Math.max(0, t.mix - dt * 500);
+          if (t.mix > TRACE.mix) this.stopTrace(t, "crowd");
+          else if (now - t.seenAt > TRACE.lost) this.stopTrace(t, "blind");
+          else if (now - t.t0 > TRACE.max) this.stopTrace(t, "time");
+        }
+      }
+      let n = 0;
+      while (t.wait.length && now - t.wait[0].t >= TRACE.delay) {
+        const p = t.wait.shift();
+        t.v.pts.push(Math.round(p.x * 10), Math.round(p.y * 10));
+        t.v.zone = ZONE_NAME[zoneAt(p.x, p.y)];
+        n++;
+      }
+      if (n) this.S.desk("trace", t.v);
+    }
+    this.traces = this.traces.filter((t) => now - t.t0 < 9e4);
+  }
+  // ====================================================== going back over somebody's steps ======================================================
+  retrace(id) {
+    const e = this.sim.byId.get(id), now = this.sim.now;
+    if (!e || id > 99) return "You need a number for that.";
+    if (this.busy) return "The archive is already looking for somebody.";
+    if (now < this.stepsAt) return `The archive needs ${Math.ceil((this.stepsAt - now) / 1e3)} s more.`;
+    this.busy = { id, at: now + RETRACE.ms };
+    return null;
+  }
+  steps(id) {
+    const now = this.sim.now, l = this.log.get(id) ?? [], pts = l.filter((s) => now - s.t < RETRACE.secs * 1e3).map((s) => [Math.round((now - s.t) / 1e3), Math.round(s.x * 10), Math.round(s.y * 10), s.seen ? s.cam : -1]);
+    const cases = this.deeds.filter((d) => now - d.t < RETRACE.secs * 1e3 * 1.4).map((d) => {
+      const w = l.filter((s) => s.t > d.t - 5500 && s.t < d.t + 1500 && s.seen), there = w.some((s) => near3(s, d) <= RETRACE.near), z = w[w.length >> 1];
+      return { file: d.file, title: d.title, zone: ZONE_NAME[zoneAt(d.x, d.y)], v: there ? "there" : w.length ? "away" : "unseen", ...z && !there ? { where: ZONE_NAME[zoneAt(z.x, z.y)] } : {} };
+    }).reverse();
+    return { id, at: Date.now(), pts: pts.map((p) => p[3] < 0 ? [p[0], -1, -1, -1] : p), cases };
+  }
+  // ====================================================== the undercover agent ======================================================
+  /** somebody who lives here anyway */
+  hire() {
+    const l = this.sim.ents.filter((e2) => e2.brain && !e2.pid && !e2.hidden && !e2.removed && !e2.onBike && !e2.activity && e2.brain.persona !== "clerk" && e2.id !== this.agent?.id && !this.sim.street.company(e2.id));
+    if (!l.length) return;
+    const e = this.S.pickOf(l);
+    this.agent = { id: e.id, mode: "free", who: null, at: null, until: 0, ready: 0, from: 0, lost: 0, path: [], pi: 0, plan: 0, pose: A.phone, poseAt: 0, saw: /* @__PURE__ */ new Set(), odd: /* @__PURE__ */ new Set(), z0: "street", z1: "street" };
+  }
+  isAgent(id) {
+    return this.agent?.id === id;
+  }
+  get onDuty() {
+    const a = this.agent;
+    return !!a && (a.mode === "tail" || a.mode === "post");
+  }
+  /** the camera in the button */
+  agentSees(x, y) {
+    const a = this.agent;
+    if (!a || !this.onDuty) return false;
+    const e = this.sim.byId.get(a.id);
+    return !!e && !e.hidden && !e.removed && near3(e, { x, y }) <= AGENT.r && this.sim.sameRoom(e.x, e.y, x, y) && inStore(e.x, e.y) === inStore(x, y);
+  }
+  agentFree() {
+    const a = this.agent;
+    if (!a) return "There is no agent in the city.";
+    const e = this.sim.byId.get(a.id);
+    if (!e || e.removed || !e.brain) {
+      this.hire();
+      return "The agent is not available right now.";
+    }
+    if (e.hidden || e.down) return "The agent is not available right now.";
+    if (this.sim.now < a.ready) return `The agent needs ${Math.ceil((a.ready - this.sim.now) / 1e3)} s more.`;
+    return null;
+  }
+  tail(id) {
+    const no = this.agentFree();
+    if (no) return no;
+    const t = this.sim.byId.get(id), a = this.agent;
+    if (!t || t.removed || t.hidden || id === a.id) return "That citizen is not in the city right now.";
+    this.release(true);
+    a.mode = "tail";
+    a.who = id;
+    a.from = this.sim.now;
+    a.until = this.sim.now + AGENT.tail;
+    a.lost = 0;
+    a.saw = /* @__PURE__ */ new Set();
+    a.odd = /* @__PURE__ */ new Set();
+    a.z0 = a.z1 = zoneAt(t.x, t.y);
+    this.take();
+    return null;
+  }
+  post(x, y) {
+    const no = this.agentFree();
+    if (no) return no;
+    const a = this.agent, p = this.spot(x, y);
+    if (!p) return "The agent cannot get there.";
+    this.release(true);
+    a.mode = "post";
+    a.who = null;
+    a.at = p;
+    a.from = this.sim.now;
+    a.until = this.sim.now + AGENT.post;
+    a.saw = /* @__PURE__ */ new Set();
+    a.odd = /* @__PURE__ */ new Set();
+    this.take();
+    return null;
+  }
+  take() {
+    const e = this.sim.byId.get(this.agent.id);
+    if (e.activity) this.sim.acts.end(e);
+    if (e.onBike) this.sim.acts.leave(e);
+    this.sim.releaseSeat(e);
+    this.sim.street.walks.delete(e.id);
+    const a = this.agent;
+    a.path = [];
+    a.pi = 0;
+    a.plan = 0;
+    const b = e.brain;
+    b.act = null;
+    b.mode = "walk";
+    b.path = [];
+    b.pi = 0;
+  }
+  /** back to being nobody in particular. `again`: another order follows at once */
+  release(again = false) {
+    const a = this.agent;
+    if (!a || !this.onDuty) return;
+    if (a.mode === "tail") this.report();
+    a.mode = "free";
+    a.who = null;
+    a.at = null;
+    if (!again) a.ready = this.sim.now + AGENT.rest * this.rest * this.rest;
+    const e = this.sim.byId.get(a.id);
+    if (e?.brain && !e.hidden && !e.removed) {
+      e.anim = A.idle;
+      if (!again) this.sim.startNext(e);
+    }
+  }
+  /** what somebody did under the eyes of the agent. `odd`: worth a second look */
+  note(id, what, odd = false) {
+    const a = this.agent;
+    if (a?.mode === "tail" && a.who === id) (odd ? a.odd : a.saw).add(what);
+  }
+  report() {
+    const a = this.agent, id = a.who, secs = Math.round((this.sim.now - a.from) / 1e3);
+    if (secs < 8) return;
+    const z0 = ZONE_NAME[a.z0], z1 = ZONE_NAME[a.z1], odd = [...a.odd], saw = [...a.saw].slice(0, 3);
+    this.S.clue("agent", odd.length ? `#${N3(id)}: the agent noticed something` : `#${N3(id)}: nothing unusual`, [z0 === z1 ? `Followed them for ${secs} s around the ${z0}.` : `Followed them for ${secs} s, from the ${z0} to the ${z1}.`, ...odd, ...saw, odd.length ? "" : "They behaved like anybody else."].filter(Boolean).join(" "), -1, -1, odd.length ? 2 : 1, { who: id, ...odd.length ? { tags: ["Undercover agent"] } : { quiet: true } });
+  }
+  /** somebody told the police about their own agent: the cover is gone, and somebody else has to take over */
+  burn() {
+    const a = this.agent;
+    if (!a) return;
+    const id = a.id;
+    this.release();
+    this.S.say("desk", `Somebody called about #${N3(id)}. That is our own agent! The cover is blown.`);
+    this.hire();
+    if (this.agent) this.agent.ready = this.sim.now + AGENT.burnt;
+  }
+  spot(x, y) {
+    if (canStand(x, y)) return { x, y };
+    for (let r = 0.3; r <= 2.4; r += 0.3) for (let k = 0; k < 12; k++) {
+      const p = { x: x + Math.cos(k / 12 * 6.283) * r, y: y + Math.sin(k / 12 * 6.283) * r };
+      if (canStand(p.x, p.y)) return p;
+    }
+    return null;
+  }
+  /** one tick of the agent. True = this person is taken care of */
+  walks(e, dt) {
+    const a = this.agent;
+    if (!a || a.id !== e.id || !this.onDuty) return false;
+    const sim = this.sim, now = sim.now, b = e.brain;
+    if (b.mode === "pause") {
+      if (now < b.until) return true;
+      b.mode = "walk";
+    }
+    if (now > a.until) {
+      this.release();
+      return true;
+    }
+    if (a.mode === "post") {
+      const p = a.at, d2 = near3(e, p);
+      if (d2 > 0.35) this.go(e, a, p, dt, 2.1);
+      else this.pose(e, a);
+      return true;
+    }
+    const t = sim.byId.get(a.who);
+    if (!t || t.removed) {
+      this.release();
+      return true;
+    }
+    if (t.hidden) {
+      a.lost += dt;
+      if (t.aboard) {
+        a.odd.add("They got on the bus.");
+        this.release();
+        return true;
+      }
+      if (a.lost > 5) {
+        a.odd.add(`They vanished in the ${ZONE_NAME[a.z1]}.`);
+        this.release();
+        return true;
+      }
+      this.pose(e, a);
+      return true;
+    }
+    const d = near3(e, t), sees = d < 8 && sim.sameRoom(e.x, e.y, t.x, t.y);
+    a.lost = sees ? 0 : a.lost + dt;
+    if (a.lost > 9) {
+      a.odd.add(`They were lost in the ${ZONE_NAME[a.z1]}.`);
+      this.release();
+      return true;
+    }
+    if (sees) {
+      a.z1 = zoneAt(t.x, t.y);
+      const s = { [A.sit]: "They sat down for a while.", [A.phone]: "They were on the phone.", [A.shop]: "They bought something.", [A.talk]: "They talked to somebody.", [A.lift]: "They worked out.", [A.dribble]: "They played basketball." }[t.anim];
+      if (s) a.saw.add(s);
+      if (t.anim === A.run && !sim.rain) a.odd.add("They ran.");
+    }
+    const moving = t.anim === A.walk || t.anim === A.run || t.anim === A.bike, want = moving ? 3.6 : 3;
+    if (d > want + 0.6 || d > want && a.path.length && a.pi < a.path.length) this.go(e, a, t, dt, t.anim === A.run ? 2.8 : d > 6 ? 2.6 : 2.05);
+    else this.pose(e, a, t);
+    return true;
+  }
+  /** looks like somebody with nothing special to do, and never stares for long */
+  pose(e, a, t) {
+    a.path = [];
+    a.pi = 0;
+    const now = this.sim.now;
+    if (now > a.poseAt) {
+      a.poseAt = now + 3500 + this.sim.r() * 4500;
+      a.pose = [A.phone, A.wait, A.phone, A.idle][Math.floor(this.sim.r() * 4)];
+      if (t && this.sim.r() < 0.6) e.dir = dirOf4(t.x - e.x, t.y - e.y);
+      else e.dir = Math.floor(this.sim.r() * 8);
+    }
+    e.anim = a.pose;
+  }
+  go(e, a, t, dt, v) {
+    const sim = this.sim, d = near3(e, t), ox = e.x, oy = e.y, ux = (t.x - e.x) / (d || 1), uy = (t.y - e.y) / (d || 1);
+    if (!sim.onRoad(e.x, e.y) && sim.onRoad(e.x + ux * 0.5, e.y + uy * 0.5) && !sim.transit.clear(e.x + ux * 0.8, e.y + uy * 0.8, ux, uy)) {
+      e.anim = A.wait;
+      return;
+    }
+    if (d < 1.4 && canStep(e.x, e.y, t.x, t.y, false, 0.2)) sim.bodies.step(e, t.x, t.y, Math.min(v * dt, d));
+    else {
+      if (sim.now >= a.plan || a.pi >= a.path.length) {
+        a.plan = sim.now + 800;
+        a.path = findPath(e.x, e.y, t.x, t.y, sim.storeClosed && !sim.insideStore(e.x, e.y)) ?? [];
+        a.pi = 1;
+      }
+      if (a.path.length) a.pi = sim.bodies.follow(e, a.path, a.pi, v * dt, dt).pi;
+    }
+    const m = Math.hypot(e.x - ox, e.y - oy);
+    e.anim = m < 0.015 ? A.wait : v > 2.7 ? A.run : A.walk;
+  }
+  // ====================================================== nobody leaves ======================================================
+  close(x, y) {
+    const o = this.S.officer, now = this.sim.now;
+    if (this.sweep) return "The officer is already holding a cordon.";
+    if (now < this.sweepAt) return `The next cordon is possible in ${Math.ceil((this.sweepAt - now) / 1e3)} s.`;
+    if (o.mode === "arrest" || o.mode === "grab") return "The officer is making an arrest.";
+    if (inOffice(x, y) || inStore(x, y)) {
+      x = inStore(x, y) ? 33.5 : 32.5;
+      y = inStore(x, y) ? 11.8 : 17.6;
+    }
+    const no = o.goto(x, y, SWEEP.ms);
+    if (no) return no;
+    this.sweepAt = now + SWEEP.again * this.rest;
+    this.S.say("desk", `Cordon around the ${ZONE_NAME[zoneAt(x, y)]}. Nobody leaves until we say so.`);
+    const all = /* @__PURE__ */ new Set(), r = this.sim.r;
+    this.sweep = { x, y, until: now + SWEEP.ms, inn: [], out: [], all, calm: /* @__PURE__ */ new Set() };
+    for (const e of this.sim.ents) {
+      if (e.hidden || e.removed || near3(e, { x, y }) > SWEEP.r) continue;
+      all.add(e.id);
+      this.sweep.inn.push(e.id);
+      if (e.pid && !e.autopilot) this.S.tellWho(e.pid, "The police closed off this place. Whoever walks out now is written down.", "watched");
+      else if (e.brain && !this.isAgent(e.id) && r() < 0.88) this.sweep.calm.add(e.id);
+    }
+    this.S.tell("det", `The detective closed off the ${ZONE_NAME[zoneAt(x, y)]}`);
+    return null;
+  }
+  /** waits until the police are done. True = this person is taken care of */
+  waits(e) {
+    const s = this.sweep;
+    if (!s?.calm.has(e.id) || e.onBike || e.down) return false;
+    if (e.anim === A.sit || e.activity) return true;
+    if (this.sim.onRoad(e.x, e.y)) return false;
+    const k = Math.floor(this.sim.now / 5200 + e.id * 1.7) % 5;
+    e.anim = [A.wait, A.phone, A.watch, A.wait, A.talk][k];
+    if (k === 2) e.dir = dirOf4(this.S.officer.x - e.x, this.S.officer.y - e.y);
+    return true;
+  }
+  inSweep(x, y) {
+    const s = this.sweep;
+    return !!s && Math.hypot(s.x - x, s.y - y) <= SWEEP.r;
+  }
+  updateSweep(now) {
+    const s = this.sweep;
+    if (!s) return;
+    for (const id of s.all) {
+      const e = this.sim.byId.get(id);
+      if (!e || e.removed) {
+        s.all.delete(id);
+        continue;
+      }
+      if (e.hidden ? !e.aboard : near3(e, s) <= SWEEP.r + 0.25) continue;
+      s.all.delete(id);
+      s.out.push(id);
+      const a = this.S.agentOf(id);
+      if (a) {
+        a.heat = Math.min(100, a.heat + 12);
+        this.S.tellPlayer(a, "They wrote down that you left.", "watched");
+      }
+      this.S.say("officer", `#${N3(id)} just walked out of the cordon.`);
+    }
+    if (now > s.until || !["goto", "inspect", "guard", "chase", "check", "hold", "tail"].includes(this.S.officer.mode)) this.open();
+  }
+  open() {
+    const s = this.sweep;
+    if (!s) return;
+    this.sweep = null;
+    const z = ZONE_NAME[zoneAt(s.x, s.y)];
+    this.S.clue("sighting", s.out.length ? "Cordon: somebody left" : "Cordon: nobody left", s.out.length ? `Inside when the officer closed off the ${z}: ${s.inn.length}. These walked out: ${s.out.map((i) => "#" + N3(i)).join(", ")}. People leave for many reasons.` : `Inside when the officer closed off the ${z}: ${s.inn.length}. All of them waited.`, s.x, s.y, s.out.length ? 2 : 1, s.out.length ? { soft: true } : { quiet: true });
+  }
+  // ====================================================== a second officer ======================================================
+  call() {
+    const o = this.S.officer, now = this.sim.now;
+    if (this.unit) return "The second officer is already here.";
+    if (this.backups <= 0) return "There is nobody left to send.";
+    const id = o.who ?? (o.mode === "search" ? o.prey : null), t = id !== null ? this.sim.byId.get(id) : void 0, at = t && !t.removed && !t.hidden ? t : o.target ?? o;
+    if (!["arrest", "chase", "search", "grab"].includes(o.mode) && !this.sweep) return "A second officer only comes for a chase or a cordon.";
+    this.backups--;
+    const from2 = EXITS.map((e) => ({ e, d: near3(e, at) })).filter((q) => q.d > BACKUP.far).sort((p, q) => p.d - q.d)[0]?.e ?? EXITS[0];
+    const u = this.unit = new Officer(this.sim, this.S.officerEvents(true));
+    u.x = from2.x;
+    u.y = from2.y;
+    u.pace = o.pace;
+    u.quick = o.quick;
+    u.lead = true;
+    this.unitUntil = now + BACKUP.ms;
+    this.away = false;
+    this.sim.partner = u;
+    this.S.say("desk", `A second officer comes in from the ${from2.name}.`);
+    this.S.tell("det", "The detective called a second officer");
+    if (id !== null && t) u.assist(id, o.mode === "chase" ? "chase" : "arrest", at);
+    else u.goto(at.x, at.y, 2e4);
+    return null;
+  }
+  /** the city is afraid: one more pair of eyes on the street, whether the desk asks for it or not */
+  reinforce() {
+    if (this.unit || this.S.lesson) return;
+    const o = this.S.officer, from2 = [...EXITS].sort((p, q) => near3(q, o) - near3(p, o))[0], u = this.unit = new Officer(this.sim, this.S.officerEvents(true));
+    u.x = from2.x;
+    u.y = from2.y;
+    u.pace = o.pace;
+    u.quick = o.quick;
+    u.lead = true;
+    this.unitUntil = this.sim.now + BACKUP.ms * 1.4;
+    this.away = false;
+    this.sim.partner = u;
+    this.S.say("desk", `A second officer comes in from the ${from2.name}.`);
+    u.goto(20, 11.5, 15e3);
+  }
+  /** the first officer has a new target: the second one goes after the same person */
+  follow(id, mode) {
+    const u = this.unit, t = this.sim.byId.get(id);
+    if (u && !this.away && t) u.assist(id, mode, t);
+  }
+  /** it is over */
+  stand() {
+    const u = this.unit;
+    if (!u) return;
+    this.unitUntil = Math.min(this.unitUntil, this.sim.now + 2500);
+  }
+  updateUnit(dt, now) {
+    const u = this.unit;
+    if (!u) return;
+    u.update(dt, now);
+    if (now < this.unitUntil) return;
+    if (!this.away) {
+      if (u.mode === "arrest" || u.mode === "grab") {
+        this.unitUntil = now + 6e3;
+        if (now < this.unitUntil + 25e3) return;
+      }
+      this.away = true;
+      const x = [...EXITS].sort((p, q) => near3(p, u) - near3(q, u))[0];
+      u.goto(x.x, x.y, 1, true);
+    }
+    if (this.away && (u.mode !== "goto" || EXITS.some((x) => near3(x, u) < 1.2)) || now > this.unitUntil + 4e4) {
+      this.unit = null;
+      this.sim.partner = null;
+    }
+  }
+  // ====================================================== somebody is following me ======================================================
+  /** the desk follows this person with a camera */
+  watch(id) {
+    if (id === null) {
+      this.track = null;
+      return;
+    }
+    if (this.track?.id !== id) this.track = { id, t: this.sim.now };
+  }
+  eyes(e) {
+    const t = this.track;
+    return !!t && t.id === e.id && this.sim.now - t.t > 2200 && this.sim.camAt(e.x, e.y) >= 0;
+  }
+  /** whoever stays behind me for a while: an agent, or only somebody going the same way */
+  feel(dt) {
+    for (const a of this.S.agents.values()) {
+      const e = a.ent;
+      if (!e.pid || e.removed) continue;
+      let w = this.walked.get(e.id);
+      if (!w) this.walked.set(e.id, w = { x: e.x, y: e.y, m: 0 });
+      w.m = w.m * Math.pow(0.985, dt * 10) + Math.min(1, Math.hypot(e.x - w.x, e.y - w.y));
+      w.x = e.x;
+      w.y = e.y;
+      let m = this.behind.get(e.id);
+      if (!m) this.behind.set(e.id, m = /* @__PURE__ */ new Map());
+      if (e.hidden) {
+        m.clear();
+        a.tail = void 0;
+        continue;
+      }
+      for (const o of this.sim.ents) {
+        if (o === e || !o.brain || o.hidden || o.removed) continue;
+        const d = near3(o, e), on = d > 1.2 && d < 6 && w.m > 3.5 && this.sim.street.company(o.id) !== e.id && this.sim.sameRoom(o.x, o.y, e.x, e.y), v = m.get(o.id) ?? 0, n = on ? v + dt : v - dt * 1.4;
+        if (n > 0) m.set(o.id, Math.min(40, n));
+        else if (v) m.delete(o.id);
+      }
+      const top = [...m].sort((p, q) => q[1] - p[1])[0];
+      a.tail = top && top[1] > 11 ? { ...top[1] > 21 ? { who: top[0] } : {} } : void 0;
+    }
+  }
+  // ====================================================== tick ======================================================
+  update(dt, now) {
+    if (now >= this.logAt) {
+      this.logAt = now + 1e3;
+      for (const e of this.sim.ents) {
+        if (e.hidden || e.removed) continue;
+        let l = this.log.get(e.id);
+        if (!l) this.log.set(e.id, l = []);
+        const cam = this.sim.camAt(e.x, e.y);
+        l.push({ t: now, x: e.x, y: e.y, cam, seen: this.sim.seenOnline(e) && !this.sim.veiled(e), anim: e.anim });
+        if (l.length > 170) l.shift();
+      }
+    }
+    this.updateTraces(dt, now);
+    this.updateSweep(now);
+    this.updateUnit(dt, now);
+    this.feel(dt);
+    if (this.busy && now >= this.busy.at) {
+      const id = this.busy.id;
+      this.busy = null;
+      this.stepsAt = now + RETRACE.again * this.rest;
+      this.S.desk("steps", this.steps(id));
+    }
+    const a = this.agent;
+    if (!a && !this.quiet) this.hire();
+    else if (a && a.mode === "free") {
+      const e = this.sim.byId.get(a.id);
+      if (!e || e.removed || !e.brain) this.hire();
+    }
+    if (now >= this.keyAt) {
+      this.keyAt = now + 300;
+      const v = this.view(), k = JSON.stringify({ ...v, agent: v.agent && { ...v.agent, x: Math.round(v.agent.x), y: Math.round(v.agent.y) } });
+      if (k !== this.key) {
+        this.key = k;
+        this.S.desk("tools", v);
+      }
+    }
+  }
+  view() {
+    const a = this.agent, e = a && this.sim.byId.get(a.id), s = this.sweep;
+    return {
+      agent: a && e ? { id: a.id, mode: a.mode === "free" && this.sim.now < a.ready ? "rest" : a.mode, ...a.who ? { who: a.who } : {}, zone: ZONE_NAME[zoneAt(e.x, e.y)], ...this.onDuty ? { until: a.until } : {}, ready: a.ready, x: Math.round(e.x * 10) / 10, y: Math.round(e.y * 10) / 10 } : null,
+      sweep: s ? { x: s.x, y: s.y, until: s.until, inn: s.inn, out: s.out } : null,
+      sweepAt: this.sweepAt,
+      backup: this.backups,
+      unit: this.unit ? 0 : null,
+      stepsAt: this.stepsAt,
+      busy: this.busy?.id ?? null
+    };
+  }
+};
+
+// server/crimes.ts
+var near4 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+var N4 = (n) => String(n).padStart(2, "0");
+var cafeIn = (p) => p.x > 1 && p.x < 8 && p.y > 1 && p.y < 7.05;
+var room = (p) => inOffice(p.x, p.y) ? "records" : inStore(p.x, p.y) ? "store" : cafeIn(p) ? "cafe" : null;
+var Crimes = class {
+  constructor(S) {
+    this.S = S;
+  }
+  S;
+  /** how upset everybody is, 0..100, and the level that comes from it: 0 calm, 1 nervous, 2 on alert, 3 nobody feels safe */
+  v = 0;
+  level = 0;
+  sites = [];
+  fires = [];
+  bodies = [];
+  /** buildings that have been cleared because of a fire next to them, until when */
+  cleared = /* @__PURE__ */ new Map();
+  /** cameras that see nothing but smoke */
+  fog = /* @__PURE__ */ new Set();
+  nextId = 1;
+  homeAt = 0;
+  away = [];
+  helped = 0;
+  slow = 0;
+  get sim() {
+    return this.S.sim;
+  }
+  // ====================================================== the mood ======================================================
+  shock(n) {
+    this.v = Math.min(100, this.v + n);
+    this.settle();
+  }
+  /** more eyes, faster police */
+  get eyes() {
+    return 1 + this.level * MOOD.eyes;
+  }
+  get heat() {
+    return 1 + this.level * MOOD.heat;
+  }
+  get pace() {
+    return 1 + this.level * MOOD.pace;
+  }
+  settle() {
+    const up = MOOD.at.filter((q) => this.v >= q).length, down = MOOD.at.filter((q) => this.v >= q - 7).length, was = this.level;
+    this.level = Math.max(up, Math.min(was, down));
+    const L = this.level;
+    if (L === was) return;
+    if (L > was) {
+      const t = ["", "People are getting nervous.", "The city is on alert. People look twice, and the police are in a hurry.", "Nobody feels safe any more. People go home, and more police are on the way."][L];
+      this.S.tell("det", L === 3 ? "Nobody in the city felt safe any more" : L === 2 ? "The city went on alert" : "People were getting nervous");
+      this.S.say("desk", t);
+      for (const a of this.S.agents.values()) if (!a.ent.removed) this.S.tellPlayer(a, t, "info");
+      if (L === 3 && !this.helped) {
+        this.helped = 1;
+        this.S.hunt.reinforce();
+      }
+    } else if (!L) this.S.say("desk", "The city is calming down.");
+  }
+  // ====================================================== places people stay away from ======================================================
+  /** nobody goes there of their own accord */
+  closed(p) {
+    return this.sites.some((s) => near4(s, p) < s.r + 0.5) || this.cleared.size > 0 && (this.cleared.get(room(p) ?? "") ?? 0) > this.sim.now;
+  }
+  /** the police close off a place */
+  scene(p, r, ms, kind = "scene") {
+    const s = this.sites.find((q) => near4(q, p) < 2.5 && q.kind === kind);
+    if (s) {
+      s.until = Math.max(s.until, this.sim.now + ms);
+      return s;
+    }
+    const n = { id: this.nextId++, kind, x: p.x, y: p.y, r, until: this.sim.now + ms };
+    this.sites.push(n);
+    for (const e of this.sim.ents) if (this.may(e) && near4(e, p) < r + 0.4) this.off(e, p, r + 2.4, r + 5, false);
+    this.crowd(p, r + 0.9, 5);
+    this.sim.city.mark(p.x, p.y, ms / 1e3);
+    return n;
+  }
+  may(e) {
+    return !!e?.brain && !e.pid && !e.hidden && !e.removed && !e.down && e.anim !== A.arrested && !(this.S.hunt.isAgent(e.id) && this.S.hunt.onDuty);
+  }
+  /** away from there, at a run or at a walk */
+  off(e, p, r0, r1, run) {
+    const a0 = Math.atan2(e.y - p.y, e.x - p.x), sim = this.sim;
+    for (let k = 0; k < 14; k++) {
+      const a = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.35 + sim.rnd(-0.2, 0.2), d = sim.rnd(r0, r1), q = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
+      if (q.x < 0.6 || q.y < 0.6 || q.x > 39.4 || q.y > 31.4 || !canStand(q.x, q.y, false, 0.2) || sim.onRoad(q.x, q.y) || room(q)) continue;
+      sim.assign(e, { kind: "confused", target: q, anim: run ? A.confused : A.watch, dur: sim.rnd(3, 8), face: p, run });
+      return true;
+    }
+    return false;
+  }
+  /** everybody who sees it runs */
+  panic(p, r) {
+    let n = 0;
+    this.sim.onSound("scream", p.x, p.y);
+    for (const e of this.sim.ents) {
+      if (!this.may(e) || near4(e, p) > r || !this.sim.sameRoom(e.x, e.y, p.x, p.y)) continue;
+      n++;
+      if (e.onBike) this.sim.acts.leave(e);
+      this.sim.pauseWith(e, A.confused, 0.4);
+      this.S.later(200 + this.sim.r() * 700, () => {
+        if (this.may(e)) this.off(e, p, r + 1, r + 6, true);
+      });
+    }
+    return n;
+  }
+  /** somebody in uniform sends people away */
+  order(e, r) {
+    let n = 0;
+    for (const o of this.sim.ents) if (this.may(o) && o !== e && near4(o, e) < r && this.sim.sameRoom(o.x, o.y, e.x, e.y) && !room(o)) {
+      n++;
+      if (o.onBike) this.sim.acts.leave(o);
+      if (o.activity) this.sim.acts.end(o);
+      this.sim.releaseSeat(o);
+      this.off(o, e, r + 1.5, r + 5, false);
+    }
+    return n;
+  }
+  /** some come to look, but only up to the tape */
+  crowd(p, r, max) {
+    const sim = this.sim, l = sim.ents.filter((e) => this.may(e) && !e.onBike && !e.activity && near4(e, p) > r && near4(e, p) < 13 && e.brain.persona !== "clerk").sort((a, b) => near4(a, p) - near4(b, p)).slice(0, max);
+    l.forEach((e, k) => this.S.later(1500 + k * 900, () => {
+      if (!this.may(e)) return;
+      for (let t = 0; t < 12; t++) {
+        const a = Math.atan2(e.y - p.y, e.x - p.x) + sim.rnd(-1, 1), q = { x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r };
+        if (!canStand(q.x, q.y, false, 0.15) || sim.onRoad(q.x, q.y) || room(q)) continue;
+        sim.assign(e, { kind: "confused", target: q, anim: [A.watch, A.phone, A.talk][k % 3], dur: sim.rnd(9, 20), face: p });
+        return;
+      }
+    }));
+  }
+  /** out of the building, everybody, until it is safe again */
+  evacuate(b, secs) {
+    const sim = this.sim;
+    this.cleared.set(b, sim.now + secs * 1e3);
+    if (b === "records") {
+      sim.city.startDrill(secs);
+      return;
+    }
+    const c = b === "store" ? { x: 33.6, y: 12.2 } : { x: 9.4, y: 8.3 };
+    for (const e of sim.ents) {
+      if (!this.may(e) || room(e) !== b) continue;
+      const q = (() => {
+        for (let k = 0; k < 30; k++) {
+          const p = { x: c.x + sim.rnd(-2.6, 2.6), y: c.y + sim.rnd(-1, 1.4) };
+          if (canStand(p.x, p.y) && !sim.onRoad(p.x, p.y) && !room(p)) return p;
+        }
+        return c;
+      })();
+      sim.later(sim.rnd(300, 2600), () => {
+        if (this.may(e)) sim.assign(e, { kind: "confused", target: q, anim: e.id % 2 ? A.watch : A.talk, dur: secs * sim.rnd(0.6, 0.95), face: { x: c.x, y: c.y - 3 }, run: e.id % 3 === 0 });
+      });
+    }
+  }
+  /** an officer with nothing better to do comes by himself */
+  mobilise(p, why) {
+    const o = this.S.officer;
+    if (!["patrol", "inspect", "hold", "goto", "guard"].includes(o.mode) || this.sim.now < o.ordered) return;
+    if (!o.goto(p.x, p.y, 9e3, true)) this.S.say("officer", why);
+  }
+  // ====================================================== somebody is lying there ======================================================
+  strike(e, title, how, pid, since, where) {
+    const sim = this.sim;
+    if (e.activity) sim.acts.end(e);
+    if (e.onBike) sim.acts.leave(e);
+    sim.releaseSeat(e);
+    sim.street.walks.delete(e.id);
+    e.brain = null;
+    e.umbrella = false;
+    e.item = 0;
+    e.job = false;
+    e.run = false;
+    e.anim = A.out;
+    e.animUntil = 0;
+    e.down = 9e15;
+    e.push = null;
+    if (sim.onRoad(e.x, e.y)) sim.transit.halt(e.x, e.y, 6e4);
+    this.bodies.push({ ent: e, t: since ?? sim.now, at: where ?? { x: e.x, y: e.y }, lies: sim.now, title, file: 0, found: false, since: 0, pid, how });
+  }
+  discover(b, by) {
+    const sim = this.sim, e = b.ent, secs = Math.round((sim.now - b.t) / 1e3), z = ZONE_NAME[zoneAt(e.x, e.y)];
+    b.found = true;
+    if (by) {
+      by.dir = (Math.round(Math.atan2(e.y - by.y, e.x - by.x) / (Math.PI / 4)) + 8) % 8;
+      if (by.brain && !by.pid) sim.pauseWith(by, A.confused, 1.2);
+    }
+    this.S.later(by ? 1400 : 300, () => {
+      this.shock(MOOD.murder);
+      this.panic(e, 6.5);
+      this.scene(e, 2.5, 7e4);
+      b.file = this.S.clue("alarm", "Somebody has been killed", `${by ? "A passer-by" : "The officer"} found citizen #${N4(e.id)} on the ground: ${z}. ${b.how} It happened about ${Math.max(5, Math.round(secs / 5) * 5)} seconds before that.`, e.x, e.y, 3).file ?? 0;
+      this.S.hunt.deed(b.file, `Citizen #${N4(e.id)} was killed`, b.at.x, b.at.y, b.t);
+      this.S.tell("det", `Citizen #${N4(e.id)} was found dead`);
+      this.S.found(b);
+      this.mobilise(e, "I heard it. On my way.");
+      this.S.later(6e3, () => sim.transit.rush(AMBULANCE, e, 9e3, () => {
+      }, () => {
+        e.removed = true;
+        e.down = 0;
+      }));
+    });
+  }
+  // ====================================================== fire ======================================================
+  ignite(p) {
+    const f2 = { id: this.nextId++, x: p.x, y: p.y, t0: this.sim.now, size: 0.05, until: this.sim.now + FIRE.max, seen: false, out: false, wet: 0 };
+    this.fires.push(f2);
+    return f2;
+  }
+  updateFires(dt, now) {
+    this.fog.clear();
+    for (const f2 of this.fires) {
+      f2.size = f2.wet || now > f2.until ? Math.max(0, f2.size - dt / FIRE.out) : Math.min(1, f2.size + dt / FIRE.grow);
+      if (!f2.size) {
+        f2.out = true;
+        continue;
+      }
+      if (f2.size > 0.4) CAMERAS.map((c, k) => ({ k, d: Math.min(Math.hypot(c.pole.x - f2.x, c.pole.y - f2.y), camCovers(c, f2.x, f2.y, 1.5) ? 4 : 99) })).filter((q) => q.d < FIRE.fog).sort((p, q) => p.d - q.d).slice(0, 2).forEach((q) => this.fog.add(q.k));
+      if (!f2.seen && now - f2.t0 > FIRE.notice) {
+        f2.seen = true;
+        const z = ZONE_NAME[zoneAt(f2.x, f2.y)];
+        this.shock(MOOD.fire);
+        this.panic(f2, 7);
+        this.scene(f2, FIRE.r, FIRE.max + 8e3, "fire");
+        this.S.clue("alarm", "Fire!", `Something is burning: ${z}. The fire engine is on its way, and the smoke covers a camera.`, f2.x, f2.y, 3);
+        this.S.tell("det", `Fire: ${z}`);
+        this.mobilise(f2, "I can see the smoke. On my way.");
+        this.S.later(FIRE.engine, () => {
+          if (!f2.out) this.sim.transit.rush(FIRETRUCK, f2, 15e3, () => {
+            f2.wet = this.sim.now;
+          }, () => {
+          });
+        });
+      }
+      for (const e of this.sim.ents) if (!e.hidden && !e.removed && !e.down && f2.size > 0.3 && near4(e, f2) < 0.9) {
+        const a = Math.atan2(e.y - f2.y, e.x - f2.x), x = f2.x + Math.cos(a) * 0.95, y = f2.y + Math.sin(a) * 0.95;
+        if (canStand(x, y)) {
+          e.x = x;
+          e.y = y;
+          if (e.pid && !e.autopilot) this.sim.shoved.add(e.pid);
+        }
+      }
+    }
+    if (this.fires.some((f2) => f2.out)) {
+      for (const s of this.sites) if (s.kind === "fire" && this.fires.some((f2) => f2.out && near4(f2, s) < 0.5)) s.until = Math.min(s.until, now + 5e3);
+      this.fires = this.fires.filter((f2) => !f2.out);
+    }
+  }
+  // ====================================================== going home ======================================================
+  /** when nobody feels safe there are fewer people to hide among */
+  homes(now) {
+    if (this.level >= 2 && now > this.homeAt && this.away.length < (this.level === 3 ? 6 : 2)) {
+      this.homeAt = now + (this.level === 3 ? 3500 : 8e3);
+      const l = this.sim.ents.filter((e) => this.may(e) && this.sim.street.free(e) && e.brain.persona !== "clerk" && !room(e));
+      if (l.length > 9) {
+        const e = this.S.pickOf(l), d = this.S.pickOf(poisOf("home"));
+        if (d) {
+          this.sim.assign(e, { kind: "home", poi: d, target: { x: d.x, y: d.y }, anim: A.use, dur: 30, run: this.sim.r() < 0.4 });
+          this.away.push({ id: e.id, back: now + 26e3 });
+        }
+      }
+    }
+    for (const w of this.away) {
+      const e = this.sim.byId.get(w.id);
+      if (!e || e.removed || !e.brain) {
+        w.back = 0;
+        continue;
+      }
+      const b = e.brain;
+      if (!e.hidden && b.act?.kind === "home" && b.mode === "act") {
+        e.hidden = true;
+        e.indoors = true;
+        e.item = 0;
+        e.umbrella = false;
+        w.back = now + 24e3 + this.sim.r() * 22e3;
+      } else if (e.hidden && e.indoors && now > w.back && this.level < 3) {
+        e.hidden = false;
+        e.indoors = false;
+        w.back = 0;
+        this.sim.startNext(e);
+      } else if (!e.hidden && b.act?.kind !== "home") w.back = 0;
+    }
+    this.away = this.away.filter((w) => w.back);
+  }
+  update(dt, now) {
+    this.v = Math.max(0, this.v - dt * (this.sites.length ? MOOD.calm * 0.35 : MOOD.calm));
+    if (this.level) this.settle();
+    this.sites = this.sites.filter((s) => now < s.until);
+    for (const [k, t] of this.cleared) if (now > t) this.cleared.delete(k);
+    if (this.fires.length || this.fog.size) this.updateFires(dt, now);
+    this.homes(now);
+    if (now < this.slow) return;
+    this.slow = now + 250;
+    for (const b of this.bodies) if (!b.found && !b.ent.removed) {
+      const e = b.ent;
+      if (now - b.lies < 3e3) continue;
+      const by = this.sim.ents.find((o) => o !== e && o.brain && !o.pid && !o.hidden && !o.removed && !o.down && near4(o, e) < 2.7 && this.sim.sameRoom(o.x, o.y, e.x, e.y)), cop = this.S.police.some((o) => o.dist(e.x, e.y) < 4 && this.sim.sameRoom(o.x, o.y, e.x, e.y));
+      if (by || cop) b.since += 0.25;
+      if (cop ? b.since > 0.5 : b.since > 1.2) this.discover(b, cop ? null : by ?? null);
+      else if (now - b.lies > 75e3) this.discover(b, null);
+    }
+  }
+  /** what everybody can see */
+  snap() {
+    return { ...this.level ? { mood: this.level } : {}, ...this.sites.length ? { tape: this.sites.map((s) => [Math.round(s.x * 10), Math.round(s.y * 10), Math.round(s.r * 10), s.kind === "fire" ? 1 : 0]) } : {}, ...this.fires.length ? { fire: this.fires.map((f2) => [f2.id, Math.round(f2.x * 10), Math.round(f2.y * 10), Math.round(f2.size * 100)]) } : {}, ...this.fog.size ? { fog: [...this.fog] } : {} };
   }
 };
 
@@ -45271,9 +46774,9 @@ var lastOf = (trail, k) => {
 function check(a, trail) {
   const cam = (s) => `Camera ${String(s.cam + 1).padStart(2, "0")}`;
   if (a.zone) {
-    const c = trail.length - 1 - BACK, about = trail.filter((_, i) => Math.abs(i - c) <= 8), near3 = about.filter((s) => s.cam >= 0), yes2 = near3.find((s) => s.z === a.zone);
+    const c = trail.length - 1 - BACK, about = trail.filter((_, i) => Math.abs(i - c) <= 8), near6 = about.filter((s) => s.cam >= 0), yes2 = near6.find((s) => s.z === a.zone);
     if (yes2) return { v: "confirmed", note: `${cam(yes2)} shows the same.` };
-    if (near3.length >= 4 && !about.some((s) => s.z === a.zone)) return { v: "contradicted", note: `But ${cam(near3[near3.length >> 1]).toLowerCase()} had them in the ${ZONE_NAME[near3[near3.length >> 1].z]} at that moment.` };
+    if (near6.length >= 4 && !about.some((s) => s.z === a.zone)) return { v: "contradicted", note: `But ${cam(near6[near6.length >> 1]).toLowerCase()} had them in the ${ZONE_NAME[near6[near6.length >> 1].z]} at that moment.` };
     return { v: "unknown", note: "No camera can confirm it." };
   }
   const d = DOING[a.doing], seen = trail.filter((s) => s.cam >= 0), yes = seen.find((s) => d.anims.includes(s.anim));
@@ -45305,6 +46808,15 @@ var Agent = class {
   distractAt = 0;
   /** new clothes: once a match */
   changed = false;
+  /** behind a bush */
+  hide = null;
+  /** may tear themselves away once */
+  slips = 1;
+  grabAt = 0;
+  /** somebody has been behind them */
+  tail;
+  /** seconds the agent has watched them at work */
+  eyed = 0;
   seen = false;
   stopUntil = 0;
   key = "";
@@ -45323,6 +46835,9 @@ var Agent = class {
   stops = 0;
   /** different tricks used so far: variety pays */
   ways = /* @__PURE__ */ new Set();
+  /** how long a real officer has been looking at the uniform */
+  bust = 0;
+  clearAt = 0;
   camAt = 0;
   tipAt = 0;
   tips = [];
@@ -45359,6 +46874,30 @@ var STORY = {
   friend1: "took a citizen for a walk",
   friend2: "took a letter out of a bag",
   friend3: "dropped the letter off",
+  snatch0: "won somebody\u2019s trust",
+  snatch1: "walked a citizen to a place nobody sees",
+  snatch2: "made a citizen disappear",
+  snatch4: "asked for a ransom",
+  snatch5: "collected the ransom",
+  deal0: "collected goods without papers",
+  deal1: "sold them to three citizens",
+  deal2: "got rid of the money",
+  badge0: "got hold of a police uniform",
+  badge1: "put on the uniform",
+  badge2: "sent everybody out of City Records",
+  badge3: "took a box of evidence",
+  badge4: "got rid of the uniform",
+  badge5: "dropped the evidence off",
+  hit0: "found out who the witness was",
+  hit1: "chose how to silence the witness",
+  hit2: "silenced the witness",
+  blaze0: "got hold of a petrol can",
+  blaze1: "laid a fire",
+  blaze2: "emptied a till while everybody was outside",
+  blaze4: "got rid of the money",
+  wheels0: "got something to open a car with",
+  wheels1: "broke into a car",
+  wheels2: "drove the car out of the city",
   wire0: "collected the listening devices",
   wire1: "hid three listening devices",
   wire2: "tested the signal",
@@ -45367,36 +46906,32 @@ var STORY = {
   shadow2: "sent the picture"
 };
 var GOOD_POSES = /* @__PURE__ */ new Set([A.sit, A.shop, A.talk, A.lift, A.dribble, A.shoot, A.guard, A.watch, A.wave, A.pet]);
-var near2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+var near5 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 var OpsSystem = class {
   constructor(sim, hooks) {
     this.sim = sim;
     this.hooks = hooks;
-    this.officer = new Officer(sim, {
-      inspected: (x, y) => this.inspect(x, y),
-      stopped: (id) => this.onStopped(id),
-      checked: (id) => this.onChecked(id),
-      walkedOff: (id, x, y) => this.onWalkedOff(id, x, y),
-      lost: (id, x, y, warrant, bus) => this.onLost(id, x, y, warrant, bus),
-      arrested: (id) => this.hooks.arrested?.(id),
-      radio: (text) => this.say("officer", text),
-      fits: (e) => {
-        const b = this.officer.bolo;
-        if (!b) return false;
-        const t = [...traitsOf(e.app), exactTop(e.app)].map((q) => q.text);
-        return b.traits.every((q) => t.includes(q));
-      }
-    });
+    this.officer = new Officer(sim, this.officerEvents(false));
+    this.hunt = new Hunt(this);
+    sim.hunt = this.hunt;
+    this.crimes = new Crimes(this);
+    sim.crimes = this.crimes;
+    sim.transit.onDrive = (e, how) => this.endDrive(e, how);
+    sim.transit.onRan = (e, k, c) => {
+      const a = this.agentOf(e.id);
+      if (!a) return;
+      a.heat = Math.min(100, a.heat + 10);
+      const p = { x: c.x, y: c.y };
+      if (this.sim.camAt(p.x, p.y) >= 0) this.clue("camera", "A car ran a red light", `At the ${CROSSING_NAME[k]}, at full speed. ${this.sim.transit.look(c)}`, p.x, p.y, 2);
+    };
     sim.officer = this.officer;
     this.officer.shut = () => [...this.closedExits].filter((e) => e !== this.officer.block?.id);
-    sim.pigeonTaste = (e) => (e.item === ITEM.icecream || e.item === ITEM.coffee ? 1 : e.item === ITEM.bag ? 0.5 : 0.12) + (this.agentOf(e.id)?.carry ? 0.9 : 0) + (this.agentOf(e.id)?.comp ? 0.6 : 0);
-    sim.onPigeon = (p) => this.onPigeon(p);
     sim.transit.onOut = (e) => {
       const a = this.agentOf(e.id);
       if (a && this.mayLeave(a)) this.leftTown(a, "bus");
     };
     sim.transit.checked = (e) => !!this.agentOf(e.id) && this.blocked(e);
-    this.gossipAt = 6e4 + sim.r() * 4e4;
+    this.gossipAt = 11e4 + sim.r() * 8e4;
   }
   sim;
   hooks;
@@ -45424,8 +46959,16 @@ var OpsSystem = class {
   /** roads out of town that are closed today */
   closedExits = /* @__PURE__ */ new Set();
   /** match conditions: how much passers-by notice, and how often they call the police about nothing */
-  eyes = 1;
+  eyes0 = 1;
+  get eyes() {
+    return this.eyes0 * (this.crimes?.eyes ?? 1);
+  }
+  set eyes(v) {
+    this.eyes0 = v;
+  }
   gossip = 1;
+  /** a standard match: evidence piles up */
+  long = false;
   /** extra jobs pay this much more */
   bonusPay = 1;
   /** whose bag was picked for a keepsake */
@@ -45434,6 +46977,73 @@ var OpsSystem = class {
   /** repaired cameras cannot be touched again for a while */
   camSafe = /* @__PURE__ */ new Map();
   gossipAt = 0;
+  hunt;
+  crimes;
+  /** somebody who was lying there has been found: whoever did it has to think of something */
+  found(b) {
+    const a = b.pid ? this.agents.get(b.pid) : void 0;
+    if (a && !a.ent.removed) a.op.found?.(a, b);
+  }
+  /** what an officer reports. The second one works the same way, but nothing counts as lost while the other one is still running */
+  officerEvents(second) {
+    const other = () => second ? this.officer : this.hunt?.unit, still = (id) => {
+      const o = other();
+      return !!o && (o.who === id && ["arrest", "grab", "chase", "check"].includes(o.mode) || o.prey === id);
+    };
+    return {
+      inspected: (x, y) => {
+        if (!second) this.inspect(x, y);
+      },
+      stopped: (id) => this.onStopped(id),
+      checked: (id) => this.onChecked(id),
+      walkedOff: (id, x, y) => this.onWalkedOff(id, x, y),
+      lost: (id, x, y, warrant, bus) => {
+        if (still(id)) return;
+        this.hunt.stand();
+        this.onLost(id, x, y, warrant, bus);
+      },
+      grabbed: (id) => this.grab(id),
+      peek: (x, y) => this.peek(x, y),
+      arrested: (id) => {
+        const o = other();
+        if (o && o.who === id) {
+          o.goto(o.x, o.y, 1500, true);
+          if (!second) this.hunt.stand();
+        }
+        this.hooks.arrested?.(id);
+        if (second) this.hunt.stand();
+      },
+      radio: (text) => this.say("officer", text),
+      fits: (e) => {
+        const b = this.officer.bolo;
+        if (!b) return false;
+        const t = [...traitsOf(e.app), exactTop(e.app)].map((q) => q.text);
+        return b.traits.every((q) => t.includes(q));
+      }
+    };
+  }
+  /** straight to the detective's screen */
+  desk(ev, data) {
+    this.hooks.detective(ev, data);
+  }
+  pickOf(l) {
+    return this.pick(l);
+  }
+  tellWho(pid, text, kind) {
+    this.hooks.player(pid, "notice", { text, kind });
+  }
+  /** every officer in the street */
+  get police() {
+    const u = this.hunt?.unit;
+    return u ? [this.officer, u] : [this.officer];
+  }
+  /** the officer who is after this person, if any */
+  after(e) {
+    return this.police.find((o) => o.who === e.id && ["chase", "check", "arrest", "grab"].includes(o.mode));
+  }
+  copNear(e) {
+    return Math.min(...this.police.map((o) => this.sim.sameRoom(o.x, o.y, e.x, e.y) ? o.dist(e.x, e.y) : 99));
+  }
   tell(by, text, id) {
     this.t0 ||= this.sim.now;
     this.story.push({ t: Math.round((this.sim.now - this.t0) / 1e3), by, text, ...id ? { id } : {} });
@@ -45471,6 +47081,7 @@ var OpsSystem = class {
       return a;
     }
     const n = new Agent(pid, ent, op);
+    n.slips = this.slips0;
     this.agents.set(pid, n);
     return n;
   }
@@ -45482,6 +47093,130 @@ var OpsSystem = class {
   inHands(a) {
     a.ent.item = ITEM.parcel;
     a.ent.itemUntil = this.sim.now + 9e6;
+  }
+  /** nothing of an unfinished job may be left hanging: whoever was locked up is free, the uniform comes off, the car stops */
+  tidy(a) {
+    a.op.cleanup?.(a);
+    if (a.ent.badge) this.dress(a, false);
+  }
+  /** a uniform, on or off. Everybody else sees an officer, and no number */
+  dress(a, on) {
+    const e = a.ent;
+    if (!!e.badge === on) return;
+    e.badge = on;
+    e.umbrella = false;
+    this.sim.unalias(e);
+    a.bust = 0;
+    this.hooks.player(a.pid, "look", { ...this.sim.faceOf(e), id: e.id });
+  }
+  /** the uniform works: people go where they are told */
+  clear(pid) {
+    const a = this.agents.get(pid);
+    if (!a?.ent.badge) return "Nobody would listen to you.";
+    if (this.sim.now < a.clearAt) return `Not again so soon: ${Math.ceil((a.clearAt - this.sim.now) / 1e3)} s.`;
+    a.clearAt = this.sim.now + 16e3;
+    const n = this.crimes.order(a.ent, 5);
+    a.ent.anim = A.wave;
+    a.ent.animUntil = this.sim.now + 1100;
+    return n ? null : "There is nobody here.";
+  }
+  // ---------- at the wheel ----------
+  driveKey = "";
+  /** somebody came back after losing the connection */
+  resend(pid) {
+    const a = this.agents.get(pid);
+    if (!a) return;
+    if (a.ent.badge) this.hooks.player(pid, "look", { ...this.sim.faceOf(a.ent), id: a.ent.id });
+    if (a.ent.car) this.driveKey = "";
+  }
+  drives(a) {
+    this.driveKey = "";
+    this.sendDrive(a);
+  }
+  steer(pid, d) {
+    const a = this.agents.get(pid), c = a && this.sim.transit.stolen(a.ent);
+    if (!a || !c?.own) return;
+    if (d.dir === "left" || d.dir === "ahead" || d.dir === "right") c.own.dir = d.dir === "left" ? "NW" : d.dir === "right" ? "NE" : "N";
+    if (typeof d.fast === "boolean") c.own.fast = d.fast;
+    this.sendDrive(a);
+  }
+  sendDrive(a) {
+    const c = this.sim.transit.stolen(a.ent);
+    if (!c?.own) {
+      if (this.driveKey !== "x") {
+        this.driveKey = "x";
+        this.hooks.player(a.pid, "drive", null);
+      }
+      return;
+    }
+    const p = this.sim.transit.patrol, near0 = Math.min(...this.police.map((o) => o.dist(c.x, c.y)));
+    const v = { car: c.id, dir: c.own.dir === "NW" ? "left" : c.own.dir === "NE" ? "right" : "ahead", open: c.y > 16.8, fast: c.own.fast, ...p && p.id === "west" ? { shut: "left" } : p && p.id === "north" ? { shut: "ahead" } : {}, ...near0 < 12 ? { near: Math.round(near0) } : {} }, k = JSON.stringify(v);
+    if (k !== this.driveKey) {
+      this.driveKey = k;
+      this.hooks.player(a.pid, "drive", v);
+    }
+  }
+  updateDriver(a, dt, now, live) {
+    const e = a.ent, c = this.sim.transit.stolen(e);
+    if (!c?.own) {
+      e.car = void 0;
+      e.hidden = false;
+      return;
+    }
+    e.x = Math.max(0.6, Math.min(39.4, c.x));
+    e.y = Math.max(0.6, Math.min(31.4, c.y));
+    a.seen = this.sim.camAt(c.x, c.y) >= 0 || this.police.some((o) => o.dist(c.x, c.y) < 6);
+    a.crowd = 0;
+    a.down = [];
+    a.up = [c.own.fast ? "Driving like a maniac" : "At the wheel of a stolen car"];
+    if (live) {
+      a.heatSum += a.heat * dt;
+      a.heatN += dt;
+    }
+    a.heat = Math.min(100, a.heat + (a.seen ? 2.4 : 0.8) * (c.own.fast ? 1.8 : 1) * dt);
+    this.sendDrive(a);
+    this.send(a, now);
+  }
+  endDrive(e, how) {
+    const a = this.agentOf(e.id), T = this.sim.transit, c = T.stolen(e);
+    if (!a || !c) return;
+    const p = { x: c.x, y: c.y };
+    T.eject(e, how);
+    this.driveKey = "x";
+    this.hooks.player(a.pid, "drive", null);
+    if (how === "out") {
+      const k = KERBS[Math.floor(this.r() * KERBS.length)];
+      e.hidden = true;
+      this.tell("inf", "drove a stolen car out of the city", e.id);
+      this.clue("sighting", "The stolen car is gone", `It left the city. Whoever drove it will be back on foot in a moment.`, -1, -1, 2, { soft: true });
+      this.step(a);
+      this.later(5e3, () => {
+        if (e.removed) return;
+        e.x = k.x;
+        e.y = k.y;
+        e.hidden = false;
+        e.anim = A.idle;
+        a.heat = Math.min(a.heat, 45);
+        this.hooks.player(a.pid, "correct", { x: e.x, y: e.y });
+        this.tellPlayer(a, "The buyer dropped you off. Be nobody again.", "info");
+      });
+      return;
+    }
+    a.op.marks++;
+    a.heat = 100;
+    this.tellPlayer(a, how === "block" ? "The street is closed! Out of the car, run!" : "The officer stopped the car! Out, run!", "watched");
+    this.hooks.player(a.pid, "correct", { x: e.x, y: e.y });
+    this.clue("sighting", `#${pad(e.id)} was at the wheel`, `${how === "block" ? "The patrol car" : "The officer"} stopped the stolen car, and Citizen #${pad(e.id)} jumped out and ran.`, p.x, p.y, 3, { who: e.id });
+    if (how === "cop") {
+      this.officer.readyAt = 0;
+      this.officer.chase(e.id);
+    }
+    a.op.at = 0;
+    a.op.tripped = false;
+    for (const s of a.op.stages) {
+      s.prog = s.prog !== void 0 ? 0 : void 0;
+      for (const o of s.options) o.prog = 0;
+    }
   }
   /** a finished operation is followed by another one */
   follow(pid, bonus = false) {
@@ -45506,20 +47241,27 @@ var OpsSystem = class {
         if (a.ent.removed) return;
         const l = traitsOf(a.ent.app).filter((q) => q.kind !== "top").sort(() => this.r() - 0.5), t = this.fair([exactTop(a.ent.app), ...l]).slice(0, 2);
         while (t.length < 2) t.push(l.find((q) => !t.includes(q)));
-        this.clue("exit", "Somebody is about to leave", `Word on the street: one of them has finished the job and is looking for a way out of the city. People describe ${t[0].text} and ${t[1].text}. Watch the bus, the taxis and the ends of the streets.`, -1, -1, 2, { traits: t.map((q) => q.text) });
+        this.clue("exit", "Somebody is about to leave", `Word on the street: one of them has finished the job and is looking for a way out of the city. People describe ${t[0].text} and ${t[1].text}. Watch the bus, the taxis and the ends of the streets.`, -1, -1, 2, { traits: t.map((q) => q.text), ...this.clues.some((q) => q.kind === "exit" && !q.quiet && Date.now() - q.t < 4e4) ? { quiet: true } : {} });
       });
     }
     return a.op;
   }
   /** seconds between the last job and the way out */
+  /** how often everybody may tear themselves loose */
+  slips0 = 1;
   lieLow = 28;
   /** training: the officer only bothers people when the lesson says so */
   lesson = false;
   /** the more infiltrators, the thinner one officer is spread: the police side grows with them */
   crowd(n, len) {
+    this.hunt.backups = BACKUP.n[len] + +(n > 2);
     const k = Math.min(4, Math.max(0, n - 1)), q = len === "quick";
-    this.eyes = 1 + 0.15 * k + (q ? 0.6 : 0);
-    this.officer.pace = 1 + 0.07 * k + (q ? 0.12 : 0);
+    this.long = !q;
+    this.eyes = q ? [1, 1.4, 1.7, 1.5, 1.35][k] : 0.62 + 0.15 * k;
+    this.hunt.rest = q ? 1 : 2;
+    this.slips0 = q ? 1 : 2;
+    for (const a of this.agents.values()) a.slips = this.slips0;
+    this.officer.pace = (q ? 1.12 : 0.96) + 0.07 * k;
     this.officer.quick = Math.max(0.2, 1 - 0.2 * k - (q ? 0.4 : 0));
     this.lieLow = LIE_LOW[len] + 10 * k;
   }
@@ -45529,7 +47271,7 @@ var OpsSystem = class {
   }
   /** the officer was told to keep watch right next to a way out */
   blocked(p) {
-    return near2(p, this.officer) < 4.5 && this.officer.mode === "guard" && this.sim.sameRoom(p.x, p.y, this.officer.x, this.officer.y);
+    return near5(p, this.officer) < 4.5 && this.officer.mode === "guard" && this.sim.sameRoom(p.x, p.y, this.officer.x, this.officer.y);
   }
   /** one more job for a better score, instead of leaving right away */
   stay(pid) {
@@ -45545,6 +47287,7 @@ var OpsSystem = class {
   halt(pid) {
     const a = this.agents.get(pid);
     if (a) {
+      this.tidy(a);
       this.stop(a);
       this.unload(a);
       a.up = [];
@@ -45557,11 +47300,13 @@ var OpsSystem = class {
     if (!a || !a.op.bonus || a.op.done) return "Not now.";
     if (a.carry?.owner === pid) this.ditch(pid);
     if (a.job) this.stop(a);
+    this.tidy(a);
     this.leave(pid);
     return null;
   }
   leftTown(a, how) {
     if (a.ent.removed) return;
+    this.tidy(a);
     a.exit = how;
     this.tell("inf", how === "bus" ? "left the city on the bus" : how === "taxi" ? "left the city in a taxi" : `walked out of the city at the ${how}`, a.ent.id);
     this.hooks.escaped?.(a.pid, how);
@@ -45600,7 +47345,7 @@ var OpsSystem = class {
       if (opt.passive || s.did?.includes(opt.id)) return [];
       const p = opt.where();
       if (!p) return [];
-      const d = near2(p, a.ent);
+      const d = near5(p, a.ent);
       return d <= REACH + (opt.who ? 0.35 : opt.act ? 0.45 : 0) ? [{ opt, op: a.op, stage: s, p, d }] : [];
     }).sort((x, y) => x.d - y.d);
   }
@@ -45618,7 +47363,7 @@ var OpsSystem = class {
       e.anim = A.idle;
       return null;
     }
-    const di = this.sim.drops.findIndex((d) => d.pid === pid && near2(d, e) <= REACH + 0.2);
+    const di = this.sim.drops.findIndex((d) => d.pid === pid && near5(d, e) <= REACH + 0.2);
     if (di >= 0 && !a.carry) {
       const d = this.sim.drops.splice(di, 1)[0];
       a.carry = { kind: d.kind, owner: d.pid };
@@ -45654,7 +47399,7 @@ var OpsSystem = class {
     e.job = true;
     e.anim = job.opt.anim;
     e.animUntil = 0;
-    const dx = p.x - e.x, dy = p.y - e.y, poi = CITY.pois.find((q) => near2(q, p) < 0.05);
+    const dx = p.x - e.x, dy = p.y - e.y, poi = CITY.pois.find((q) => near5(q, p) < 0.05);
     if (job.opt.who || !poi) {
       if (Math.hypot(dx, dy) > 0.1) e.dir = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
     } else e.dir = poi.dir;
@@ -45670,7 +47415,7 @@ var OpsSystem = class {
   }
   /** something a rival left lying about: they lose it, and it may even be what I need */
   rivalDrop(a) {
-    return this.sim.drops.find((d) => d.pid !== a.pid && this.agents.has(d.pid) && !d.on && near2(d, a.ent) <= REACH + 0.2 && (!d.hidden || near2(d, a.ent) <= 0.9));
+    return this.sim.drops.find((d) => d.pid !== a.pid && this.agents.has(d.pid) && !d.on && near5(d, a.ent) <= REACH + 0.2 && (!d.hidden || near5(d, a.ent) <= 0.9));
   }
   steal(a) {
     const d = this.rivalDrop(a);
@@ -45723,11 +47468,12 @@ var OpsSystem = class {
   ditch(pid) {
     const a = this.agents.get(pid);
     if (!a?.carry) return "You are not carrying anything.";
-    const e = a.ent, bin = poisOf(["bin", "mailbox"]).some((b) => near2(b, e) <= 1.4);
+    const e = a.ent, bin = poisOf(["bin", "mailbox"]).some((b) => near5(b, e) <= 1.4);
     if (a.job) this.stop(a);
     this.sim.drops.push({ x: e.x, y: e.y, kind: a.carry.kind, pid: a.carry.owner, hidden: bin });
     if (a.carry.kind === "parcel") e.item = 0;
     this.hooks.player(pid, "notice", { text: bin ? `You slipped the ${CONTRABAND[a.carry.kind]} into the bin. Come back for it later.` : `You left the ${CONTRABAND[a.carry.kind]} on the ground, in plain sight.`, kind: "info" });
+    this.hunt.note(e.id, bin ? "They put something in a bin." : "They left something on the ground.", true);
     a.carry = null;
     e.anim = A.pickup;
     e.animUntil = this.sim.now + 900;
@@ -45741,10 +47487,11 @@ var OpsSystem = class {
   slip(a) {
     const c = a.carry, e = a.ent;
     if (c.kind === "parcel") return "That does not fit into anybody's bag.";
-    const t = this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && near2(o, e) <= 1.5 && !this.sim.drops.some((d) => d.on === o.id)).sort((p, q) => near2(p, e) - near2(q, e))[0];
+    const t = this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && near5(o, e) <= 1.5 && !this.sim.drops.some((d) => d.on === o.id)).sort((p, q) => near5(p, e) - near5(q, e))[0];
     if (!t) return "Nobody is close enough.";
     if (a.job) this.stop(a);
     a.ways.add("pass");
+    this.hunt.note(e.id, `They slipped something to #${pad(t.id)}.`, true);
     a.carry = null;
     this.sim.drops.push({ x: t.x, y: t.y, kind: c.kind, pid: c.owner, hidden: true, on: t.id });
     this.tell("inf", `slipped the ${CONTRABAND[c.kind]} into the bag of #${pad(t.id)}`, e.id);
@@ -45781,19 +47528,19 @@ var OpsSystem = class {
     e.animUntil = now + 1e3;
     this.sim.gather(e.x, e.y, 10, 7, 14);
     if (this.exposed(e)) a.heat = Math.min(100, a.heat + 8);
-    this.clue("disturbance", "Commotion", `People are gathering in the ${ZONE_NAME[zoneAt(e.x, e.y)]}. Somebody shouted or dropped something.`, e.x, e.y, 1);
+    this.clue("disturbance", "Commotion", `People are gathering in the ${ZONE_NAME[zoneAt(e.x, e.y)]}. Somebody shouted or dropped something.`, e.x, e.y, 1, this.sim.camAt(e.x, e.y) < 0 ? { quiet: true } : {});
     return null;
   }
   // ---------- tricks against the investigation ----------
   pole(e) {
-    return CAMERAS.find((c) => near2(c.pole, e) <= 1.45);
+    return CAMERAS.find((c) => near5(c.pole, e) <= 1.45);
   }
   freshScene(e) {
     const now = this.sim.now;
     return this.scenes.find((s) => !s.inspected && !s.wiped && now - s.t < 9e4 && Math.hypot(s.x - e.x, s.y - e.y) <= 2);
   }
   neighbour(e) {
-    return this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && near2(o, e) <= 4.5).sort((p, q) => near2(p, e) - near2(q, e))[0];
+    return this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && near5(o, e) <= 4.5).sort((p, q) => near5(p, e) - near5(q, e))[0];
   }
   trick(a, id, label, secs, anim, noise, p, done) {
     const o = { id, label, hint: "", where: () => p, secs, prog: 0, anim, noise, done: () => done() };
@@ -45881,9 +47628,9 @@ var OpsSystem = class {
       this.crime(a, w, "Drone wreck", 8);
     }
   }
-  /** seen by a camera, the officer, the drone or the pigeon */
+  /** seen by a camera, an officer or the drone */
   watched(e) {
-    return this.exposed(e) || this.sim.air.sees(e.x, e.y) || this.sim.pigeonSees(e.x, e.y);
+    return this.exposed(e) || this.sim.air.sees(e.x, e.y);
   }
   /** take care of what was left behind before the officer finds it */
   wipe(pid) {
@@ -45904,6 +47651,185 @@ var OpsSystem = class {
       this.tellPlayer(a, "No threads, no prints. Witnesses still remember what they saw.", "objective");
     });
   }
+  // ---------- out of sight ----------
+  hideAt = /* @__PURE__ */ new Map();
+  /** behind the bush, or out of it again */
+  hide(pid) {
+    const a = this.agents.get(pid);
+    if (!a) return "Nothing to do here";
+    if (a.hide) {
+      this.unhide(a);
+      return null;
+    }
+    const e = a.ent, now = this.sim.now, h = hideNear(e.x, e.y);
+    if (!h) return "There is nowhere to hide here.";
+    if (e.aboard || e.onBike || e.down || e.anim === A.arrested || this.after(e)?.mode === "check" || this.held(e)) return "Not now.";
+    if ([...this.agents.values()].some((o) => o.hide?.id === h.id)) return "Somebody is already in there!";
+    if (now < (this.hideAt.get(h.id) ?? 0)) return `Not in there again so soon: ${Math.ceil((this.hideAt.get(h.id) - now) / 1e3)} s.`;
+    if (a.carry?.kind === "parcel") return "Not with that parcel in your hands.";
+    if (a.job) this.stop(a);
+    const seen = this.watched(e);
+    this.hunt.note(e.id, "They hid somewhere.", true);
+    if (this.sim.street.company(e.id) !== null) {
+      for (const [f2, w] of [...this.sim.street.walks]) if (w.lead === e.id) this.sim.street.part(f2, false);
+    }
+    if (e.seat) this.sim.releaseSeat(e);
+    if (e.activity) this.sim.acts.end(e);
+    e.umbrella = false;
+    e.x = h.x;
+    e.y = h.y;
+    e.hidden = true;
+    e.anim = A.idle;
+    a.ways.add("hide");
+    a.hide = { id: h.id, t: now, breath: HIDE.breath, hold: false, seen };
+    this.hideAt.set(h.id, now + 9e6);
+    this.tell("inf", `hid: ${h.name}`, e.id);
+    return null;
+  }
+  unhide(a) {
+    const h = a.hide;
+    if (!h) return;
+    a.hide = null;
+    a.ent.hidden = false;
+    a.ent.anim = A.idle;
+    this.hideAt.set(h.id, this.sim.now + HIDE.again);
+  }
+  /** holds their breath, or lets go */
+  breath(pid, on) {
+    const a = this.agents.get(pid);
+    if (a?.hide) a.hide.hold = on && a.hide.breath > 0.3;
+  }
+  /** an officer looks around: is anybody in there? A sound gives people away, and so does having been seen going in */
+  peek(x, y) {
+    for (const a of this.agents.values()) {
+      const h = a.hide;
+      if (!h) continue;
+      const p = HIDES[h.id], d = Math.hypot(p.x - x, p.y - y);
+      if (d > HIDE.find) continue;
+      if (!(h.seen && d < 1.5) && (h.hold || this.r() > 0.026)) continue;
+      this.discovered(a);
+      return a.ent.id;
+    }
+    return null;
+  }
+  discovered(a) {
+    this.unhide(a);
+    a.heat = Math.min(100, a.heat + 25);
+    this.tellPlayer(a, "They found you! Run!", "watched");
+    this.hooks.player(a.pid, "found", {});
+  }
+  updateHidden(a, dt, now, live) {
+    const h = a.hide, e = a.ent, d = this.copNear(e), s = a.op.stages[a.op.at];
+    a.seen = false;
+    a.crowd = 0;
+    a.up = [];
+    a.down = ["Out of sight"];
+    a.tail = void 0;
+    if (live) {
+      a.heatSum += a.heat * dt;
+      a.heatN += dt;
+    }
+    if (h.hold) {
+      h.breath -= dt;
+      if (h.breath <= 0) {
+        h.breath = 0;
+        h.hold = false;
+        const o = this.police.filter((q) => q.dist(e.x, e.y) < 2.8).sort((p, q) => p.dist(e.x, e.y) - q.dist(e.x, e.y))[0];
+        if (o && this.r() < 0.7) {
+          this.discovered(a);
+          o.readyAt = 0;
+          if (o.mode === "arrest" || o.mode === "grab") return;
+          o.assist(e.id, "chase", e);
+          this.say("officer", `I heard something. Out of there, #${pad(e.id)}!`);
+          return;
+        }
+        this.tellPlayer(a, "You had to gasp for air.", "watched");
+      }
+    } else h.breath = Math.min(HIDE.breath, h.breath + dt * HIDE.recover);
+    for (const o of this.police) if (["patrol", "inspect", "guard", "hold", "goto"].includes(o.mode) && !h.hold && o.dist(e.x, e.y) < HIDE.find && this.r() < dt * (o.mode === "inspect" ? 0.5 : 0.16)) {
+      this.discovered(a);
+      o.readyAt = 0;
+      o.assist(e.id, "chase", e);
+      this.say("officer", `Who is in there? It is #${pad(e.id)}!`);
+      return;
+    }
+    a.heat = Math.max(0, a.heat - (d < 6 ? 0.6 : 2.6) * dt * (a.comp ? 0.75 : 1));
+    if (a.comp && a.heat < HEAT.warm) {
+      a.comp = false;
+      this.tellPlayer(a, "You are just another citizen again.", "objective");
+    }
+    if (s?.kind === "escape" && !a.op.done && live) {
+      const far = near5(s.from, e) >= s.dist;
+      s.prog = far && a.heat < HEAT.clear ? s.prog + dt : s.prog;
+      s.detail = far ? "Nobody knows where you are" : `Get further away (${Math.ceil(s.dist - near5(s.from, e))} m)`;
+      if (s.prog >= s.hold) this.advance(a);
+    }
+    if (now - h.t > HIDE.max && a.hide) {
+      this.unhide(a);
+      this.tellPlayer(a, "Your legs are asleep. You had to come out.", "info");
+    }
+    this.send(a, now);
+  }
+  // ---------- a hand on the shoulder ----------
+  held(e) {
+    return (e.held ?? 0) > this.sim.now;
+  }
+  grab(id) {
+    const a = this.agentOf(id);
+    if (!a || a.slips <= 0 || this.lesson) return 0;
+    if (a.job) this.stop(a);
+    a.slips--;
+    a.grabAt = this.sim.now;
+    a.ent.held = this.sim.now + GRAB.ms + 400;
+    a.ent.anim = A.stumble;
+    this.hooks.player(a.pid, "grab", { ms: GRAB.ms, n: GRAB.n });
+    return GRAB.ms + 250;
+  }
+  /** pressed often enough, in time */
+  free(pid) {
+    const a = this.agents.get(pid), t = a ? this.sim.now - a.grabAt : 1e9;
+    if (!a || t > GRAB.ms + 300 || t < 450) return null;
+    const o = this.police.find((q) => q.mode === "grab" && q.who === a.ent.id);
+    if (!o) return null;
+    o.shaken();
+    a.grabAt = 0;
+    a.ent.held = 0;
+    a.ent.anim = A.idle;
+    a.ent.breath = RUN.stamina;
+    a.heat = 100;
+    a.credit("Broke free", 30);
+    this.tell("inf", "broke free from the hands of the police", a.ent.id);
+    this.hooks.player(a.pid, "freed", {});
+    this.clue("sighting", `#${pad(a.ent.id)} broke free!`, `The officer already had a hand on Citizen #${pad(a.ent.id)}, and they tore themselves away. Nobody innocent does that. They are running!`, a.ent.x, a.ent.y, 3, { who: a.ent.id, tags: ["Broke free"] });
+    return null;
+  }
+  // ---------- somebody is on the phone about me ----------
+  callerOf(a) {
+    const s = this.scenes.find((q) => q.pid === a.pid && q.calling), e = s && this.sim.byId.get(s.calling.id);
+    return s && e && !e.removed && !e.hidden ? { s, e } : null;
+  }
+  /** talk the witness out of it */
+  calm(pid) {
+    const a = this.agents.get(pid);
+    if (!a) return "Nothing to do here";
+    if (!this.hooks.live() || a.ent.aboard || a.ent.onBike) return "Not now.";
+    if (a.job) {
+      this.stop(a);
+      return null;
+    }
+    const c = this.callerOf(a);
+    if (!c || near5(c.e, a.ent) > 1.5) return "Nobody is close enough.";
+    return this.trick(a, "calm", `Talk #${pad(c.e.id)} out of it`, 1.7, A.talk, 0.2, c.e, () => {
+      const w = c.s.witnesses.find((q) => q.id === c.e.id);
+      if (w) w.asked = true;
+      c.s.calling = void 0;
+      this.sim.pauseWith(c.e, A.wave, 1.2);
+      a.ways.add("calm");
+      a.credit("Talked a witness out of it", 20);
+      this.tell("inf", `talked #${pad(c.e.id)} out of calling the police`, a.ent.id);
+      this.tellPlayer(a, `#${pad(c.e.id)} puts the phone away. "I must have been mistaken."`, "objective");
+    });
+  }
   /** an anonymous call about somebody standing nearby: a passer-by, or a rival. Nobody knows which. */
   tipOff(pid) {
     const a = this.agents.get(pid);
@@ -45918,12 +47844,19 @@ var OpsSystem = class {
     if (now < this.lineAt) return `The police line is busy. Try again in ${Math.ceil((this.lineAt - now) / 1e3)} s.`;
     const t = this.neighbour(a.ent);
     if (!t) return "Nobody is close enough.";
-    return this.trick(a, "tip", `Report #${pad(t.id)} to the police`, TRICK.tip, A.phone, 0.12, t, () => {
+    return this.trick(a, "tip", `Report #${pad(t.id)} to the police`, TRICK.tip, A.phone, 0.12, { x: a.ent.x, y: a.ent.y }, () => {
       a.ways.add("tip");
       a.tipAt = this.sim.now + TRICK.tipAgain;
       this.lineAt = this.sim.now + SCENE.line;
       a.tips.push({ who: t.id, t: this.sim.now });
       this.tell("inf", `called the police about #${pad(t.id)}`, a.ent.id);
+      if (this.hunt.isAgent(t.id) && this.hunt.onDuty) {
+        this.hunt.burn();
+        a.credit("Unmasked the undercover agent", 50);
+        this.tell("inf", `unmasked the undercover agent, #${pad(t.id)}`, a.ent.id);
+        this.tellPlayer(a, `#${pad(t.id)} was a police agent! They are off the street now.`, "objective");
+        return;
+      }
       this.call(t, this.sim.camAt(a.ent.x, a.ent.y) >= 0 ? a.ent : null);
       this.tellPlayer(a, `You told the police about #${pad(t.id)}. They cannot know whether it is true.`, "objective");
     });
@@ -45948,6 +47881,7 @@ var OpsSystem = class {
     if (a.carry?.owner === pid) this.ditch(pid);
     this.sim.drops = this.sim.drops.filter((d) => d.pid !== pid || !d.hidden);
     if (a.job) this.stop(a);
+    this.tidy(a);
     this.tell("inf", `dropped ${was.title} for another plan`, a.ent.id);
     if (at > 0) a.credit(`Part of ${was.title}`, at * 12);
     this.add(pid, a.ent, was.id);
@@ -45966,6 +47900,7 @@ var OpsSystem = class {
     if (!a) return;
     a.changed = true;
     a.ways.add("outfit");
+    this.hunt.changed(e);
     this.tell("inf", "changed clothes at the laundry", e.id);
     a.heat = Math.max(0, a.heat - 30);
     if (a.comp) {
@@ -45974,6 +47909,7 @@ var OpsSystem = class {
     }
   }
   // ====================================================== clues ======================================================
+  newsAt = -1e9;
   clue(kind, title, text, x, y, strength, more = {}) {
     let file;
     if (more.who === void 0) {
@@ -45988,8 +47924,12 @@ var OpsSystem = class {
         file = f2.id;
       }
     }
-    if (more.who === void 0 && !more.quiet && kind !== "pigeon") this.sim.city.mark(x, y, 100);
+    if (more.who === void 0 && !more.quiet && kind !== "agent") this.sim.city.mark(x, y, 100);
     const c = { id: this.nextId++, t: Date.now(), kind, title, text, zone: ZONE_NAME[zoneAt(x, y)], x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, strength, ...file !== void 0 ? { file } : {}, ...more };
+    if (!c.quiet && !c.soft) {
+      if (strength === 1 && c.who === void 0 && this.sim.now - this.newsAt < 25e3) c.soft = true;
+      else this.newsAt = this.sim.now;
+    }
     this.clues.push(c);
     if (this.clues.length > 60) this.clues.shift();
     this.hooks.detective("clue", c);
@@ -46062,14 +48002,15 @@ var OpsSystem = class {
   /** the front desk remembers a visitor: one honest detail */
   remember(a, p, title, text) {
     const t = this.fair(traitsOf(a.ent.app).sort(() => this.r() - 0.5), p)[0];
-    this.clue("witness", title, t ? [text, `They remember one thing: ${t.text}.`].join(" ") : text, p.x, p.y, 2, { told: true, ...t ? { traits: [t.text] } : {} });
+    this.clue("witness", title, t ? [text, `They remember one thing: ${t.text}.`].join(" ") : text, p.x, p.y, t ? 2 : 1, { told: true, ...t ? { traits: [t.text] } : { quiet: true } });
   }
-  alarm(a, p, title, text) {
+  alarm(a, p, title, text, soft = false) {
     a.op.marks++;
-    this.sim.later(1500 + this.r() * 1500, () => this.clue("alarm", title, text, p.x, p.y, 2));
+    this.crimes.shock(MOOD.alarm);
+    this.sim.later(1500 + this.r() * 1500, () => this.clue("alarm", title, text, p.x, p.y, 2, soft ? { soft: true } : {}));
   }
   exposed(e) {
-    return this.sim.camAt(e.x, e.y) >= 0 || this.officer.dist(e.x, e.y) <= this.officer.sight && this.sim.sameRoom(this.officer.x, this.officer.y, e.x, e.y);
+    return this.sim.camAt(e.x, e.y) >= 0 || this.police.some((o) => o.dist(e.x, e.y) <= o.sight && this.sim.sameRoom(o.x, o.y, e.x, e.y));
   }
   statement(traits, n) {
     const l = [...traits].sort(() => this.r() - 0.5).slice(0, n), sure = this.r() < 0.75;
@@ -46088,9 +48029,17 @@ var OpsSystem = class {
     }
     this.scenes.push(scene);
     this.sim.gather(p.x, p.y, 6.5, 4, 11);
+    let f2 = this.fileAt(p.x, p.y);
+    if (!f2) {
+      this.files.push(f2 = { id: this.nextId++, x: p.x, y: p.y, t: now });
+      if (this.files.length > 30) this.files.shift();
+    }
+    this.crimes.shock(MOOD.crime);
+    this.hunt.crime(e, p, title, f2.id, cam >= 0 || this.watched(e) || scene.witnesses.length > 0 || this.sim.city.wet > 0.3 && this.sim.city.outside(e));
+    a.eyed = 0;
     if (cam >= 0) a.op.marks++;
     if (cam >= 0) this.later(4e3, () => {
-      const frames = this.sim.footage(cam, 68), id = this.reelId++, who = new Set(frames.flatMap((f2) => f2.e.map((q) => q[0])));
+      const frames = this.sim.footage(cam, 68), id = this.reelId++, who = new Set(frames.flatMap((f3) => f3.e.map((q) => q[0])));
       if (frames.length > 20) this.reels.set(id, { id, ms: frames[frames.length - 1].t, at: Date.now() - frames[frames.length - 1].t, frames, looks: [...who].map((q) => ({ ...PLAIN, id: q })), marks: [], cut: false, cam });
       this.clue("camera", `Camera ${pad(cam + 1)}: unusual behaviour`, "The recording shows somebody busy with something they should not touch. It is too poor to make out faces or clothes.", p.x, p.y, 1, { cam, ...this.reels.has(id) ? { reel: id } : {} });
     });
@@ -46163,7 +48112,7 @@ var OpsSystem = class {
   lose(pid, kind, text) {
     const a = this.agents.get(pid);
     if (!a || a.op.done) return;
-    const k = a.op.stages.findIndex((q) => q.need === kind), back = kind === "ledger" ? 2 : a.op.id === "light" || a.op.id === "friend" ? 0 : Math.max(0, k - 1 - +(a.op.stages[k - 1]?.kind === "escape"));
+    const k = a.op.stages.findIndex((q) => q.need === kind), back = kind === "ledger" ? 2 : a.op.id === "light" || a.op.id === "friend" ? 0 : a.op.undo?.[kind] !== void 0 ? a.op.undo[kind] : Math.max(0, k - 1 - +(a.op.stages[k - 1]?.kind === "escape"));
     a.op.at = Math.min(a.op.at, back);
     a.op.tripped = false;
     a.op.marks++;
@@ -46235,6 +48184,17 @@ var OpsSystem = class {
     const a = this.agentOf(id), mule = this.sim.drops.find((d) => d.on === id), k = this.asked?.id === id ? this.asked : null;
     this.asked = null;
     const ans = k && k.choice !== null ? k.q.answers[k.choice] : null, res = ans ? check(ans, k.trail) : null, out = res?.v ?? "silent", tags = [];
+    if (a && e.badge) {
+      this.asked = null;
+      this.dress(a, false);
+      a.carry = null;
+      if (a.job) this.stop(a);
+      a.heat = 100;
+      if (e.pid && !e.autopilot) this.hooks.player(e.pid, "released", { found: true, out });
+      this.lose(a.pid, "uniform");
+      this.contraband(id, "uniform", e, "They wore our uniform, and they are not one of us.", ["Undercover"]);
+      return;
+    }
     const said = ans ? `"${ans.say}" ${res.note}` : `Asked "${k?.q.ask ?? "Who are you?"}", they just stood there and said nothing.`;
     const shaky = this.r() < (a ? a.heat >= HEAT.hot ? 0.8 : a.heat >= HEAT.warm ? 0.4 : 0.1 : 0.1), traits = traitsOf(e.app).map((t) => t.text), fits = !!this.apb && this.sim.now - this.apb.t < 12e4 && this.apb.traits.every((t) => traits.includes(t));
     const more = (k?.loiter ? " The officer had stopped them for standing around." : "") + (shaky ? " They seemed nervous." : "") + (fits ? " They fit the description that is going around." : "");
@@ -46289,19 +48249,6 @@ var OpsSystem = class {
     this.officer.say(bus ? `#${n} is on the bus. I cannot follow.` : `#${n} is gone. I lost them.`);
     if (warrant) this.hooks.warrantLost?.(id);
   }
-  onPigeon(p) {
-    const z = ZONE_NAME[zoneAt(p.hx, p.hy)], best = [...p.near].filter(([id]) => this.sim.byId.has(id)).sort((x, y) => y[1] - x[1])[0];
-    if (p.scared) {
-      this.say("desk", `Somebody ran right past the pigeon near the ${z}. It came straight back.`);
-      return;
-    }
-    if (!best || best[1] < 2.2) {
-      this.say("desk", `The pigeon is back. Nothing around the ${z} caught its attention.`);
-      return;
-    }
-    const e = this.sim.byId.get(best[0]), t = this.pick(traitsOf(e.app).filter((q) => q.kind !== "glasses"));
-    this.clue("pigeon", "The pigeon kept going back to somebody", `Near the ${z} it circled one person again and again. The little camera shows one thing: ${t.text}. It may be hiding something, or just eating.`.replace("It may be hiding something, or just eating.", "They may be hiding something, or just having a snack."), p.hx, p.hy, 2, { traits: [t.text] });
-  }
   /** a patrol car closes one end of the streets for a while: everybody can see it, and nobody gets past */
   closeRoad(id) {
     const o = this.officer, e = EXITS.find((q) => q.id === id), now = this.sim.now;
@@ -46336,33 +48283,46 @@ var OpsSystem = class {
       return;
     }
     if (now < this.rowAt || this.lesson) return;
-    this.rowAt = now + 9e4 + this.r() * 7e4;
-    const l = this.sim.ents.filter((e) => this.sim.street.free(e) && !this.sim.city.march?.who.has(e.id) && this.sim.city.outside(e) && !this.sim.onRoad(e.x, e.y)), a = l.length ? this.pick(l) : null, b = a && l.filter((e) => e !== a && near2(e, a) < 7).sort((p, q) => near2(p, a) - near2(q, a))[0];
-    if (!a || !b) return;
+    this.rowAt = now + 17e4 + this.r() * 9e4;
+    const l = this.sim.ents.filter((e) => this.sim.street.free(e) && !this.sim.city.march?.who.has(e.id) && this.sim.city.outside(e) && !this.sim.onRoad(e.x, e.y)), a = l.length ? this.pick(l) : null, b = a && l.filter((e) => e !== a && near5(e, a) < 7).sort((p, q) => near5(p, a) - near5(q, a))[0];
+    if (!a || !b) {
+      this.rowAt = now + 8e3;
+      return;
+    }
     const secs = 9 + this.r() * 5;
     this.sim.pauseWith(a, A.talk, secs + 3);
     this.sim.assign(b, { kind: "talk", target: { x: a.x + (b.x > a.x ? 0.85 : -0.85), y: a.y }, anim: A.talk, dur: secs, partner: a.id });
     this.later(2600, () => {
       if (a.removed || a.hidden) return;
       this.sim.gather(a.x, a.y, 8, 4, secs);
-      this.clue("disturbance", "Commotion", `People are gathering in the ${ZONE_NAME[zoneAt(a.x, a.y)]}. Somebody shouted or dropped something.`, a.x, a.y, 1);
+      this.clue("disturbance", "Commotion", `People are gathering in the ${ZONE_NAME[zoneAt(a.x, a.y)]}. Somebody shouted or dropped something.`, a.x, a.y, 1, this.sim.camAt(a.x, a.y) < 0 ? { quiet: true } : {});
     });
   }
   /** orders from the detective */
   order(d) {
     const o = this.officer, x = Number(d.x), y = Number(d.y);
+    if (["goto", "guard", "area", "check", "sweep"].includes(d.cmd ?? "")) o.ordered = this.sim.now + 15e3;
     if (d.cmd === "goto") return o.goto(x, y);
     if (d.cmd === "guard") return o.goto(x, y, OFFICER.guardMs);
     if (d.cmd === "area") return o.patrolArea(x, y);
     if (d.cmd === "lookout") return o.lookout((d.traits ?? []).filter((t) => typeof t === "string").slice(0, 4));
     if (d.cmd === "check") {
+      if (this.hunt.isAgent(Number(d.id))) return "That is your own agent.";
       const no = o.chase(Number(d.id));
-      if (!no) o.say(`Copy. I will have a word with #${pad(Number(d.id))}.`);
+      if (!no) o.say(d.veil ? "Copy. I will have a word with them." : `Copy. I will have a word with #${pad(Number(d.id))}.`);
       return no;
     }
-    if (d.cmd === "pigeon") return this.sim.sendPigeon(x, y);
+    if (d.cmd === "tail") return this.hunt.tail(Number(d.id));
+    if (d.cmd === "post") return this.hunt.post(x, y);
+    if (d.cmd === "recall") {
+      this.hunt.release();
+      return null;
+    }
+    if (d.cmd === "steps") return this.hunt.retrace(Number(d.id));
+    if (d.cmd === "backup") return this.hunt.call();
+    if (d.cmd === "sweep") return this.hunt.close(x, y);
     if (d.cmd === "block") return this.closeRoad(String(d.exit ?? ""));
-    if (o.mode === "arrest") return "The officer is making an arrest.";
+    if (o.mode === "arrest" || o.mode === "grab") return "The officer is making an arrest.";
     o.area = null;
     o.patrol();
     o.say("Copy. Back on patrol.");
@@ -46374,14 +48334,18 @@ var OpsSystem = class {
     const now = this.sim.now, live = this.hooks.live();
     this.watchStreet(dt, now);
     if (live) this.quarrel(now);
+    if (live) this.hunt.update(dt, now);
+    this.crimes.update(dt, now);
     for (const a of this.agents.values()) if (!a.ent.removed && a.ent.anim !== A.arrested) {
-      if (a.ent.aboard) this.updateRider(a, dt, now, live);
+      if (a.hide) this.updateHidden(a, dt, now, live);
+      else if (a.ent.car) this.updateDriver(a, dt, now, live);
+      else if (a.ent.aboard) this.updateRider(a, dt, now, live);
       else if (!a.ent.hidden) this.updateAgent(a, dt, now, live);
     }
     this.t0 ||= now;
     if (live && now - this.t0 > this.gossipAt && now > this.lineAt) {
       this.lineAt = now + SCENE.line;
-      this.gossipAt = now - this.t0 + (7e4 + this.r() * 6e4) / this.gossip;
+      this.gossipAt = now - this.t0 + (12e4 + this.r() * 9e4) / this.gossip;
       const l = this.sim.ents.filter((e) => e.brain && !e.pid && !e.hidden && !e.removed && e.anim !== A.sit);
       if (l.length) this.call(this.pick(l), this.r() < 0.4 ? this.pick(l) : null);
     }
@@ -46390,8 +48354,29 @@ var OpsSystem = class {
         const e = this.agents.get(s.pid)?.ent;
         s.exit = e ? ZONE_NAME[zoneAt(e.x, e.y)] : "";
       }
+      if (s.tipAt && now >= s.tipAt && !s.calling && !s.inspected) {
+        const w = s.witnesses.find((q) => {
+          const e2 = this.sim.byId.get(q.id);
+          return !q.asked && !!e2?.brain && !e2.hidden && !e2.removed && !e2.onBike && !e2.down;
+        }), e = w && this.sim.byId.get(w.id);
+        if (e) {
+          if (e.activity) this.sim.acts.end(e);
+          s.calling = { id: e.id, until: now + 6500 };
+          this.sim.releaseSeat(e);
+          this.sim.pauseWith(e, A.phone, 6.6);
+          const a = this.agents.get(s.pid);
+          if (a && !a.ent.removed) this.tellPlayer(a, `Citizen #${pad(e.id)} saw you and is calling the police!`, "watched");
+          s.tipAt = now + 6500;
+          continue;
+        }
+      }
+      if (s.calling && s.tipAt && now < s.tipAt) {
+        const e = this.sim.byId.get(s.calling.id);
+        if (e?.brain && !e.hidden && e.brain.mode !== "pause") this.sim.pauseWith(e, A.phone, (s.tipAt - now) / 1e3 + 0.1);
+      }
       if (s.tipAt && now >= s.tipAt) {
         s.tipAt = 0;
+        s.calling = void 0;
         const w = s.witnesses.find((q) => !q.asked);
         if (w && !s.inspected) {
           w.asked = true;
@@ -46420,7 +48405,12 @@ var OpsSystem = class {
         break;
       }
     }
-    const st = this.officer.state(), k = JSON.stringify({ ...st, target: st.target && [Math.round(st.target.x), Math.round(st.target.y)] });
+    const st = this.officer.state();
+    {
+      const w = st.who ? this.sim.byId.get(st.who) : void 0;
+      if (w && !w.hidden && w.badge) st.who = this.sim.aliasOf(w);
+    }
+    const k = JSON.stringify({ ...st, target: st.target && [Math.round(st.target.x), Math.round(st.target.y)] });
     if (k !== this.officerKey) {
       this.officerKey = k;
       this.hooks.detective("officer", st);
@@ -46442,7 +48432,7 @@ var OpsSystem = class {
       }
     }
     for (const e of this.sim.ents) {
-      const p = this.idle.get(e.id), still = e.anim === A.idle && !e.seat && !e.activity && !e.onBike && !e.job && !e.hidden && !e.removed && !!p && near2(p, e) < 0.05;
+      const p = this.idle.get(e.id), still = e.anim === A.idle && !e.seat && !e.activity && !e.onBike && !e.job && !e.hidden && !e.removed && !!p && near5(p, e) < 0.05;
       if (still) p.s += dt;
       else this.idle.set(e.id, { x: e.x, y: e.y, s: 0 });
     }
@@ -46463,11 +48453,11 @@ var OpsSystem = class {
   updateAgent(a, dt, now, live) {
     const e = a.ent, up = [], down = [];
     let h = 0;
-    const cam = this.sim.camAt(e.x, e.y) >= 0, od = this.officer.dist(e.x, e.y), sameRoom = this.sim.sameRoom(this.officer.x, this.officer.y, e.x, e.y), cop = od <= this.officer.sight && sameRoom;
-    const fly = this.sim.air.sees(e.x, e.y), bird = this.sim.pigeonSees(e.x, e.y);
-    a.seen = cam || cop || fly && !e.umbrella || bird;
+    const cam = this.sim.camAt(e.x, e.y) >= 0, od = this.copNear(e), sameRoom = od < 90, cop = od <= this.officer.sight;
+    const fly = this.sim.air.sees(e.x, e.y);
+    a.seen = cam || cop || fly && !e.umbrella;
     a.crowd = this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && Math.hypot(o.x - e.x, o.y - e.y) < 3).length;
-    const after = this.officer.who === e.id && (this.officer.mode === "chase" || this.officer.mode === "check" || this.officer.mode === "arrest"), chased = after && od <= OFFICER.notice;
+    const cop0 = this.after(e), after = !!cop0, chased = !!cop0 && cop0.dist(e.x, e.y) <= OFFICER.notice;
     if (!live || !a.op.t0) a.op.t0 = now;
     const dare = a.op.dare;
     if (dare && !dare.failed && !a.op.done && live && (dare.id === "quick" && now - a.op.t0 > 12e4 || dare.id === "walk" && e.anim === A.run && a.seen || dare.id === "clean" && a.comp || dare.id === "unseen" && a.job?.op && cam)) {
@@ -46475,7 +48465,7 @@ var OpsSystem = class {
     }
     if (a.job) {
       const j = a.job, p = j.opt.where();
-      if (!live || !e.job || !p || near2(p, e) > REACH + (j.opt.who ? 1 : 0.3)) {
+      if (!live || !e.job || !p || near5(p, e) > REACH + (j.opt.who ? 1 : 0.3)) {
         if (j.opt.who) j.opt.prog = 0;
         this.stop(a);
       } else {
@@ -46494,9 +48484,9 @@ var OpsSystem = class {
         if (cam) {
           h += (inArchive(e.x, e.y) ? 1 : 3) * n;
           up.push("Working on camera");
-        } else if (fly || bird) {
+        } else if (fly) {
           h += 3 * n;
-          up.push(fly ? "The drone is filming this" : "The pigeon is filming this");
+          up.push("The drone is filming this");
         } else up.push("Doing something you should not");
         if (cop && od < 4.5 && j.opt.noise > 0.45) {
           h += 14 * n;
@@ -46514,12 +48504,20 @@ var OpsSystem = class {
           this.hooks.player(a.pid, "notice", { text: `Citizen #${pad(w.id)} noticed you.`, kind: "watched" });
           break;
         }
+        if (n > 0.25 && this.hunt.agentSees(e.x, e.y)) {
+          const was = a.eyed;
+          a.eyed += dt;
+          if (was < 1.1 && a.eyed >= 1.1) {
+            this.hunt.note(e.id, `They were busy with something in the ${ZONE_NAME[zoneAt(e.x, e.y)]}.`, true);
+            this.clue("sighting", `The agent saw #${pad(e.id)} at it`, `Citizen #${pad(e.id)} is busy with something they should not touch in the ${ZONE_NAME[zoneAt(e.x, e.y)]}. The agent is watching from close by.`, e.x, e.y, 3, { who: e.id, tags: ["Undercover agent"] });
+          }
+        }
         if (j.opt.prog >= 1) this.finishJob(a, j);
       }
     }
     const calm = GOOD_POSES.has(e.anim) && !a.job, standing = e.anim === A.idle && !a.job;
-    const held = this.officer.mode === "check" && this.officer.who === e.id;
-    a.still = standing && !held ? a.still + dt * (poisOf(["cafe_counter", "store_counter"]).some((c) => near2(c, e) < 1.3) ? 0.3 : 1) : 0;
+    const held = cop0?.mode === "check" || cop0?.mode === "grab";
+    a.still = standing && !held ? a.still + dt * (poisOf(["cafe_counter", "store_counter"]).some((c) => near5(c, e) < 1.3) ? 0.3 : 1) : 0;
     if (e.anim === A.run && a.seen) {
       h += 5;
       up.push("Running where people can see");
@@ -46532,11 +48530,29 @@ var OpsSystem = class {
       h += 4;
       up.push("Carrying a marked parcel near the officer");
     }
-    const loafing = a.still > 6 && a.seen;
+    if (e.badge) {
+      const cl = this.police.filter((o) => o.dist(e.x, e.y) < 4.6 && this.sim.sameRoom(o.x, o.y, e.x, e.y))[0];
+      if (cl && live) {
+        if (!a.bust) this.tellPlayer(a, "The real officer is looking at you!", "watched");
+        a.bust += dt * (cl.dist(e.x, e.y) < 2.4 ? 2.2 : 1);
+        up.push("The officer can see the uniform");
+        h += 6;
+        if (a.bust > 1.5 && !after) {
+          a.bust = -20;
+          a.heat = Math.min(100, a.heat + 30);
+          this.crimes.shock(MOOD.impostor);
+          this.clue("sighting", "A false officer!", `The officer has just seen somebody in a police uniform who is not one of ours: ${ZONE_NAME[zoneAt(e.x, e.y)]}. He is going after them.`, e.x, e.y, 3);
+          cl.readyAt = 0;
+          cl.chase(e.id);
+        }
+      } else if (a.bust > 0) a.bust = Math.max(0, a.bust - dt * 0.6);
+    }
+    const loafing = a.still > 6 && a.seen && !e.badge;
     if (loafing) {
       if (a.heat < 50) h += 1.8;
       up.push("Standing around doing nothing");
     }
+    if (loafing) this.hunt.note(e.id, "They stood around doing nothing.", true);
     const eyed = this.officer.who === e.id && this.officer.mode === "tail";
     if (eyed) up.push("The officer is keeping an eye on you");
     if (held) up.push("The officer is waiting for an answer");
@@ -46568,6 +48584,17 @@ var OpsSystem = class {
       }
       h -= d * (a.comp ? 0.75 : 1) * (eyed ? 0.5 : 1);
     }
+    if (this.crimes.level && h > 0) {
+      h *= this.crimes.heat;
+      if (up.length < 2 && this.crimes.level > 1) up.push("The city is on alert");
+    }
+    {
+      const w = !e.hidden && this.crimes.sites.find((q) => near5(q, e) < q.r - 0.2);
+      if (w && live && a.seen) {
+        h += 5;
+        up.unshift("You are inside a closed-off place");
+      }
+    }
     a.heat = Math.max(0, Math.min(100, a.heat + h * dt));
     a.up = up;
     a.down = down;
@@ -46585,7 +48612,7 @@ var OpsSystem = class {
     }
     const s = a.op.stages[a.op.at];
     if (s && live && !a.op.done && s.kind === "shadow") {
-      const o = s.options[0], p = o.where(), t = this.sim.byId.get(o.who() ?? -1), d = p ? near2(p, e) : 99, ride = !!t?.aboard;
+      const o = s.options[0], p = o.where(), t = this.sim.byId.get(o.who() ?? -1), d = p ? near5(p, e) : 99, ride = !!t?.aboard;
       const good = !ride && d >= 1.8 && d <= 6.2 && this.sim.sameRoom(p.x, p.y, e.x, e.y) && e.anim !== A.run && !chased;
       s.prog = good ? s.prog + dt : Math.max(0, s.prog - dt * 0.5);
       if (d < 1.4 && t?.brain && t.brain.mode === "walk" && this.r() < dt * 0.25) {
@@ -46634,9 +48661,9 @@ var OpsSystem = class {
       s.detail = c ? t.taxiHere() ? "The taxi is waiting on the main street" : "The taxi is on its way" : !t.busOn ? void 0 : b <= 0 ? "The bus is at the stop right now" : `Next bus in about ${Math.max(5, Math.round(b / 5) * 5)} s`;
     }
     if (s && !a.op.done && s.kind === "escape") {
-      const far = near2(s.from, e) >= s.dist, cool = a.heat < HEAT.clear;
+      const far = near5(s.from, e) >= s.dist, cool = a.heat < HEAT.clear;
       s.prog = far && cool && !chased ? s.prog + dt : Math.max(0, s.prog - dt);
-      s.detail = chased ? "Shake the officer off first" : !far ? `Get further away (${Math.ceil(s.dist - near2(s.from, e))} m)` : !cool ? "Still exposed: blend in" : s.hold > 10 ? `Be boring for ${Math.ceil(s.hold - s.prog)} s` : "Almost clear";
+      s.detail = chased ? "Shake the officer off first" : !far ? `Get further away (${Math.ceil(s.dist - near5(s.from, e))} m)` : !cool ? "Still exposed: blend in" : s.hold > 10 ? `Be boring for ${Math.ceil(s.hold - s.prog)} s` : "Almost clear";
       if (s.prog >= s.hold) this.advance(a);
     }
     this.send(a, now);
@@ -46685,6 +48712,10 @@ var OpsSystem = class {
     const op = j.op, s = j.stage, at = op.at;
     j.opt.done(a);
     if (a.ent.removed || a.op !== op) return;
+    if (s.loose) {
+      (s.did ??= []).push(j.opt.id);
+      return;
+    }
     if (s.count) {
       (s.did ??= []).push(j.opt.id);
       if (s.did.length < s.count) {
@@ -46708,6 +48739,7 @@ var OpsSystem = class {
   advance(a) {
     const s = a.op.stages[a.op.at];
     for (const o of s.options) if (o.prog < 1) o.prog = 0;
+    s.end?.(a);
     a.op.at++;
     const n = a.op.stages[a.op.at];
     if (n?.kind === "escape") {
@@ -46748,7 +48780,7 @@ var OpsSystem = class {
       const now = k === op.at && !op.done, options = now ? this.optionViews(s) : [], n = s.did?.length ?? 0;
       return { label: s.label, tip: s.tip, state: k < op.at || op.done ? "done" : now ? "now" : "next", progress: s.hold ? Math.min(1, (s.prog ?? 0) / s.hold) : Math.max(0, ...s.options.map((o) => o.prog)), detail: now ? s.detail : void 0, options, needs: now ? s.need : void 0, ...s.count ? { count: [n, s.count] } : {} };
     });
-    const st = this.sim.drops.find((d) => d.pid === pid);
+    const st = this.sim.drops.find((d) => d.pid === pid && a.carry?.kind !== d.kind && op.stages.some((q, k) => k >= op.at && q.need === d.kind));
     return {
       id: op.id,
       title: op.title,
@@ -46769,8 +48801,8 @@ var OpsSystem = class {
   cover(pid) {
     const a = this.agents.get(pid);
     if (!a) return void 0;
-    const e = a.ent, now = this.sim.now, od = this.officer.dist(e.x, e.y), onMe = !e.aboard && this.officer.who === e.id && od <= OFFICER.notice, eye = onMe && this.officer.mode === "tail", after = onMe && !eye;
-    const pole = e.aboard ? void 0 : this.pole(e), secs = (t) => Math.max(0, Math.ceil((t - now) / 1e3)), who = e.anim === A.phone && !e.aboard ? this.neighbour(e) : void 0;
+    const e = a.ent, now = this.sim.now, near0 = [...this.police].sort((p, q) => p.dist(e.x, e.y) - q.dist(e.x, e.y))[0], od = (this.after(e) ?? near0).dist(e.x, e.y), unit = this.after(e), eye = !e.aboard && this.officer.who === e.id && this.officer.mode === "tail" && od <= OFFICER.notice, after = !e.aboard && !!unit && unit.dist(e.x, e.y) <= OFFICER.notice;
+    const wit = this.callerOf(a), sw = this.hunt.sweep, spot = e.hidden || e.onBike ? void 0 : hideNear(e.x, e.y), pole = e.aboard || e.hidden ? void 0 : this.pole(e), secs = (t) => Math.max(0, Math.ceil((t - now) / 1e3)), who = e.anim === A.phone && !e.aboard ? this.neighbour(e) : void 0;
     return {
       heat: Math.round(a.heat),
       comp: a.comp,
@@ -46782,24 +48814,27 @@ var OpsSystem = class {
       officer: !e.aboard && (od < 11 || after) ? { d: Math.round(od * 2) / 2, after, ...eye ? { eye } : {} } : null,
       distractIn: secs(a.distractAt),
       changed: a.changed,
-      tricks: { ...pole ? { cam: { id: pole.id, dark: !this.sim.camOnline(pole.id) || this.sim.loops.has(pole.id) || now < (this.camSafe.get(pole.id) ?? 0), in: secs(a.camAt) } } : {}, ...!a.job && !e.aboard && this.freshScene(e) ? { wipe: true } : {}, ...who ? { tip: { who: who.id, in: secs(a.tipAt) } } : {}, ...!e.aboard && this.rivalDrop(a) ? { loot: true } : {} },
+      tricks: { ...e.badge ? { clear: secs(a.clearAt) } : {}, ...pole ? { cam: { id: pole.id, dark: !this.sim.camOnline(pole.id) || this.sim.loops.has(pole.id) || now < (this.camSafe.get(pole.id) ?? 0), in: secs(a.camAt) } } : {}, ...!a.job && !e.aboard && this.freshScene(e) ? { wipe: true } : {}, ...who ? { tip: { who: who.id, in: secs(a.tipAt) } } : {}, ...!e.aboard && this.rivalDrop(a) ? { loot: true } : {}, ...wit && near5(wit.e, e) <= 1.5 ? { calm: wit.e.id } : {} },
       ...this.airView(a),
       ...this.sim.street.company(e.id) !== null ? { pal: this.sim.street.company(e.id) } : {},
       ...e.umbrella ? { veil: this.sim.veiled(e) } : {},
-      ...after && this.officer.mode === "arrest" ? { warrant: true } : {}
+      ...after && (unit.mode === "arrest" || unit.mode === "grab") ? { warrant: true } : {},
+      ...a.slips > 0 ? { slip: true } : {},
+      ...this.hunt.onTrail(e) ? { trail: true } : {},
+      ...a.tail ? { tail: a.tail } : {},
+      ...!e.hidden && this.hunt.eyes(e) ? { eyes: true } : {},
+      ...sw && !e.hidden && this.hunt.inSweep(e.x, e.y) ? { cordon: { left: Math.max(0, Math.ceil((sw.until - now) / 1e3)), edge: Math.round((SWEEP.r - near5(sw, e)) * 2) / 2 } } : {},
+      ...a.hide ? { hide: { name: HIDES[a.hide.id].name, breath: Math.round(a.hide.breath / HIDE.breath * 20) / 20, hold: a.hide.hold, left: Math.max(0, Math.ceil((HIDE.max - (now - a.hide.t)) / 1e3)), cop: od < 12 ? Math.round(od) : null } } : spot && now >= (this.hideAt.get(spot.id) ?? 0) ? { spot: spot.name } : {},
+      ...wit ? { wit: { who: wit.e.id, left: Math.max(0, Math.ceil((wit.s.calling.until - now) / 1e3)) } } : {}
     };
   }
   airView(a) {
-    const e = a.ent, d = this.sim.drone, p = this.sim.pigeon, out = {};
-    if (e.aboard) return out;
+    const e = a.ent, d = this.sim.drone, out = {};
+    if (e.hidden) return out;
     if (d) {
-      const m = near2(d, e);
+      const m = near5(d, e);
       if (m < DRONE.heard) out.drone = { d: Math.round(m), on: this.sim.air.sees(e.x, e.y) };
       if (m < STONE.range + 3 && this.sim.air.open(e)) out.stone = { n: a.stones, in: Math.max(0, Math.ceil((a.stoneAt - this.sim.now) / 1e3)), ok: m <= STONE.range };
-    }
-    if (p) {
-      const m = near2(p, e);
-      if (m < 7) out.pigeon = { d: Math.round(m), on: this.sim.pigeonSees(e.x, e.y) };
     }
     return out;
   }
@@ -46919,7 +48954,7 @@ var Coach = class {
   }
   infiltrator() {
     const me = this.me, { sim, ops } = this, a = () => ops.agents.get(this.pid);
-    let from2 = { x: me.x, y: me.y }, walked = 0, flown = false;
+    let from2 = { x: me.x, y: me.y }, walked = 0, flown = false, hid = 0, hole = null;
     const bench = () => {
       const l = poisOf(["bench_park", "bench_plaza", "cafe_terrace"]).filter((q) => !sim.ents.some((e) => e.seat?.id === q.id)).sort((p, q) => Math.hypot(p.x - me.x, p.y - me.y) - Math.hypot(q.x - me.x, q.y - me.y))[0];
       return l ? { x: l.x, y: l.y } : null;
@@ -46944,6 +48979,12 @@ var Coach = class {
       { id: "heat", title: "Your exposure", text: "The bar with the eye says how much you stand out. Working, running and standing around push it up. Sitting, shopping and chatting bring it down. Do something ordinary until it is low.", on: () => {
         a().heat = Math.max(a().heat, HEAT.warm + 8);
       }, ok: () => this.secs() > 4 && a().heat < 14 },
+      { id: "hide", title: "Disappear for a moment", text: "Thick bushes, the container in the alley, a parked car: there are places where nobody sees you. Go to the mark and hide (J). When the officer is close, hold your breath with the space bar.", touch: "Thick bushes, the container in the alley, a parked car: there are places where nobody sees you. Go to the mark and press the hide button. When the officer is close, hold your breath.", on: () => {
+        hole = [...HIDES].filter((q) => q.kind === "bush").sort((p, q) => Math.hypot(p.x - me.x, p.y - me.y) - Math.hypot(q.x - me.x, q.y - me.y))[0];
+      }, at: () => me.hidden ? null : hole, ok: () => {
+        if (me.hidden && !me.aboard) hid += 0.1;
+        return hid > 5 || hid > 1.5 && !me.hidden || this.secs() > 90;
+      } },
       { id: "drone", title: "The drone", text: "You can hear it before you see it. Whatever is inside the blue ring gets recorded. Throw stones at it (H), or get under a roof.", touch: "You can hear it before you see it. Whatever is inside the blue ring gets recorded. Throw stones at it with the stone button, or get under a roof.", on: () => {
         flown = !sim.air.launch(Math.min(38, me.x + 7), Math.max(2, me.y - 6));
       }, ok: () => {
@@ -46981,7 +49022,11 @@ var Coach = class {
       { id: "clue", title: "Something is going on", text: "A robot infiltrator is at work right now. Wait for an alarm or a sensor. Clues say where and when, never who.", ok: () => clue((c) => ["alarm", "camera", "sensor", "evidence", "witness", "tip"].includes(c.kind) && c.x > 0) || this.secs() > 150 },
       { id: "scene", title: "Look for evidence", text: "Open the clue and send the officer to that place. They look for things left behind and talk to witnesses, who describe clothes.", ok: () => clue((c) => !!c.traits?.length || ["evidence", "witness"].includes(c.kind)) || this.secs() > 120 },
       { id: "ask", title: "Ask questions", text: "Tap a person who fits the description, or anybody who looks odd, and have the officer question them. The answer lands in your case file.", ok: () => clue((c) => c.kind === "check") || this.secs() > 120 },
-      { id: "drone", title: "The drone and the pigeon", text: "Launch the drone: you fly it, and everything it sees is recorded for the case file. One battery per match. The pigeon goes where you send it and looks for people with something to hide.", ok: () => {
+      { id: "steps", title: "Who was there?", text: "Tap somebody and go back over their steps. The archive compares where the cameras had them with everything that has happened: they were there, they were somewhere else, or nobody knows.", ok: () => this.saw("order", (v) => v === "steps") || this.secs() > 90 },
+      { id: "agent", title: "Your agent", text: "One of the citizens works for you, and nobody else knows. Tap a person or a place and send the agent there. They follow people from afar and tell you what they did. The small picture is their camera.", on: () => {
+        ops.hunt.quiet = false;
+      }, ok: () => this.saw("order", (v) => v === "tail" || v === "post") || this.secs() > 90 },
+      { id: "drone", title: "The drone", text: "Launch the drone: you fly it, and everything it sees is recorded for the case file. One battery per match, and people throw stones at it when it hovers.", ok: () => {
         if (sim.drone) up ||= sim.now;
         return up > 0 && (!sim.drone || sim.now - up > 14e3) || this.secs() > 90;
       } },
@@ -46996,7 +49041,7 @@ var Coach = class {
 
 // server/bots.ts
 var BOT_NAMES = ["Bipe", "Fa\xEDsca", "Parafuso", "Lata", "Mola", "Turbo", "Pixel", "Chip", "Tuque", "Zunido", "Plugue", "Antena"];
-var HAND = { easy: { care: 0.35, tricks: 0.08, slip: 0.45, rest: 1.5, rush: 62, stone: 0.02 }, normal: { care: 0.8, tricks: 0.25, slip: 0, rest: 1, rush: 50, stone: 0.05 }, hard: { care: 0.95, tricks: 0.45, slip: 0, rest: 0.8, rush: 42, stone: 0.1 } };
+var HAND = { easy: { care: 0.35, tricks: 0.08, slip: 0.45, rest: 1.5, rush: 62, stone: 0.02, free: 0.25, hide: 0.15 }, normal: { care: 0.8, tricks: 0.25, slip: 0, rest: 1, rush: 50, stone: 0.05, free: 0.55, hide: 0.4 }, hard: { care: 0.95, tricks: 0.45, slip: 0, rest: 0.8, rush: 42, stone: 0.1, free: 0.8, hide: 0.65 } };
 var lateBy = (i, n, quick) => i * Math.min(quick ? 18 : 28, (quick ? 54 : 100) / Math.max(1, n - 1));
 var InfiltratorBot = class {
   constructor(sim, ops, pid, me, r, level = "normal", late = 0) {
@@ -47023,13 +49068,23 @@ var InfiltratorBot = class {
   run;
   /** a tenth of a second */
   step() {
-    if (!this.over && !this.me.removed) this.run.next();
+    if (this.over || this.me.removed) return;
+    const a = this.ops.agents.get(this.pid), H4 = HAND[this.level];
+    if (a && a.grabAt !== this.grabbed && (this.me.held ?? 0) > this.sim.now) {
+      this.grabbed = a.grabAt;
+      if (this.r() < H4.free) this.sim.later(900 + this.r() * 1300, () => {
+        if (!this.over) this.ops.free(this.pid);
+      });
+    }
+    this.run.next();
   }
+  grabbed = 0;
   /** the officer asks a question */
   asked(q) {
-    this.stopped = this.sim.now + 3e3;
+    const ms = 1500 + this.r() * 3e3;
+    this.stopped = this.sim.now + ms + 1300;
     const risky = q.answers.find((z) => z.truth).say.includes("Records"), wrong = this.r() < HAND[this.level].slip, i = wrong ? Math.floor(this.r() * q.answers.length) : q.answers.findIndex((z) => z.truth !== risky);
-    this.sim.later(1500 + this.r() * 3e3, () => {
+    this.sim.later(ms, () => {
       if (!this.over) this.ops.answer(this.pid, i);
     });
   }
@@ -47093,13 +49148,91 @@ var InfiltratorBot = class {
       sim.playerAction(me, "sit");
       yield* wait(s, () => until() || o.who === me.id);
     }
-    const brave = r() < 0.5;
+    const brave = r() > H4.care + 0.05;
     let way = "", way2 = "";
+    const wary = /* @__PURE__ */ new Set();
     yield* relax((3 + r() * 8) * H4.rest + this.late, () => false);
+    let hidAt = 0;
     while (!over()) {
+      if (me.car) {
+        const c = sim.transit.stolen(me), shut = sim.transit.patrol?.id;
+        if (c?.own && sim.now - c.own.t0 < 600) {
+          const l = ["left", "ahead", "right"].filter((z) => !(z === "left" && shut === "west") && !(z === "ahead" && shut === "north"));
+          ops.steer(p, { dir: l[Math.floor(r() * l.length)], fast: r() < 0.6 });
+        }
+        yield* wait(0.7, () => !me.car);
+        continue;
+      }
+      if (a.hide) {
+        const near6 = o.dist(me.x, me.y);
+        ops.breath(p, near6 < 5);
+        if (near6 > 8 && sim.now - hidAt > 4e3 || sim.now - hidAt > 24e3) ops.hide(p);
+        yield* wait(0.3);
+        continue;
+      }
+      if (me.hidden && !me.aboard) {
+        yield;
+        continue;
+      }
+      {
+        const w = ops.cover(p)?.wit, e = w ? sim.byId.get(w.who) : void 0;
+        if (e && dist2(e) < 9 && w.left > dist2(e) / 2.6 + 1.5 && r() < H4.care * 0.5) {
+          yield* go(e.x, e.y, () => dist2(e) < 1.4, true);
+          if (dist2(e) < 1.5) {
+            ops.calm(p);
+            yield* wait(2.4, () => !a.job);
+          }
+          continue;
+        }
+      }
+      if (o.who === me.id && ["arrest", "chase"].includes(o.mode) && o.dist(me.x, me.y) > 4.5 && r() < H4.hide) {
+        const q2 = HIDES.filter((z) => dist2(z) < 9).sort((z, w) => dist2(z) - dist2(w))[0];
+        if (q2 && findPath(me.x, me.y, q2.x, q2.y)) {
+          yield* go(q2.x, q2.y, () => o.dist(me.x, me.y) < 2.4, true);
+          if (dist2(q2) < 0.9 && !ops.hide(p)) {
+            hidAt = sim.now;
+            this.tricks++;
+            continue;
+          }
+        }
+      }
+      if (ops.cover(p)?.trail && !a.job && !hunted() && o.who !== me.id && r() < H4.care) {
+        const l = sim.ents.filter((e) => e !== me && !e.hidden && !e.removed && !e.onBike && dist2(e) > 1.5 && dist2(e) < 12), c = l.map((e) => ({ e, n: l.filter((q2) => q2 !== e && Math.hypot(q2.x - e.x, q2.y - e.y) < 1.8).length })).filter((q2) => q2.n).sort((z, w) => dist2(z.e) - w.n - dist2(w.e) + z.n)[0], on = () => !ops.cover(p)?.trail || hunted();
+        if (c) {
+          const at = ring(c.e);
+          if (at) {
+            yield* go(at.x, at.y, on);
+            if (!on()) {
+              sim.playerAction(me, "phone");
+              yield* wait(3, on);
+            }
+            continue;
+          }
+        }
+        let s2 = null;
+        for (let k = 0; k < 40 && !s2; k++) {
+          const w = r() * 6.28, d = 3 + r() * 7, x = me.x + Math.cos(w) * d, y = me.y + Math.sin(w) * d;
+          if (canStand(x, y) && sim.camAt(x, y) < 0 && !CAMERAS.some((q2) => camCovers(q2, x, y, 0.5)) && findPath(me.x, me.y, x, y)) s2 = { x, y };
+        }
+        if (s2) {
+          yield* go(s2.x, s2.y, on);
+          yield* wait(2, on);
+          continue;
+        }
+        yield* wait(2, on);
+        continue;
+      }
       if (hunted()) {
-        const far = poisOf(["park_spot", "bench_plaza", "bus_seat"]).sort((q2, w) => Math.hypot(w.x - o.x, w.y - o.y) - Math.hypot(q2.x - o.x, q2.y - o.y))[Math.floor(r() * 4)];
-        yield* go(far.x, far.y, () => o.who !== me.id, true);
+        const cop = o.dist(me.x, me.y), l = [...poisOf(["park_spot", "bench_plaza", "bus_seat", "home", "bin"]), ...HIDES].filter((q2) => dist2(q2) > 3.5 && dist2(q2) < 22).map((q2) => {
+          const dx = q2.x - me.x, dy = q2.y - me.y, ox = o.x - me.x, oy = o.y - me.y, d = Math.hypot(dx, dy), back = (dx * ox + dy * oy) / (d * (cop || 1));
+          return { q: q2, v: Math.min(16, Math.hypot(q2.x - o.x, q2.y - o.y)) - (back > 0.3 ? 9 * back : 0) + (sim.camAt(q2.x, q2.y) < 0 ? 5 * H4.care : 0) + r() * 5 };
+        }).sort((z, w) => w.v - z.v)[0];
+        if (!l) {
+          yield;
+          continue;
+        }
+        const t1 = sim.now;
+        yield* go(l.q.x, l.q.y, () => o.who !== me.id || sim.now - t1 > 5200, true);
         continue;
       }
       const v = ops.view(p), s = v.stages[v.at], real = a.op.stages[a.op.at], chased = o.who === me.id && o.dist(me.x, me.y) <= 9;
@@ -47235,7 +49368,7 @@ var InfiltratorBot = class {
         yield* wait(1);
         continue;
       }
-      const open = s.options.filter((z) => !z.done && !z.passive), q = open[Math.floor(r() * open.length)];
+      const open = s.options.filter((z, _, l) => !z.done && !z.passive && (!wary.has(z.id) || l.every((y) => y.done || wary.has(y.id)))), q = open[Math.floor(r() * open.length)];
       if (!q) {
         const z = s.options[0];
         if (z?.passive && dist2(z) > 6) yield* go(z.x, z.y, () => dist2(z) < 5);
@@ -47253,6 +49386,7 @@ var InfiltratorBot = class {
           }
         }
       }
+      if (me.badge && r() < 0.1) ops.clear(p);
       const cur = () => {
         const w = ops.view(p);
         return w.at === v.at && !w.done ? w.stages[v.at].options.find((z) => z.id === q.id && !z.done) : void 0;
@@ -47265,12 +49399,49 @@ var InfiltratorBot = class {
           return !z || dist2(z) < 1 || hunted();
         });
       }
+      if (v.id === "deal" && v.at === 1 && open.length > 1 && r() < H4.care + 0.2) {
+        const e = sim.byId.get(q.who ?? -1);
+        let odd = false;
+        if (e) {
+          yield* wait(5 + r() * 4, () => (odd = odd || e.anim === A.phone) || hunted());
+          if (odd) {
+            wary.add(q.id);
+            continue;
+          }
+          const w = cur();
+          if (w && dist2(w) > 1.05) yield* go(w.x, w.y, () => {
+            const z = cur();
+            return !z || dist2(z) < 1 || hunted();
+          });
+        }
+      }
       if (over() || hunted()) continue;
       if (o.dist(me.x, me.y) < 5 && r() < H4.care) {
         yield* wait(4);
         continue;
       }
       yield* wait((0.5 + r() * 2.5) * H4.rest);
+      {
+        const w = ops.cover(p)?.tail?.who, e = w !== void 0 ? sim.byId.get(w) : void 0;
+        if (e && dist2(e) < 7 && r() < H4.care * 0.75) {
+          const z = [...poisOf(["park_spot", "plaza_spot", "street_spot"]), ...HIDES].filter((t) => dist2(t) > 7 && dist2(t) < 20)[Math.floor(r() * 9)];
+          if (z) yield* go(z.x, z.y, () => dist2(e) > 9 || hunted(), r() < 0.4);
+          if (HIDES.some((t) => dist2(t) < 0.9) && !ops.hide(p)) hidAt = sim.now;
+          continue;
+        }
+      }
+      if ((v.id === "hit" || v.id === "snatch") && v.at === 2 || v.id === "snatch" && v.at === 5) {
+        for (let k = 0; k < 160 * H4.care && !over() && !hunted(); k++) {
+          const n = sim.ents.filter((e) => e !== me && !e.hidden && !e.removed && e.id !== q.who && dist2(e) < 4.5).length;
+          if (n < 2 && o.dist(me.x, me.y) > 8) break;
+          const w = cur();
+          if (w && dist2(w) > 1.1) yield* go(w.x, w.y, () => {
+            const z = cur();
+            return !z || dist2(z) < 1;
+          });
+          yield;
+        }
+      }
       if (!a.job && cur()) ops.operate(p);
       yield* wait(13, () => !a.job);
       yield;
@@ -47278,9 +49449,9 @@ var InfiltratorBot = class {
   }
 };
 var DESK = {
-  easy: { react: 0.5, delay: 6e3, near: 0.5, read: 0.5, sign: 4.4, check: 2.6, guard: 0.03, air: 0.3 },
-  normal: { react: 0.65, delay: 4e3, near: 0.7, read: 0.75, sign: 4, check: 2.2, guard: 0.06, air: 0.6 },
-  hard: { react: 1, delay: 1500, near: 1.2, read: 1, sign: 3.4, check: 1.6, guard: 0.12, air: 1 }
+  easy: { react: 0.5, delay: 6e3, near: 0.5, read: 0.5, sign: 4.8, check: 2.6, guard: 0.03, air: 0.3, hunt: 0.25 },
+  normal: { react: 0.65, delay: 4e3, near: 0.7, read: 0.75, sign: 4.7, check: 2.2, guard: 0.06, air: 0.6, hunt: 0.6 },
+  hard: { react: 1, delay: 1500, near: 1.2, read: 1, sign: 3.9, check: 1.6, guard: 0.12, air: 1, hunt: 1 }
 };
 var DetectiveBot = class {
   constructor(sim, ops, hands, r, level = "normal") {
@@ -47311,6 +49482,65 @@ var DetectiveBot = class {
   clue(c) {
     this.fresh.push(c);
   }
+  /** everything the desk is sent */
+  event(ev, d) {
+    const D = DESK[this.level], now = this.sim.now;
+    if (ev === "clue") {
+      if (!d.closed) this.clue(d);
+      return;
+    }
+    if (ev === "steps") {
+      const v = d;
+      let n = 0;
+      for (const c of v.cases) n += c.v === "there" ? 0.6 : c.v === "away" ? -0.6 : 0.06;
+      this.direct.set(v.id, (this.direct.get(v.id) ?? 0) + Math.max(-1.8, Math.min(1.4, n)));
+      this.traced.set(v.id, now);
+      return;
+    }
+    if (ev === "trace") {
+      const t = d;
+      if (!t.end || this.ended.has(t.id)) return;
+      this.ended.add(t.id);
+      if (t.pts.length < 6 || this.r() > D.read) return;
+      const x = t.pts[t.pts.length - 2] / 10, y = t.pts[t.pts.length - 1] / 10;
+      const k = this.cases.find((q) => Math.hypot(q.x - t.pts[0] / 10, q.y - t.pts[1] / 10) < 6 && now - q.t < 6e4);
+      this.cur = k?.sc ?? this.direct;
+      for (const e of this.sim.ents) if (this.visible(e) && Math.hypot(e.x - x, e.y - y) < 3.4) this.add(e.id, 0.7);
+      if (this.r() < D.hunt * 0.7 && t.end !== "bus" && this.hands.warrant() === null) this.ops.order({ cmd: "sweep", x, y });
+      return;
+    }
+    if (ev === "tools") {
+      const s = d.sweep;
+      for (const id of s?.out ?? []) if (!this.left.has(id + ":" + Math.round(s.until))) {
+        this.left.add(id + ":" + Math.round(s.until));
+        this.cur = this.direct;
+        this.add(id, 0.6);
+      }
+    }
+  }
+  traced = /* @__PURE__ */ new Map();
+  ended = /* @__PURE__ */ new Set();
+  left = /* @__PURE__ */ new Set();
+  huntAt = 0;
+  /** the tools of the hunt: steps, the agent, a second officer */
+  hunt(now, best) {
+    const D = DESK[this.level], { ops, r, sim } = this, H4 = ops.hunt, o = ops.officer;
+    if (now < this.huntAt) return;
+    this.huntAt = now + 2500;
+    const w = this.hands.warrant();
+    if (w !== null || o.mode === "search") {
+      if (H4.backups > 0 && !H4.unit && r() < D.hunt * 0.35) ops.order({ cmd: "backup" });
+      if (w !== null) return;
+    }
+    if (r() > D.hunt) return;
+    const l = best.filter(([id, s]) => s >= 1.4 && now - (this.traced.get(id) ?? -1e9) > 7e4);
+    if (l[0]) ops.order({ cmd: "steps", id: l[0][0] });
+    const a = H4.view().agent;
+    if (a?.mode === "free") {
+      const q = best.find(([id, s]) => s >= 1.6 && id !== a.id && this.visible(sim.byId.get(id)));
+      if (q) ops.order({ cmd: "tail", id: q[0] });
+    }
+  }
   /** an arrest is over, one way or the other */
   settled(id) {
     this.cleared.add(id);
@@ -47318,8 +49548,9 @@ var DetectiveBot = class {
   add(id, v) {
     this.cur.set(id, (this.cur.get(id) ?? 0) + v);
   }
+  /** old stories count less and less */
   suspicion(id) {
-    const l = this.cases.map((c) => c.sc.get(id) ?? 0).sort((p, q) => q - p);
+    const now = this.sim.now, l = this.cases.map((c) => (c.sc.get(id) ?? 0) * Math.exp(-Math.max(0, now - c.t - 6e4) / 17e4)).sort((p, q) => q - p);
     return (l[0] ?? 0) + Math.max(0, l[1] ?? 0) * 0.7 + (this.direct.get(id) ?? 0);
   }
   visible(e) {
@@ -47359,6 +49590,7 @@ var DetectiveBot = class {
     return n;
   }
   think(now) {
+    for (const [id, v] of this.direct) this.direct.set(id, v * 0.9965);
     this.watched.push({ t: now, at: new Map(this.sim.ents.filter((e) => this.visible(e)).map((e) => [e.id, { x: e.x, y: e.y }])) });
     if (this.watched.length > 26) this.watched.shift();
     const { sim, ops, r } = this, D = DESK[this.level], o = ops.officer;
@@ -47383,7 +49615,6 @@ var DetectiveBot = class {
           const cam = CAMERAS.map((q) => ({ id: q.id, d: Math.hypot(q.x - c.x, q.y - c.y) })).filter((q) => sim.camOnline(q.id)).sort((p, q) => p.d - q.d)[0];
           if (cam) this.hands.look?.(cam.id);
           if (!this.fly && r() < D.air * 0.5 && !sim.drone && !sim.air.launch(c.x, c.y)) this.fly = { x: c.x, y: c.y, until: now + 13e3, turn: r() * 6 };
-          else if (r() < D.air * 0.4) sim.sendPigeon(c.x, c.y);
         }
       }
       if (c.traits && r() < D.read) for (const e of sim.ents) {
@@ -47395,6 +49626,20 @@ var DetectiveBot = class {
         this.checks++;
         if (c.strength === 3) this.add(c.who, 6);
         else this.add(c.who, c.tags?.includes("Story does not match") || c.tags?.includes("Said nothing") ? 1.6 : c.strength === 2 ? 0.4 : -1.2);
+      }
+      if (c.kind === "agent" && c.who) {
+        this.cur = this.direct;
+        this.add(c.who, c.quiet ? -0.8 : 1.3);
+      }
+      if (c.title === "A ransom call" && r() < D.read) {
+        this.todo = null;
+        ops.order({ cmd: "guard", x: c.x, y: c.y });
+      }
+      if (c.car !== void 0 && r() < D.react) {
+        const l = ["north", "west"].filter((k) => !ops.closedExits.has(k));
+        if (l.length && r() < 0.6) ops.order({ cmd: "block", exit: l[Math.floor(r() * l.length)] });
+        else ops.order({ cmd: "goto", x: 27.4, y: 18.4 });
+        this.todo = null;
       }
       if (c.title === "Somebody is about to leave") {
         this.exits = now + 9e4;
@@ -47411,7 +49656,8 @@ var DetectiveBot = class {
       if (!this.todo) this.hands.look?.(Math.floor(r() * CAMERAS.length));
     }
     const best = sim.ents.filter((e) => !e.removed && !this.cleared.has(e.id)).map((e) => [e.id, this.suspicion(e.id)]).sort((p, q) => q[1] - p[1]), free2 = this.hands.warrant() === null;
-    if (this.hands.left() > 0 && free2 && best[0]?.[1] >= D.sign - (now < this.exits || this.hands.clock() < 80 ? 0.9 : 0) && this.visible(sim.byId.get(best[0][0])) && !this.hands.arrest(best[0][0])) return;
+    this.hunt(now, best);
+    if (this.hands.left() > 0 && free2 && best[0]?.[1] >= D.sign + (this.ops.long ? 0.7 : 0) - (now < this.exits || this.hands.clock() < 80 ? 0.9 : 0) && this.visible(sim.byId.get(best[0][0])) && !this.hands.arrest(best[0][0])) return;
     if (free2 && (o.mode === "patrol" || o.mode === "hold" || o.mode === "guard" && this.todo)) {
       if (this.todo && now >= this.todo.t) {
         ops.order({ cmd: "goto", x: this.todo.x, y: this.todo.y });
@@ -47706,8 +49952,8 @@ var Room = class {
     this.desks = [];
     this.coach = null;
     const desk = (ev, data) => {
+      for (const d of this.desks) d.event(ev, data);
       if (ev === "clue" && !data.closed) {
-        for (const d of this.desks) d.clue(data);
         this.coach?.note("clue", data);
       }
       for (const [pid, r] of this.roles) if (r === "detective") this.players.get(pid)?.socket?.emit(ev, data);
@@ -47745,7 +49991,10 @@ var Room = class {
       for (const p of this.players.values()) if (p.socket && (this.roles.get(p.id) !== "detective" || seen)) p.socket.emit("petsay", m);
       if (b.kind === "dog" && this.phase !== "prep") ops.officer.curious(b.x, b.y);
     };
-    sim.onAlias = (id, app2) => desk("look", { ...app2, id });
+    sim.onAlias = (id, app2, all) => {
+      if (all) this.io.to(this.chan).emit("look", { ...app2, id });
+      else desk("look", { ...app2, id });
+    };
     this.wireAir(sim);
     sim.air.crowd([...this.roles.values()].filter((r) => r === "infiltrator").length);
     sim.bodies.onKnock = (e, how) => {
@@ -47756,6 +50005,7 @@ var Room = class {
       ops.bumped(e);
       this.io.to(this.chan).emit("sound", { k: "bump", x: o.x, y: o.y });
     };
+    sim.onSound = (k, x, y) => this.io.to(this.chan).emit("sound", { k, x, y });
     sim.transit.onHorn = (x, y) => this.io.to(this.chan).emit("sound", { k: "horn", x, y });
     ops.crowd(counts.infiltrator, this.settings.length);
     if (this.training) ops.lieLow = 34;
@@ -47931,13 +50181,15 @@ var Room = class {
       infiltratorCount: this.infiltratorCount,
       phase: this.phase,
       phaseRemaining: Math.max(0, this.phaseEnd - Date.now()),
+      now: Date.now(),
       event: this.phase === "disruption" || this.phase === "investigation" ? this.event : null,
       length: this.settings.length,
       caught: this.caught.has(p.id),
       accusations: this.accusations,
       ...role === "infiltrator" ? { op: this.ops?.view(p.id), cover: this.ops?.cover(p.id) } : {},
+      ...role !== "detective" ? { aliases: this.sim.uniforms(this.entityOf(p.id)?.id ?? null) } : {},
       ...this.training ? { training: true, coach: this.coach?.view() ?? null } : {},
-      ...role === "detective" ? { clues: this.ops?.clues, officer: this.ops?.officer.state(), radio: this.ops?.radio, aliases: this.sim.aliases() } : {}
+      ...role === "detective" ? { clues: this.ops?.clues, officer: this.ops?.officer.state(), radio: this.ops?.radio, tools: this.ops?.hunt.view(), traces: this.ops?.hunt.traces.filter((t) => t.v.pts.length).map((t) => t.v), aliases: this.sim.aliases() } : {}
     };
   }
   setPhase(ph) {
@@ -48036,7 +50288,7 @@ var Room = class {
           }
         }
         sendSnap(p.socket, camSnap);
-      } else sendSnap(p.socket, full);
+      } else sendSnap(p.socket, sim.streetSnapshot(full, this.caught.has(p.id) ? null : this.entityOf(p.id)?.id ?? null));
     }
     this.shoot(now);
     for (const [pid, r] of this.roles) if (r === "infiltrator") {
@@ -48158,13 +50410,18 @@ var Room = class {
     if (this.state !== "match" || !this.ops || this.caught.has(p.id) || this.roles.get(p.id) !== "infiltrator") return;
     const e = this.entityOf(p.id);
     if (!e || e.autopilot || e.removed) return;
-    const o = this.ops, err = cmd === "operate" ? o.operate(p.id) : cmd === "ditch" ? o.ditch(p.id) : cmd === "pass" ? o.pass(p.id) : cmd === "distract" ? o.distract(p.id) : cmd === "abort" ? o.abort(p.id) : cmd === "cut" ? o.camera(p.id, "cut") : cmd === "loop" ? o.camera(p.id, "loop") : cmd === "stone" ? o.stone(p.id) : cmd === "wipe" ? o.wipe(p.id) : cmd === "tip" ? o.tipOff(p.id) : cmd === "stay" ? o.stay(p.id) : cmd === "leave" ? o.leaveNow(p.id) : null;
+    const o = this.ops, err = cmd === "operate" ? o.operate(p.id) : cmd === "ditch" ? o.ditch(p.id) : cmd === "pass" ? o.pass(p.id) : cmd === "distract" ? o.distract(p.id) : cmd === "abort" ? o.abort(p.id) : cmd === "cut" ? o.camera(p.id, "cut") : cmd === "loop" ? o.camera(p.id, "loop") : cmd === "stone" ? o.stone(p.id) : cmd === "wipe" ? o.wipe(p.id) : cmd === "tip" ? o.tipOff(p.id) : cmd === "hide" ? o.hide(p.id) : cmd === "clear" ? o.clear(p.id) : cmd === "free" ? o.free(p.id) : cmd === "calm" ? o.calm(p.id) : cmd === "stay" ? o.stay(p.id) : cmd === "leave" ? o.leaveNow(p.id) : null;
     if (err) p.socket?.emit("notice", { text: err, kind: "info" });
+  }
+  /** at the wheel */
+  handleWheel(p, d) {
+    if (this.state === "match" && this.ops && !this.caught.has(p.id)) this.ops.steer(p.id, d);
   }
   /** anybody on foot can run while they have breath */
   handleRun(p, on) {
     const e = this.state === "match" ? this.entityOf(p.id) : null;
     if (e && !e.autopilot) e.run = on;
+    if (e?.hidden && !e.aboard) this.ops?.breath(p.id, on);
   }
   handleAnswer(p, i) {
     if (this.state === "match" && this.ops && !this.caught.has(p.id)) {
@@ -48179,12 +50436,13 @@ var Room = class {
       p.socket?.emit("notice", { text: "The officer starts the shift when the city wakes up.", kind: "info" });
       return;
     }
+    const veil = (d.id ?? 0) > 99;
     if (d.id !== void 0 && Number.isFinite(d.id)) d.id = this.sim.realId(d.id);
-    if (this.warrant !== null && d.cmd !== "lookout" && d.cmd !== "pigeon" && d.cmd !== "block") {
+    if (this.warrant !== null && !["lookout", "block", "backup", "tail", "post", "recall", "steps"].includes(d.cmd ?? "")) {
       p.socket?.emit("notice", { text: "The officer is making an arrest.", kind: "info" });
       return;
     }
-    const err = this.ops.order(d);
+    const err = this.ops.order({ ...d, veil });
     if (err) p.socket?.emit("notice", { text: err, kind: "info" });
     else this.coach?.note("order", d.cmd);
   }
@@ -48241,6 +50499,12 @@ var Room = class {
       this.ops?.stoned(s, hit, down);
     };
   }
+  /** the desk keeps a camera on somebody: they may notice how it turns */
+  handleTrack(p, id) {
+    if (this.roles.get(p.id) !== "detective" || this.state !== "match" || !this.ops) return;
+    const real = id > 0 ? this.sim.realId(id) : -1;
+    this.ops.hunt.watch(real > 0 ? real : null);
+  }
   handleFocus(p, id, level) {
     if (this.roles.get(p.id) !== "detective" || this.state !== "match") return;
     if (level < 3) return;
@@ -48261,6 +50525,7 @@ var Room = class {
     if (this.accLeft <= 0) return "No warrants left.";
     if (id > 99) return "You need a number for a warrant. Send the officer to ask who that is.";
     if (this.warrant !== null) return "The officer is already making an arrest.";
+    if (this.ops.hunt.isAgent(id)) return "That is your own agent.";
     const e = this.sim.byId.get(id);
     if (!e || e.removed || this.accusations.some((a) => a.publicId === id)) return "That citizen cannot be arrested right now.";
     const err = this.ops.officer.arrest(id);
@@ -48441,7 +50706,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "0.88";
+var VERSION = "0.90";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
@@ -48609,13 +50874,13 @@ io2.on("connection", (socket) => {
     return true;
   };
   const err = (msg) => socket.emit("err", { msg });
-  const enter = (room, nick) => {
+  const enter = (room2, nick) => {
     if (current) {
       current.room.leave(current.player);
       sessions.delete(token);
       current = null;
     }
-    if (!room.canJoin()) return err("Room is full");
+    if (!room2.canJoin()) return err("Room is full");
     const player = {
       id: randomBytes(4).toString("hex"),
       token,
@@ -48629,9 +50894,9 @@ io2.on("connection", (socket) => {
       excuse: 0,
       flair
     };
-    current = { room, player };
+    current = { room: room2, player };
     sessions.set(token, current);
-    room.addPlayer(player);
+    room2.addPlayer(player);
   };
   socket.on("hello", async (d) => {
     token = typeof d?.token === "string" && d.token.length >= 8 && d.token.length <= 64 ? d.token : randomBytes(12).toString("hex");
@@ -48653,13 +50918,13 @@ io2.on("connection", (socket) => {
   });
   socket.on("create", (d) => {
     if (!token || !mayMake()) return;
-    const room = new Room(io2, newCode(), !!d?.isPublic);
-    rooms.set(room.code, room);
-    enter(room, cleanNick(d?.nick));
+    const room2 = new Room(io2, newCode(), !!d?.isPublic);
+    rooms.set(room2.code, room2);
+    enter(room2, cleanNick(d?.nick));
     const n = Math.min(MAX_PLAYERS - 1, Math.max(0, Math.floor(num(d?.robots) || 0)));
     if (n && current) {
-      room.settings.length = "quick";
-      for (let k = 0; k < n; k++) room.addBot(current.player.id);
+      room2.settings.length = "quick";
+      for (let k = 0; k < n; k++) room2.addBot(current.player.id);
     }
   });
   socket.on("flair", (d) => {
@@ -48674,14 +50939,14 @@ io2.on("connection", (socket) => {
   socket.on("rejoin", (d) => {
     const code = String(d?.code ?? "").toUpperCase();
     if (!token || current || code.length !== 4 || [...code].some((c) => !CODE_CHARS.includes(c))) return;
-    let room = rooms.get(code);
-    if (!room) {
+    let room2 = rooms.get(code);
+    if (!room2) {
       if (!mayMake()) return;
-      room = new Room(io2, code, false);
-      rooms.set(code, room);
+      room2 = new Room(io2, code, false);
+      rooms.set(code, room2);
     }
-    if (room.banned.has(token)) return err("The host closed this room to you");
-    enter(room, cleanNick(d?.nick));
+    if (room2.banned.has(token)) return err("The host closed this room to you");
+    enter(room2, cleanNick(d?.nick));
   });
   socket.on("report", (d) => {
     if (!current) return;
@@ -48699,10 +50964,10 @@ io2.on("connection", (socket) => {
   });
   socket.on("train", (d) => {
     if (!token || !mayMake()) return;
-    const room = new Room(io2, newCode(), false);
-    rooms.set(room.code, room);
-    enter(room, cleanNick(d?.nick));
-    if (current?.room === room) room.train(current.player.id, d?.side === "detective" ? "detective" : "infiltrator");
+    const room2 = new Room(io2, newCode(), false);
+    rooms.set(room2.code, room2);
+    enter(room2, cleanNick(d?.nick));
+    if (current?.room === room2) room2.train(current.player.id, d?.side === "detective" ? "detective" : "infiltrator");
   });
   socket.on("coachskip", () => {
     if (current && current.room.state === "match") current.room.coach?.next();
@@ -48710,11 +50975,11 @@ io2.on("connection", (socket) => {
   socket.on("join", (d) => {
     if (!token) return;
     const code = String(d?.code ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const room = rooms.get(code);
-    if (!room) return err(`Room ${code || "????"} not found`);
-    if (current?.room === room) return;
-    if (room.banned.has(token)) return err("The host closed this room to you");
-    enter(room, cleanNick(d?.nick));
+    const room2 = rooms.get(code);
+    if (!room2) return err(`Room ${code || "????"} not found`);
+    if (current?.room === room2) return;
+    if (room2.banned.has(token)) return err("The host closed this room to you");
+    enter(room2, cleanNick(d?.nick));
   });
   socket.on("quick", (d) => {
     if (!token) return;
@@ -48789,6 +51054,9 @@ io2.on("connection", (socket) => {
   socket.on("answer", (d) => {
     if (current) current.room.handleAnswer(current.player, Math.floor(num(d?.i)));
   });
+  socket.on("wheel", (d) => {
+    if (current && d) current.room.handleWheel(current.player, d);
+  });
   socket.on("run", (d) => {
     if (current) current.room.handleRun(current.player, !!d?.on);
   });
@@ -48810,6 +51078,9 @@ io2.on("connection", (socket) => {
   socket.on("dronerecall", () => {
     if (current) current.room.handleDroneRecall(current.player);
   });
+  socket.on("track", (d) => {
+    if (current) current.room.handleTrack(current.player, Math.floor(num(d?.id)));
+  });
   socket.on("focus", (d) => {
     if (current) current.room.handleFocus(current.player, num(d?.id), num(d?.level));
   });
@@ -48823,13 +51094,13 @@ io2.on("connection", (socket) => {
 });
 setInterval(() => {
   const now = Date.now();
-  for (const [code, room] of rooms) {
-    room.housekeeping(now);
-    const empty = room.humans().length === 0 || room.emptySince && now - room.emptySince > 9e5;
+  for (const [code, room2] of rooms) {
+    room2.housekeeping(now);
+    const empty = room2.humans().length === 0 || room2.emptySince && now - room2.emptySince > 9e5;
     if (empty) {
-      room.dispose();
+      room2.dispose();
       rooms.delete(code);
-      for (const [t, s] of sessions) if (s.room === room) sessions.delete(t);
+      for (const [t, s] of sessions) if (s.room === room2) sessions.delete(t);
     }
   }
   for (const [t, s] of sessions) if (!s.room.players.has(s.player.id)) sessions.delete(t);
