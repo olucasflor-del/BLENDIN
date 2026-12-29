@@ -18756,14 +18756,14 @@ var require_route = __commonJS({
     var methods = require_methods();
     var slice = Array.prototype.slice;
     var toString = Object.prototype.toString;
-    module.exports = Route;
-    function Route(path) {
+    module.exports = Route2;
+    function Route2(path) {
       this.path = path;
       this.stack = [];
       debug("new %o", path);
       this.methods = {};
     }
-    Route.prototype._handles_method = function _handles_method(method) {
+    Route2.prototype._handles_method = function _handles_method(method) {
       if (this.methods._all) {
         return true;
       }
@@ -18773,7 +18773,7 @@ var require_route = __commonJS({
       }
       return Boolean(this.methods[name]);
     };
-    Route.prototype._options = function _options() {
+    Route2.prototype._options = function _options() {
       var methods2 = Object.keys(this.methods);
       if (this.methods.get && !this.methods.head) {
         methods2.push("head");
@@ -18783,7 +18783,7 @@ var require_route = __commonJS({
       }
       return methods2;
     };
-    Route.prototype.dispatch = function dispatch(req, res, done) {
+    Route2.prototype.dispatch = function dispatch(req, res, done) {
       var idx2 = 0;
       var stack = this.stack;
       var sync = 0;
@@ -18820,7 +18820,7 @@ var require_route = __commonJS({
         sync = 0;
       }
     };
-    Route.prototype.all = function all() {
+    Route2.prototype.all = function all() {
       var handles = flatten(slice.call(arguments));
       for (var i = 0; i < handles.length; i++) {
         var handle = handles[i];
@@ -18837,7 +18837,7 @@ var require_route = __commonJS({
       return this;
     };
     methods.forEach(function(method) {
-      Route.prototype[method] = function() {
+      Route2.prototype[method] = function() {
         var handles = flatten(slice.call(arguments));
         for (var i = 0; i < handles.length; i++) {
           var handle = handles[i];
@@ -18876,7 +18876,7 @@ var require_utils_merge = __commonJS({
 var require_router = __commonJS({
   "node_modules/express/lib/router/index.js"(exports, module) {
     "use strict";
-    var Route = require_route();
+    var Route2 = require_route();
     var Layer = require_layer();
     var methods = require_methods();
     var mixin = require_utils_merge();
@@ -19140,7 +19140,7 @@ var require_router = __commonJS({
       return this;
     };
     proto.route = function route(path) {
-      var route2 = new Route(path);
+      var route2 = new Route2(path);
       var layer = new Layer(path, {
         sensitive: this.caseSensitive,
         strict: this.strict,
@@ -23446,7 +23446,7 @@ var require_express = __commonJS({
     var EventEmitter = __require("events").EventEmitter;
     var mixin = require_merge_descriptors();
     var proto = require_application();
-    var Route = require_route();
+    var Route2 = require_route();
     var Router = require_router();
     var req = require_request();
     var res = require_response();
@@ -23469,7 +23469,7 @@ var require_express = __commonJS({
     exports.application = proto;
     exports.request = req;
     exports.response = res;
-    exports.Route = Route;
+    exports.Route = Route2;
     exports.Router = Router;
     exports.json = bodyParser.json;
     exports.query = require_query();
@@ -39447,10 +39447,10 @@ var hash = (a, b) => {
 };
 var shop = (i, j) => i >= 1 && i <= 7 && j >= 1 && j <= 7 || i >= 30 && i <= 37 && j >= 3 && j <= 10 || i >= 30 && i <= 34 && j >= 19 && j <= 24;
 var KERB_LINE = { bushes: [], lamps: [], pebbles: [], kerbs: [] };
-var PARK_LAMPS = [[2.66, 18.66], [22.34, 18.66], [2.66, 24.5], [11.66, 24.5], [22.34, 24.5], [2.66, 30.34], [9.2, 30.34], [15.8, 30.34], [22.34, 30.34], [11.66, 18.3], [13.34, 18.3]];
+var PARK_LAMPS = [[2.66, 18.66], [22.34, 18.66], [2.66, 24.5], [11.66, 24.5], [22.34, 24.5], [2.66, 30.34], [9.2, 30.34], [15.8, 30.34], [22.34, 30.34], [13.34, 18.3]];
 function kerbLine(c) {
   const g2 = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? "grass" : shop(i, j) ? "shop" : c.ground[j * W + i], out = { bushes: [], lamps: PARK_LAMPS.map(([x, y]) => ({ x, y })), pebbles: [], kerbs: [] };
-  const posts = c.decos.filter((d) => ["lamp", "campole", "tlight", "busstop", "bin", "hydrant", "statue", "tree", "bench", "gymsign", "courtgate", "mailbox"].includes(d.kind));
+  const posts = c.decos.filter((d) => ["lamp", "campole", "tlight", "busstop", "bin", "hydrant", "statue", "tree", "bench", "gymsign", "courtgate", "mailbox", "citysign", "stands", "tramshelter", "tramstop", "totem", "bollard"].includes(d.kind));
   const clear = (x, y, m) => !posts.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.kind === "bench" ? 0.5 : d.kind === "statue" ? 0.35 : d.kind === "courtgate" ? 1.1 : 0)) && !RACKS.some((r) => Math.abs(x - r.x) < 1.35 && y - r.y > -0.75 && y - r.y < 0.95) && !c.pois.some((p) => Math.hypot(p.x - x, p.y - y) < 0.42) && !c.blocks.some((b) => Math.abs(b.i + 0.5 - x) < 0.72 && Math.abs(b.j + 0.5 - y) < 0.72);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     if (g2(i, j) !== "grass") continue;
@@ -39474,7 +39474,7 @@ var grid = [];
 function buildSolids(c) {
   KERB_LINE = kerbLine(c);
   const out = [], dot = (kind, x, y, r) => out.push({ kind, x0: x, y0: y, x1: x, y1: y, r }), bar = (kind, x, y, a, half, r) => out.push({ kind, x0: x - Math.cos(a) * half, y0: y - Math.sin(a) * half, x1: x + Math.cos(a) * half, y1: y + Math.sin(a) * half, r });
-  const R = { lamp: 0.13, campole: 0.12, tlight: 0.11, busstop: 0.07, hydrant: 0.14, bin: 0.2, pot: 0.15, mailbox: 0.17, statue: 0.4, hedge: 0.34, gymsign: 0.12 };
+  const R = { lamp: 0.13, campole: 0.12, tlight: 0.11, busstop: 0.07, hydrant: 0.14, bin: 0.2, pot: 0.15, mailbox: 0.17, statue: 0.4, tramstop: 0.07, bollard: 0.06, totem: 0.17, netpost: 0.05, hedge: 0.34, gymsign: 0.12 };
   for (const d of c.decos) {
     if (d.kind === "tree") {
       if (!c.blockAt[Math.floor(d.y) * W + Math.floor(d.x)]) dot("tree", d.x, d.y, 0.24);
@@ -39487,7 +39487,16 @@ function buildSolids(c) {
       dot("gate", d.x, d.y + s * 1.05, 0.11);
       bar("hedge", d.x - 0.02, d.y + s * 1.62, Math.PI / 2, 0.2, 0.18);
     }
+    else if (d.kind === "citysign") bar("citysign", d.x, d.y, 0, 1.2, 0.42);
+    else if (d.kind === "tramshelter") {
+      bar("shelter", d.x, d.y - 0.22, 0, 1, 0.15);
+      dot("shelter", d.x + 1.32, d.y + 0.3, 0.07);
+    } else if (d.kind === "stands") bar("stands", d.x, d.y, Math.PI / 2, 1, 0.3);
     else if (R[d.kind] && !shop(Math.floor(d.x), Math.floor(d.y))) dot(d.kind, d.x, d.y, R[d.kind]);
+  }
+  for (const b of c.blocks) if (b.kind === "cart") for (let i = 0; i < 4; i++) {
+    const a = (i + 0.5) / 4 * 2 * Math.PI;
+    dot("kiosk", b.i + 0.5 + Math.cos(a) * 1.5, b.j + 0.5 + Math.sin(a) * 1.5, 0.06);
   }
   for (const p of c.pois) if (p.kind === "cafe_in" || p.kind === "cafe_terrace") dot("chair", p.x, p.y, 0.18);
   for (const r of RACKS) {
@@ -39500,6 +39509,7 @@ function buildSolids(c) {
       bar("rack", r.x - 0.25, y + 0.02, 0, 0.55, 0.22);
     }
   }
+  for (const x of [11.7, 13.3]) dot("gate", x, 17.5, 0.15);
   dot("hide", 35.6, 21.5, 0.33);
   for (const q of HIDES) if (q.kind === "bush" || q.kind === "bin") dot("hide", q.px, q.py, q.kind === "bin" ? 0.46 : 0.42);
   for (const s of STAFF) if (s.solid) dot("staff", s.x, s.y, 0.17);
@@ -39552,6 +39562,7 @@ var CAMERAS = [
   // inside the City Records office: the only camera that looks behind the partition
   { id: 5, name: "CAM 06 \xB7 RECORDS", short: "Records", x: 32.5, y: 21.9, r: 3.6, zoom: 1.35, pole: { x: 36.2, y: 24.6 } }
 ];
+var METRO = { x0: 9, y0: 17, x1: 11, y1: 19 };
 var FOUNTAIN = { x: 16.5, y: 6.5 };
 var PERFORMER = { x: 16.5, y: 9.6 };
 var STORE_IN = { x0: 31, y0: 4, x1: 36, y1: 9 };
@@ -39611,6 +39622,7 @@ function buildCity() {
   fill(36, 14, 37, 15, "cross");
   fill(26, 5, 27, 6, "cross");
   fill(26, 22, 27, 23, "cross");
+  fill(11, 17, 11, 18, "path");
   fill(35, 18, 35, 31, "side");
   fill(29, 26, 39, 26, "side");
   fill(3, 19, 21, 19, "path");
@@ -39738,6 +39750,7 @@ function buildCity() {
     decos.push({ kind: "bikerack", x: r2.x, y: r2.y, v: r2.id });
     poi("bike_rack", r2.standX, r2.standY, 2);
   }
+  for (let j = METRO.y0; j < METRO.y1; j++) for (let i = METRO.x0; i < METRO.x1; i++) block(i, j, 1, "metro", "#d9ccb0");
   const homes = [
     [37, 19, 39, 24, 5.4, "#caffbf"],
     [30, 28, 34, 31, 3.2, "#bdb2ff"],
@@ -39806,8 +39819,16 @@ function buildCity() {
   decos.push({ kind: "shopfront", x: 37.2, y: 25, face: "l", len: 2.6, v: 1, label: "FLOWERS" });
   decos.push({ kind: "shopfront", x: 35, y: 28.3, face: "r", len: 3.2, v: 2, label: "LAUNDRY" });
   for (const [x, y, x2, y2] of [[8.35, 2.4, 23.65, 2.4], [8.35, 9.6, 23.65, 9.6], [8.35, 9.6, 23.65, 2.4]]) decos.push({ kind: "bunting", x, y, x2, y2 });
-  for (let x = 9; x <= 22; x += 1) if (x !== 13 && x !== 19) decos.push({ kind: "hedge", x: x + 0.5, y: 0.45 });
+  for (let x = 9; x <= 22; x += 1) if (x !== 13 && x !== 19 && x !== 10 && x !== 22) decos.push({ kind: "hedge", x: x + 0.5, y: 0.45 });
+  decos.push({ kind: "citysign", x: 20.35, y: 11.3 }, { kind: "stands", x: 23.05, y: 22.2 });
+  decos.push({ kind: "tramshelter", x: 6.2, y: 12.42 }, { kind: "tramstop", x: 34.95, y: 12.86 });
   for (const [x, y] of [[5, 13.5], [18, 13.5], [22, 16.5], [8, 16.5], [25.5, 8], [28.5, 6], [25.5, 25], [28.5, 24], [35.5, 22], [32, 26.5], [38, 12], [30, 12]]) poi("street_spot", x, y);
+  for (const [x, y] of [[13.95, 16.12], [14.55, 16.12], [9.2, 13.88], [9.8, 13.88], [38.95, 16.12], [39.55, 16.12]]) decos.push({ kind: "bollard", x, y });
+  decos.push({ kind: "totem", x: 8.5, y: 18.35 }, { kind: "netpost", x: COURT.x1 - 0.06, y: COURT.y0 + 0.1 }, { kind: "netpost", x: COURT.x1 - 0.06, y: COURT.y1 - 0.1 });
+  poi("street_spot", 5.7, 12.78, 2);
+  poi("street_spot", 34.3, 13.2, 2);
+  poi("street_spot", 11.5, 18.5, 4);
+  for (const [x, y] of [[10.6, 0.6], [22.5, 0.6], [30.4, 0.6], [0.7, 23], [35.5, 29.6]]) poi("street_spot", x, y, x < 5 ? 4 : x > 35 ? 4 : 6);
   const walk = new Uint8Array(W2 * H2);
   const cost = new Float32Array(W2 * H2);
   const treeCells = /* @__PURE__ */ new Set();
@@ -39986,7 +40007,22 @@ function wrongTrait(t, r) {
 var OPS = ["files", "sabotage", "parcel", "frame", "wire", "shadow", "radio", "light", "line", "friend", "snatch", "deal", "badge", "hit", "blaze", "wheels"];
 var PAY = { files: 120, light: 110, friend: 120, sabotage: 115, parcel: 95, frame: 105, radio: 110, shadow: 110, wire: 105, line: 100, snatch: 150, deal: 145, badge: 145, hit: 145, blaze: 145, wheels: 125, leave: 0 };
 var GOAL_OPS = { quick: 1, standard: 2 };
-var LIE_LOW = { quick: 72, standard: 34 };
+var LIE_LOW = { quick: 38, standard: 34 };
+var GETAWAY = {
+  walk: 12,
+  call: 0.2,
+  cop: 5.5,
+  calm: 25,
+  beat: 0.7,
+  stand: 9e3,
+  /** this near a way out one counts as leaving, and from this far the officer comes without being asked */
+  zone: 4.5,
+  rush: 20,
+  /** the same officer has fewer people to keep an eye on: how much of all this is left with one, two, or more infiltrators */
+  few: [0.55, 0.8, 1],
+  /** and everything people remember is about the same person: this many citizens at least have to fit it all */
+  fits: [4, 3, 2]
+};
 var CONTRABAND = {
   card: "archive access card",
   files: "stolen files",
@@ -41116,6 +41152,9 @@ var TAXI = 1;
 var POLICE = 9;
 var AMBULANCE = 10;
 var FIRETRUCK = 11;
+var TRAM = { kind: 12, route: "W", len: 4.7, wid: 0.98, speed: 2.3, dwell: 6, every: 42, first: 9, wire: 3.05, stops: [33.3, 6.2] };
+var lenOf = (kind) => kind === TRAM.kind ? TRAM.len : CAR.len;
+var widOf = (kind) => kind === TRAM.kind ? TRAM.wid : CAR.wid;
 var BLOCK = { west: { x: 1.5, y: 16.72, a: 0.3, from: { x: -13, y: 15.4 } }, south: { x: 25, y: 30.1, a: -Math.PI / 2 - 0.3, from: { x: 27.4, y: 45 } }, north: { x: 28.95, y: 1.6, a: Math.PI / 2 + 0.3, from: { x: 27.46, y: -13 } } };
 var BUS_LINE = { len: 4.4, wid: 1.2, lane: 15.38, speed: 3.6, dwell: 9, away: 17, seats: 10, stops: [{ x: 8, name: "Cafe stop" }, { x: 33.5, name: "Bus Stop" }], doorY: 16.45, reach: 1.5 };
 var TAXI_STAND = { x: 20.5, y: 16.45, wait: 14, again: 40 };
@@ -41128,7 +41167,6 @@ var MODEL = ["sedan", "taxi", "estate car", "hatchback", "beetle", "pickup", "va
 var FORK = 37 + OUT - 16.75;
 var KERB_X = 26.5;
 var MIX = [5, 4, 4, 4, 3, 3, 2.4, 1.2, 2];
-var LEN = (b) => b ? BUS_LINE.len : CAR.len;
 var ROAD = (x, y) => {
   const g2 = CITY.ground[Math.floor(y) * W2 + Math.floor(x)];
   return x < 0 || y < 0 || x >= W2 || y >= H2 || g2 === "road" || g2 === "cross";
@@ -41455,7 +41493,7 @@ var Transit = class {
   // ---------- cars ----------
   add(route, kind) {
     const p = along(TRACKS[route], 0);
-    if (this.cars.some((c2) => Math.hypot(c2.x - p.x, c2.y - p.y) < 3.2) || APPROACH[route] === "e" && this.bus.phase === "run" && this.bus.x < 5 - OUT) return null;
+    if (this.cars.some((c2) => Math.hypot(c2.x - p.x, c2.y - p.y) < (lenOf(c2.kind) + lenOf(kind)) / 2 + 1.45) || APPROACH[route] === "e" && this.bus.phase === "run" && this.bus.x < 5 - OUT) return null;
     const c = { id: this.nextId++, kind, route, s: 0, v: CAR.speed, x: p.x, y: p.y, a: p.a, brake: false, horn: 0, stuck: 0, seen: 0, shock: 0 };
     if (this.nextId > 900) this.nextId = 1;
     this.cars.push(c);
@@ -41470,7 +41508,17 @@ var Transit = class {
     }
     return 0;
   }
+  tramAt = 0;
   spawn(now) {
+    if (!this.tramAt) this.tramAt = now + TRAM.first * 1e3;
+    if (now > this.tramAt && !this.halts.length && !this.calls.length && !this.cars.some((c) => c.tram || c.call)) {
+      const c = this.add(TRAM.route, TRAM.kind);
+      if (c) {
+        c.tram = { k: 0, until: 0 };
+        c.v = TRAM.speed;
+        this.tramAt = now + TRAM.every * 1e3;
+      }
+    }
     if (this.first) {
       this.first = false;
       for (const [r, f2] of [["E", 0.3], ["W", 0.25], ["N", 0.3], ["W", 0.7]]) if (this.cars.length < this.want) {
@@ -41484,7 +41532,7 @@ var Transit = class {
         }
       }
     }
-    if (now < this.spawnAt || this.cars.length >= this.want + 5 || this.cars.filter((c) => !c.call && c.s > OUT * 0.9 && c.s < TRACKS[c.route].len - OUT).length >= this.want) return;
+    if (now < this.spawnAt || this.cars.length >= this.want + 5 || this.cars.filter((c) => !c.call && !c.tram && c.s > OUT * 0.9 && c.s < TRACKS[c.route].len - OUT).length >= this.want) return;
     this.spawnAt = now + 900 + this.sim.r() * 2600;
     const l = ["E", "E", "EN", "W", "W", "WN", "N", "N", "NE", "NW"];
     this.add(l[Math.floor(this.sim.r() * l.length)], this.model());
@@ -41509,7 +41557,7 @@ var Transit = class {
       }
       for (const c of this.cars) {
         if (c === self) continue;
-        if (this.inBox(p.x, p.y, c.x, c.y, c.a, CAR.len / 2 + 0.1, CAR.wid / 2 + 0.2) && d < best) {
+        if (this.inBox(p.x, p.y, c.x, c.y, c.a, lenOf(c.kind) / 2 + 0.1, widOf(c.kind) / 2 + 0.2) && d < best) {
           best = Math.max(0, d - 0.35);
           person = false;
         }
@@ -41538,7 +41586,7 @@ var Transit = class {
     });
     const dj = app2 === "e" ? 25.1 - nose.x : app2 === "w" ? nose.x - 28.7 : nose.y - 16.7;
     if (dj >= -0.2 && dj < 6 && !who.in) {
-      const busy = [...this.cars.filter((c) => c !== who && this.inJunction(c.x, c.y, LEN(false), c.a)).map((c) => ({ r: c.route })), ...who !== this.bus && this.bus.phase === "run" && this.bus.x + BUS_LINE.len / 2 > 25 && this.bus.x - BUS_LINE.len / 2 < 28.8 ? [{ r: "E" }] : []];
+      const busy = [...this.cars.filter((c) => c !== who && this.inJunction(c.x, c.y, lenOf(c.kind), c.a)).map((c) => ({ r: c.route })), ...who !== this.bus && this.bus.phase === "run" && this.bus.x + BUS_LINE.len / 2 > 25 && this.bus.x - BUS_LINE.len / 2 < 28.8 ? [{ r: "E" }] : []];
       const clash = busy.some((b) => APPROACH[b.r] !== app2 && !(["E", "W"].includes(b.r) && ["E", "W"].includes(route)));
       if (clash && dj < best) best = Math.max(0, dj);
     }
@@ -41559,12 +41607,12 @@ var Transit = class {
       const ca = Math.cos(a), sa = Math.sin(a), lat = (px, py) => Math.abs(-(px - cx) * sa + (py - cy) * ca), u = (x - cx) * ca + (y - cy) * sa;
       return u > -hl && u < hl + 0.5 + v * 0.95 && lat(x, y) > hw + 0.14 && lat(x + ux * 0.6, y + uy * 0.6) < hw + 0.2;
     };
-    return this.cars.some((c) => near6(c.x, c.y, c.a, CAR.len / 2, CAR.wid / 2, c.v)) || this.bus.phase !== "away" && near6(this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2, this.bus.v);
+    return this.cars.some((c) => near6(c.x, c.y, c.a, lenOf(c.kind) / 2, widOf(c.kind) / 2, c.v)) || this.bus.phase !== "away" && near6(this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2, this.bus.v);
   }
   /** a car that stands still is something to walk around */
   parked() {
     const l = [];
-    for (const c of [...this.cars, ...this.patrol ? [{ ...this.patrol, v: 0 }] : [], ...this.kerb.map((k) => ({ ...k, a: Math.PI / 2, v: 0 }))]) if (c.v < 1) for (const k of [-0.62, 0, 0.62]) l.push({ x: c.x + Math.cos(c.a) * k, y: c.y + Math.sin(c.a) * k });
+    for (const c of [...this.cars, ...this.patrol ? [{ ...this.patrol, v: 0 }] : [], ...this.kerb.map((k) => ({ ...k, a: Math.PI / 2, v: 0 }))]) if (c.v < 1) for (const k of "kind" in c && c.kind === TRAM.kind ? [-2, -1.2, -0.4, 0.4, 1.2, 2] : [-0.62, 0, 0.62]) l.push({ x: c.x + Math.cos(c.a) * k, y: c.y + Math.sin(c.a) * k });
     return l;
   }
   /** may somebody step onto the road here now? With a direction, both lanes are looked at. */
@@ -41574,14 +41622,15 @@ var Transit = class {
   free(x, y, late) {
     for (const c of this.cars) {
       const dx = x - c.x, dy = y - c.y, u = dx * Math.cos(c.a) + dy * Math.sin(c.a), v = Math.abs(-dx * Math.sin(c.a) + dy * Math.cos(c.a));
-      if (v < 1 && u > -1.3 && u < (c.v < 0.4 ? 1.05 : 1.2 + c.v * (1.1 + late))) return false;
+      const x2 = (lenOf(c.kind) - CAR.len) / 2;
+      if (v < 1 && u > -1.3 - x2 && u < x2 + (c.v < 0.4 ? 1.05 : 1.2 + c.v * (1.1 + late))) return false;
     }
     if (this.bus.phase !== "away" && Math.abs(y - BUS_LINE.lane) < 1.1 && x > this.bus.x - 2.6 && x < this.bus.x + 2.5 + this.bus.v * (1.1 + late)) return false;
     return true;
   }
   /** is this spot inside a vehicle? */
   hits(x, y) {
-    return this.cars.some((c) => this.inBox(x, y, c.x, c.y, c.a, CAR.len / 2 + 0.08, CAR.wid / 2 + 0.08)) || this.bus.phase !== "away" && this.inBox(x, y, this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2);
+    return this.cars.some((c) => this.inBox(x, y, c.x, c.y, c.a, lenOf(c.kind) / 2 + 0.08, widOf(c.kind) / 2 + 0.08)) || this.bus.phase !== "away" && this.inBox(x, y, this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2, BUS_LINE.wid / 2);
   }
   /** the body of a vehicle against the bodies of people: thrown over if it was moving, pushed aside if it was not */
   strike(cx, cy, a, len, wid, v, how, hit) {
@@ -41598,7 +41647,7 @@ var Transit = class {
         continue;
       }
       const out = Math.abs(hl - u) < hw - Math.abs(w) && front ? { x: cx + ca * (hl + 0.02) - sa * w, y: cy + sa * (hl + 0.02) + ca * w } : { x: cx + ca * u - sa * Math.sign(w || 1) * (hw + 0.02), y: cy + sa * u + ca * Math.sign(w || 1) * (hw + 0.02) };
-      if (canStand(out.x, out.y, false, 0.12)) {
+      if (canStand(out.x, out.y, false, 0.16)) {
         e.x = out.x;
         e.y = out.y;
         if (e.pid && !e.autopilot) this.sim.shoved.add(e.pid);
@@ -41635,9 +41684,9 @@ var Transit = class {
     for (const p of this.sim.pets.all) if (ROAD(p.x, p.y)) this.onRoad.push({ x: p.x, y: p.y, pet: true });
     for (const v of this.sim.acts.loose) if (ROAD(v.x, v.y)) this.onRoad.push({ x: v.x, y: v.y, soon: true });
     for (const c of [...this.cars]) {
-      const T = TRACKS[c.route];
-      let { d, person } = this.ahead(c.route, c.s, CAR.len, CAR.wid, c, 5, !!c.own?.fast);
-      if (person) {
+      const T = TRACKS[c.route], len = lenOf(c.kind), wid = widOf(c.kind);
+      let { d, person } = this.ahead(c.route, c.s, len, wid, c, 5, !!c.own?.fast);
+      if (person && !c.tram) {
         if (!c.seen) c.seen = now + 300 + this.sim.r() * 280;
         if (now < c.seen && c.v > 1) {
           const b = this.ahead(c.route, c.s, CAR.len, CAR.wid, c, 5, true);
@@ -41649,11 +41698,11 @@ var Transit = class {
       if (c.jam && c.jam > 5 && this.inJunction(c.x, c.y, CAR.len, c.a) && !this.cars.some((o) => o !== c && (o.jam ?? 0) > c.jam)) c.squeeze = now + 2600;
       if ((c.squeeze ?? 0) > now && !person) d = Math.max(d, 0.7);
       if (now < c.shock) d = 0;
-      const siren = !!c.call, hurry = siren || (c.way ?? 0) > now || !!c.own?.fast;
-      if (!hurry) d = Math.min(d, this.line(c.route, c.s, CAR.len, c));
+      const siren = !!c.call, hurry = !c.tram && (siren || (c.way ?? 0) > now || !!c.own?.fast);
+      if (!hurry) d = Math.min(d, this.line(c.route, c.s, len, c));
       if (!siren) for (const h of this.halts) {
         const f2 = (h.x - c.x) * Math.cos(c.a) + (h.y - c.y) * Math.sin(c.a), w = Math.abs(-(h.x - c.x) * Math.sin(c.a) + (h.y - c.y) * Math.cos(c.a));
-        if (w < 1 && f2 > 0 && f2 < 6) d = Math.min(d, Math.max(0, f2 - CAR.len / 2 - 0.7));
+        if (w < 1 && f2 > 0 && f2 < 6) d = Math.min(d, Math.max(0, f2 - len / 2 - 0.7));
       }
       if (c.own) {
         const w = this.wheel(c, d, now);
@@ -41707,7 +41756,20 @@ var Transit = class {
           L.who?.out();
         }
       }
-      const v = this.drive(c.v, d, c.own ? c.own.fast ? 5.3 : 3.2 : siren ? c.call.done ? 3.6 : 5.4 : hurry ? 4.7 : CAR.speed * (this.sim.rain ? 0.85 : 1) * (this.sim.power ? 0.72 : 1), dt);
+      if (c.tram && c.tram.k < TRAM.stops.length) {
+        const q = c.tram, f2 = c.x - TRAM.stops[q.k];
+        if (q.until) {
+          d = 0;
+          if (now > q.until) {
+            q.until = 0;
+            q.k++;
+          }
+        } else {
+          d = Math.min(d, Math.max(0, f2));
+          if (f2 < 0.35) q.until = now + TRAM.dwell * 1e3;
+        }
+      }
+      const v = this.drive(c.v, d, c.tram ? TRAM.speed : c.own ? c.own.fast ? 5.3 : 3.2 : siren ? c.call.done ? 3.6 : 5.4 : hurry ? 4.7 : CAR.speed * (this.sim.rain ? 0.85 : 1) * (this.sim.power ? 0.72 : 1), dt);
       c.brake = v < c.v - 0.01 || v < 0.05;
       c.v = v;
       c.s += v * dt;
@@ -41721,7 +41783,7 @@ var Transit = class {
         c.x += (KERB_X - 27.46) * q;
         if (v > 0.4) c.a += Math.sin(Math.PI * c.lat) * 0.32;
       }
-      this.strike(c.x, c.y, c.a, CAR.len, CAR.wid, c.v, "car", () => {
+      this.strike(c.x, c.y, c.a, len, wid, c.tram ? 0 : c.v, "car", () => {
         c.shock = now + 2600;
         c.v *= 0.35;
         if (now > c.horn) {
@@ -41729,7 +41791,7 @@ var Transit = class {
           this.onHorn(c.x, c.y);
         }
       });
-      c.jam = !person && v < 0.08 && !c.own && this.inJunction(c.x, c.y, CAR.len, c.a) ? (c.jam ?? 0) + dt : 0;
+      c.jam = !person && v < 0.08 && !c.own && this.inJunction(c.x, c.y, len, c.a) ? (c.jam ?? 0) + dt : 0;
       if (person && v < 0.7) {
         c.stuck += dt;
         if (c.stuck > 1.6 && now > c.horn) {
@@ -42131,9 +42193,9 @@ var StreetLife = class {
 var dirOf2 = (dx, dy) => (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
 var ROUTE = [{ x: 16.5, y: 10.9 }, { x: 12, y: 12.3 }, { x: 12, y: 16.55 }, { x: 24, y: 16.55 }, { x: 24, y: 16.55 }, { x: 12, y: 16.55 }, { x: 12, y: 13.1 }, { x: 23.2, y: 13.1 }, { x: 22.4, y: 10.9 }, { x: 16.5, y: 10.9 }];
 var AT = ROUTE.reduce((l, p, i) => [...l, i ? l[i - 1] + Math.hypot(p.x - ROUTE[i - 1].x, p.y - ROUTE[i - 1].y) : 0], []);
-var LEN2 = AT[AT.length - 1];
+var LEN = AT[AT.length - 1];
 var along2 = (s) => {
-  s = Math.max(0, Math.min(LEN2, s));
+  s = Math.max(0, Math.min(LEN, s));
   let k = 1;
   while (k < ROUTE.length - 1 && AT[k] < s) k++;
   const p = ROUTE[k - 1], q = ROUTE[k], l = AT[k] - AT[k - 1] || 1, f2 = (s - AT[k - 1]) / l;
@@ -42265,7 +42327,7 @@ var Happenings = class {
     if (m) {
       const lead = [...m.who].filter(([, w]) => w.row === 0).map(([id]) => this.sim.byId.get(id)).filter(Boolean), p = along2(m.s);
       if (!lead.length || lead.some((e) => Math.hypot(e.x - p.x, e.y - p.y) < 1.1)) m.s += dt * 1.05;
-      if (now > m.until || m.s >= LEN2) this.endMarch();
+      if (now > m.until || m.s >= LEN) this.endMarch();
     }
     if (this.wet > 0.35) {
       for (const e of this.sim.ents) if (e.anim === A.run && !e.hidden && !e.removed && !e.down && this.outside(e) && this.sim.r() < dt * 0.075 * this.wet) this.sim.bodies.slipped(e);
@@ -44972,7 +45034,7 @@ function kit(S, id) {
   };
   return { r, pick, some, at, poi, opt, take, away, person, N: N5, mailbox, lockers, term, desk, store, cafe, base, drop, blind };
 }
-function makeOperation(S, id, lie) {
+function makeOperation(S, id, way = {}) {
   const K = kit(S, id);
   if (CAPERS.includes(id)) return makeCaper(S, id, K);
   const { r, pick, some, at, poi, opt, take, away, person, N: N5, mailbox, lockers, term, desk, store, cafe, base, drop, blind } = K;
@@ -45277,13 +45339,56 @@ function makeOperation(S, id, lie) {
       away(two[0], "You are clean now. Get some distance and be nobody again.", 7)
     ] };
   }
-  const roads = EXITS.filter((e) => !S.closedExits.has(e.id) || S.officer.block?.id === e.id), stop = BUS_LINE.stops[1];
-  const out = roads.map((e) => opt("road-" + e.id, `Walk out at the ${e.name}`, "Nobody checks, but it is far and the road is empty", () => S.closedExits.has(e.id) ? null : e, 5, A.wait, 0.3, (a) => S.leftTown(a, e.name)));
-  if (S.sim.transit.busOn) out.push(opt("bus", "Take the bus out of town", "Get on and stay on until it leaves the city", at({ x: stop.x, y: BUS_LINE.doorY }), 0, A.idle, 0, () => {
+  const { lie, routes = /* @__PURE__ */ new Set() } = way, stop = BUS_LINE.stops[1], till = r() < 0.5 ? store : cafe, news = poisOf("newsstand")[0];
+  const got = (route, text, secs, tell) => (a) => {
+    routes.add(route);
+    S.tellPlayer(a, text, "objective");
+    S.later(secs * 1e3, () => {
+      if (!a.ent.removed) tell(a);
+    });
+  };
+  const errands = () => {
+    const open = (o, route) => {
+      const w = o.where;
+      o.where = () => routes.has(route) ? null : w();
+      return o;
+    };
+    const l = [
+      open(opt("get-taxi", `Change money for a taxi at ${till === store ? "the till of the mini mart" : "the till of the cafe"}`, "Close to the taxi, but cashiers remember faces", at(till), 4, A.shop, 0.3, got("taxi", "You have the fare. Now call a taxi on the main street.", 7, (a) => S.hint(a, "Change for a taxi", `Somebody changed a big note at the ${place(till)} and asked about taxis.`, till))), "taxi"),
+      open(person("get-road", (n) => `Ask citizen #${N5(n)} for a quiet way out`, null, 3.4, got("road", "Now you know how to slip out at the end of a street. Pick one.", 9, (a) => S.hint(a, "Somebody asked the way out", "A citizen was asked how one gets out of town without meeting the police.", a.ent)), { noise: 0.15, hint: "Leaves from three places, but people talk" }), "road")
+    ];
+    if (S.sim.transit.busOn) l.unshift(open(opt("get-bus", "Buy a ticket out of town at the newsstand", "Quick, but right in front of a camera, and the bus keeps its own time", at(news), 2.6, A.shop, 0.3, got("bus", "You have a ticket. The bus leaves town from the stop on the main street.", 5, (a) => S.hint(a, "A ticket out of town", "The newsstand on the plaza has just sold a one-way ticket.", news))), "bus"));
+    return l;
+  };
+  const roads = EXITS.filter((e) => !S.closedExits.has(e.id) || S.officer.block?.id === e.id).map((e) => opt("road-" + e.id, `Walk out at the ${e.name}`, "It takes a moment, and somebody there may call the police", () => !routes.has("road") || S.closedExits.has(e.id) ? null : e, GETAWAY.walk, A.wait, 0.3, (a) => S.leftTown(a, e.name), { tick: (a, o) => {
+    if (S.closeBy(a.ent)) {
+      o.prog = 0;
+      S.caughtOut(a, e.name);
+      return;
+    }
+    const no = S.barred(a, "road", HEAT.hot);
+    if (no) {
+      o.prog = 0;
+      S.drop(a);
+      S.tellPlayer(a, no + ".", "watched");
+      return;
+    }
+    if (o.prog >= GETAWAY.call && S.sim.now - a.alarmAt > 2e4) {
+      a.alarmAt = S.sim.now;
+      S.hint(a, "Somebody is walking out of town", `At the ${e.name}, right now.`, e, 3);
+      S.rush(e);
+      S.tellPlayer(a, "Somebody has seen you and is calling the police. Hold on!", "watched");
+    }
+  } }));
+  const out = [...roads, opt("taxi", "Take a taxi", "Call it at the kerb and wait. The driver only takes people who look harmless", () => routes.has("taxi") ? { x: TAXI_STAND.x, y: TAXI_STAND.y } : null, 0, A.phone, 0, () => {
+  }, { act: (a) => S.taxi(a) })];
+  if (S.sim.transit.busOn) out.splice(3, 0, opt("bus", "Take the bus out of town", "Get on calmly and stay on until it leaves the city", () => routes.has("bus") ? { x: stop.x, y: BUS_LINE.doorY } : null, 0, A.idle, 0, () => {
   }, { act: (a) => S.sim.transit.board(a.ent) }));
-  out.push(opt("taxi", "Take a taxi", "Call it at the kerb and wait. One at a time, first come, first served", at({ x: 20.5, y: 16.45 }), 0, A.phone, 0, () => {
-  }, { act: (a) => S.taxi(a) }));
-  return { ...base, title: "Way Out", brief: "The job is done. Now get out of the city.", stages: [...lie ? [{ label: "Lie low until your way out is ready", tip: "They know that somebody just finished a job, and roughly what you look like. Do not run and do not freeze: be boring. New clothes help.", kind: "escape", options: [], from: lie.from, dist: 0, hold: lie.hold, prog: 0 }] : [], { label: "Leave the city", tip: "The detective knows somebody is about to leave, but not who, and not where. Every way out can be watched.", kind: "do", options: out }] };
+  return { ...base, title: "Way Out", brief: "The job is done. Now get out of the city.", stages: [
+    ...lie ? [{ label: "Lie low for a moment", tip: "They know that somebody just finished a job, and roughly what you look like. Do not run and do not freeze: be boring. New clothes help.", kind: "escape", options: [], from: lie.from, dist: 0, hold: lie.hold, prog: 0 }] : [],
+    ...routes.size ? [] : [{ label: "Arrange a way out", tip: "Three ways, three risks. Whatever you choose, the police hear a little about it.", kind: "do", options: errands() }],
+    { label: "Leave the city", tip: "Go calmly: nobody lets you out while you stand out or with an officer close by. If this way is watched, arrange another one.", kind: "do", loose: true, options: [...out, ...errands()] }
+  ] };
 }
 
 // server/officer.ts
@@ -45573,7 +45678,8 @@ var Officer = class {
           return;
         }
         if (this.walk(dt, OFFICER.walk)) {
-          this.pause = now + this.sim.rnd(1.2, 3.6) * 1e3;
+          this.pause = now + (this.atGate ? GETAWAY.stand : this.sim.rnd(1.2, 3.6) * 1e3);
+          this.atGate = false;
           if (this.sim.r() < 0.4) this.dir = Math.floor(this.sim.r() * 8);
         }
         return;
@@ -45661,10 +45767,25 @@ var Officer = class {
     }
   }
   /** the next corner: the usual beat, or somewhere around the place the detective asked for */
+  /** the ways out of the city, while somebody is about to leave: the officer keeps passing by, whatever the desk does (server/ops.ts) */
+  gates = [];
+  gateKeen = 1;
+  gate = -1;
+  atGate = false;
   nextBeat() {
     if (this.area) for (let k = 0; k < 20; k++) {
       const p = { x: this.area.x + this.sim.rnd(-5, 5), y: this.area.y + this.sim.rnd(-5, 5) };
       if (p.x > 0 && p.y > 0 && p.x < W2 && p.y < 32 && canStand(p.x, p.y) && !["road", "cross"].includes(CITY.ground[Math.floor(p.y) * W2 + Math.floor(p.x)])) return p;
+    }
+    if (this.gates.length && !this.area && this.sim.r() < GETAWAY.beat * this.gateKeen) {
+      let k = Math.floor(this.sim.r() * this.gates.length);
+      if (k === this.gate) k = (k + 1) % this.gates.length;
+      this.gate = k;
+      const g2 = this.gates[k], p = this.standable(g2.x + this.sim.rnd(-1.5, 1.5), g2.y + this.sim.rnd(-1, 1));
+      if (p) {
+        this.atGate = true;
+        return p;
+      }
     }
     const hot = this.sim.city.spots.filter((s) => this.sim.now - s.seen > 45e3 && this.dist(s.x, s.y) > 2.5);
     if (hot.length && this.sim.r() < 0.5) {
@@ -46934,6 +47055,10 @@ var Agent = class {
   tipAt = 0;
   tips = [];
   exit = "";
+  /** ways out of the city that have been arranged, what the police have heard about this person on the way out, and when somebody last raised the alarm */
+  routes = /* @__PURE__ */ new Set();
+  told = [];
+  alarmAt = -1e9;
   credit(text, pts) {
     this.credits.push({ text, pts });
   }
@@ -46942,6 +47067,8 @@ var PLAIN = { id: 0, skin: 2, hair: 1, hairStyle: 0, shirt: 11, pants: 3, hat: 0
 var an = (w) => (/^[aeiou]/.test(w) ? "an " : "a ") + w;
 var pad = (n) => String(n).padStart(2, "0");
 var STORY = {
+  leave0: "arranged a way out of the city",
+  leave1: "arranged a way out of the city",
   files0: "got hold of an archive access card",
   files1: "copied the city records",
   files3: "dropped the files off",
@@ -46997,6 +47124,7 @@ var STORY = {
   shadow1: "took a secret picture",
   shadow2: "sent the picture"
 };
+var GATES = [...EXITS.map((e) => ({ x: e.x, y: e.y })), { x: BUS_LINE.stops[1].x, y: BUS_LINE.doorY + 0.3 }, { x: TAXI_STAND.x, y: TAXI_STAND.y + 0.3 }];
 var GOOD_POSES = /* @__PURE__ */ new Set([A.sit, A.shop, A.talk, A.lift, A.dribble, A.shoot, A.guard, A.watch, A.wave, A.pet]);
 var near5 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 var OpsSystem = class {
@@ -47020,9 +47148,17 @@ var OpsSystem = class {
     this.officer.shut = () => [...this.closedExits].filter((e) => e !== this.officer.block?.id);
     sim.transit.onOut = (e) => {
       const a = this.agentOf(e.id);
-      if (a && this.mayLeave(a)) this.leftTown(a, "bus");
+      if (!a || !this.mayLeave(a)) return;
+      if (this.rideOut(a)) {
+        this.leftTown(a, "bus");
+        return;
+      }
+      this.tellPlayer(a, a.routes.has("bus") ? "They stopped the bus at the edge of town to look for somebody like you. Stay calm and stay on: the next round may be better." : "Without a ticket the bus only takes you around the block.", "watched");
     };
-    sim.transit.checked = (e) => !!this.agentOf(e.id) && this.blocked(e);
+    sim.transit.checked = (e) => {
+      const a = this.agentOf(e.id);
+      return !!a && (this.blocked(e) || this.mayLeave(a) && this.closeBy(e));
+    };
     this.gossipAt = 11e4 + sim.r() * 8e4;
   }
   sim;
@@ -47045,6 +47181,7 @@ var OpsSystem = class {
   idle = /* @__PURE__ */ new Map();
   botheredAt = /* @__PURE__ */ new Map();
   loiterAt = 0;
+  gateAt = 0;
   loiterer = null;
   asked = null;
   apb = null;
@@ -47325,7 +47462,7 @@ var OpsSystem = class {
     const a = this.agents.get(pid);
     if (!a || a.ent.removed) return null;
     const first = a.done > 0 && !a.credits.some((c) => c.text === "Ready to leave");
-    a.op = makeOperation(this, "leave", first && this.lieLow > 0 ? { from: { x: a.ent.x, y: a.ent.y }, hold: this.lieLow } : void 0);
+    a.op = makeOperation(this, "leave", { ...first && this.lieLow > 0 ? { lie: { from: { x: a.ent.x, y: a.ent.y }, hold: this.lieLow } } : {}, routes: a.routes });
     a.job = null;
     if (first) {
       a.credits.push({ text: "Ready to leave", pts: 0 });
@@ -47333,6 +47470,7 @@ var OpsSystem = class {
         if (a.ent.removed) return;
         const l = traitsOf(a.ent.app).filter((q) => q.kind !== "top").sort(() => this.r() - 0.5), t = this.fair([exactTop(a.ent.app), ...l]).slice(0, 2);
         while (t.length < 2) t.push(l.find((q) => !t.includes(q)));
+        a.told = t.map((q) => q.text);
         this.clue("exit", "Somebody is about to leave", `Word on the street: one of them has finished the job and is looking for a way out of the city. People describe ${t[0].text} and ${t[1].text}. Watch the bus, the taxis and the ends of the streets.`, -1, -1, 2, { traits: t.map((q) => q.text), ...this.clues.some((q) => q.kind === "exit" && !q.quiet && Date.now() - q.t < 4e4) ? { quiet: true } : {} });
       });
     }
@@ -47375,11 +47513,53 @@ var OpsSystem = class {
     for (const a of this.agents.values()) a.slips = this.slips0;
     this.officer.pace = (q ? 1.12 : 0.96) + 0.07 * k;
     this.officer.quick = Math.max(0.2, 1 - 0.2 * k - (q ? 0.4 : 0));
-    this.lieLow = LIE_LOW[len] + 10 * k;
+    this.lieLow = LIE_LOW[len] + 6 * k - ([14, 7][k] ?? 0);
   }
   /** the job is done and every way out is open */
   mayLeave(a) {
     return !!a && a.op.id === "leave" && a.op.at === a.op.stages.length - 1;
+  }
+  /** on this bus out of the city: with a ticket, and looking like everybody else */
+  rideOut(a) {
+    return !!a && this.mayLeave(a) && a.routes.has("bus") && !a.comp && a.heat < GETAWAY.calm;
+  }
+  closeBy(p) {
+    return this.police.some((o) => o.dist(p.x, p.y) < GETAWAY.cop && this.sim.sameRoom(p.x, p.y, o.x, o.y));
+  }
+  /** why nobody lets this person out of the city right now */
+  barred(a, how, limit = GETAWAY.calm) {
+    const e = a.ent, o = this.after(e);
+    if (o && o.dist(e.x, e.y) <= OFFICER.notice) return "Shake the officer off first";
+    if (this.closeBy(e)) return "Not with the officer this close";
+    return a.comp || a.heat >= limit ? how === "road" ? "Everybody is looking at you. Blend in first, then walk out" : how === "taxi" ? "The driver does not like the look of you. Blend in first" : "The bus driver would remember you. Blend in first" : null;
+  }
+  /** the desk hears that somebody is on the way out: where, and one more thing about them, as long as that does not point at one person */
+  hint(a, title, text, p, strength = 2) {
+    const crowd = this.sim.ents.filter((e) => !e.removed).map((e) => [...traitsOf(e.app), exactTop(e.app)].map((t2) => t2.text)), fits = (l) => crowd.filter((c) => l.every((q) => c.includes(q))).length, all = [...traitsOf(a.ent.app), exactTop(a.ent.app)].map((t2) => t2.text);
+    a.told = a.told.filter((t2) => all.includes(t2));
+    const fresh = all.filter((t2) => !a.told.includes(t2)).sort(() => this.r() - 0.5).find((t2) => fits([...a.told, t2]) >= (GETAWAY.fits[this.agents.size - 1] ?? 2)), t = fresh ?? a.told[Math.floor(this.r() * a.told.length)];
+    if (fresh) a.told.push(fresh);
+    this.clue("exit", title, t ? [text, `They remember one thing: ${t}.`].join(" ") : text, p.x, p.y, strength, t ? { traits: [t] } : {});
+  }
+  /** the officer turns up while somebody is walking out: now the desk has a number */
+  caughtOut(a, where) {
+    const e = a.ent, o = [...this.police].sort((p, q) => p.dist(e.x, e.y) - q.dist(e.x, e.y))[0];
+    this.drop(a);
+    a.op.marks++;
+    a.heat = Math.max(a.heat, 62);
+    this.tellPlayer(a, "The officer has seen you leaving! Get away from here!", "watched");
+    if (this.lesson) return;
+    this.clue("sighting", `#${pad(e.id)} tried to slip out of town`, `The officer saw Citizen #${pad(e.id)} about to walk out at the ${where} and is going after them.`, e.x, e.y, 3, { who: e.id });
+    if (!["arrest", "grab"].includes(o.mode)) {
+      o.readyAt = 0;
+      o.chase(e.id);
+    }
+  }
+  /** the officer is on patrol not far away and goes there without waiting for an order */
+  rush(p) {
+    const o = this.officer;
+    if (this.lesson || o.mode !== "patrol" || o.dist(p.x, p.y) > GETAWAY.rush * o.gateKeen || o.goto(p.x, p.y, 0, true)) return;
+    this.say("officer", `I am close to the ${ZONE_NAME[zoneAt(p.x, p.y)]}. On my way.`);
   }
   /** the officer was told to keep watch right next to a way out */
   blocked(p) {
@@ -47426,6 +47606,8 @@ var OpsSystem = class {
   taxi(a) {
     const t = this.sim.transit;
     if (t.taxiHere()) {
+      const no2 = this.barred(a, "taxi");
+      if (no2) return no2 + ".";
       t.takeTaxi();
       this.leftTown(a, "taxi");
       return null;
@@ -47435,7 +47617,7 @@ var OpsSystem = class {
     a.ent.anim = A.phone;
     a.ent.animUntil = this.sim.now + 2500;
     this.tellPlayer(a, "The taxi is on its way. Look like you are waiting for somebody.", "info");
-    this.later(4e3, () => this.clue("tip", "Taxi called", "The taxi company sent a car to the main street, next to the plaza. It could be anybody.", TAXI_STAND.x, TAXI_STAND.y, 1, { quiet: true }));
+    this.later(3e3, () => this.clue("exit", "Taxi called", "The taxi company sent a car to the main street, next to the plaza. Somebody will be waiting for it.", TAXI_STAND.x, TAXI_STAND.y, 2));
     return null;
   }
   /** a place where something was simply done, without a progress bar */
@@ -47498,7 +47680,13 @@ var OpsSystem = class {
     }
     if (e.seat) this.sim.releaseSeat(e);
     if (e.activity) this.sim.acts.end(e);
-    if (a.op.id === "leave" && this.blocked(j.p)) return "Not with the officer standing right there. Try another way out.";
+    if (a.op.id === "leave" && !j.opt.id.startsWith("get-")) {
+      if (this.blocked(j.p)) return "Not with the officer standing right there. Try another way out.";
+      if (j.opt.id.startsWith("road-")) {
+        const no = this.barred(a, "road");
+        if (no) return no + ".";
+      }
+    }
     if (j.opt.act) return j.opt.act(a);
     this.begin(a, { opt: j.opt, op: j.op, stage: j.stage, x: e.x, y: e.y }, j.p);
     return null;
@@ -48376,7 +48564,7 @@ var OpsSystem = class {
     this.later(5200, () => {
       if (o.block?.id !== id) return;
       this.closedExits.add(e.id);
-      for (const a of this.agents.values()) if (!a.ent.removed && a.op.id === "leave") this.tellPlayer(a, `The police closed the ${e.name}. Find another way out, or wait.`, "watched");
+      for (const a of this.agents.values()) if (!a.ent.removed && a.op.id === "leave" && a.routes.has("road")) this.tellPlayer(a, `The police closed the ${e.name}. Find another way out, or wait.`, "watched");
     });
     this.later(5200 + OFFICER.blockMs * (this.hunt.boost < 1 ? BOOST.closed : 1), () => {
       if (o.block?.id !== id) return;
@@ -48456,6 +48644,8 @@ var OpsSystem = class {
       else if (a.ent.aboard) this.updateRider(a, dt, now, live);
       else if (!a.ent.hidden) this.updateAgent(a, dt, now, live);
     }
+    this.officer.gateKeen = GETAWAY.few[Math.min(this.agents.size, GETAWAY.few.length) - 1] ?? 1;
+    this.officer.gates = live && !this.lesson && [...this.agents.values()].some((a) => !a.ent.removed && a.op.id === "leave" && a.op.stages[a.op.at]?.kind === "do") ? GATES : [];
     this.t0 ||= now;
     if (live && now - this.t0 > this.gossipAt && now > this.lineAt) {
       this.lineAt = now + SCENE.line;
@@ -48558,6 +48748,21 @@ var OpsSystem = class {
       this.loiterAt = now + 22e3;
       return;
     }
+    if (o.gates.length && now >= this.gateAt) {
+      const wanted = [...this.agents.values()].filter((a) => !a.ent.removed && a.op.id === "leave" && a.told.length).map((a) => a.told), fit = (e) => {
+        const t = [...traitsOf(e.app), exactTop(e.app)].map((q) => q.text);
+        return wanted.some((w) => w.every((q) => t.includes(q)));
+      };
+      const m = this.sim.ents.filter((e) => !e.hidden && !e.removed && !e.onBike && o.sees(e) && GATES.some((g2) => near5(g2, e) < GETAWAY.zone) && this.sim.sameRoom(o.x, o.y, e.x, e.y) && now - (this.botheredAt.get(e.id) ?? -1e9) > 6e4 && fit(e));
+      if (m.length) {
+        const e = this.pick(m);
+        if (!o.approach(e.id)) {
+          this.gateAt = now + 16e3;
+          this.say("officer", `#${pad(e.id)} fits what we have on somebody leaving town. I am having a word.`);
+          return;
+        }
+      }
+    }
     const f2 = this.sim.rain ? void 0 : this.sim.ents.find((e) => e.anim === A.run && !e.brain?.act?.run && o.sees(e) && o.dist(e.x, e.y) < 5 && this.sim.sameRoom(o.x, o.y, e.x, e.y) && now - (this.botheredAt.get(e.id) ?? -1e9) > 6e4);
     if (f2 && this.r() < dt * 0.45 && !o.chase(f2.id)) {
       o.say(`What is the hurry? Having a word with #${pad(f2.id)}.`);
@@ -48573,6 +48778,10 @@ var OpsSystem = class {
     a.crowd = this.sim.ents.filter((o) => o !== e && !o.hidden && !o.removed && Math.hypot(o.x - e.x, o.y - e.y) < 3).length;
     const cop0 = this.after(e), after = !!cop0, chased = !!cop0 && cop0.dist(e.x, e.y) <= OFFICER.notice;
     if (!live || !a.op.t0) a.op.t0 = now;
+    if (live) {
+      a.heatSum += a.heat * dt;
+      a.heatN += dt;
+    }
     const dare = a.op.dare;
     if (dare && !dare.failed && !a.op.done && live && (dare.id === "quick" && now - a.op.t0 > 12e4 || dare.id === "walk" && e.anim === A.run && a.seen || dare.id === "clean" && a.comp || dare.id === "unseen" && a.job?.op && cam)) {
       dare.failed = true;
@@ -48580,7 +48789,7 @@ var OpsSystem = class {
     if (a.job) {
       const j = a.job, p = j.opt.where();
       if (!live || !e.job || !p || near5(p, e) > REACH + (j.opt.who ? 1 : 0.3)) {
-        if (j.opt.who) j.opt.prog = 0;
+        if (j.opt.who || j.opt.id.startsWith("road-")) j.opt.prog = 0;
         this.stop(a);
       } else {
         e.anim = j.opt.anim;
@@ -48772,7 +48981,7 @@ var OpsSystem = class {
     }
     if (s && this.mayLeave(a)) {
       const t = this.sim.transit, b = t.eta(1), c = t.taxi();
-      s.detail = c ? t.taxiHere() ? "The taxi is waiting on the main street" : "The taxi is on its way" : !t.busOn ? void 0 : b <= 0 ? "The bus is at the stop right now" : `Next bus in about ${Math.max(5, Math.round(b / 5) * 5)} s`;
+      s.detail = a.job ? "Keep still. Nobody may look twice" : a.comp || a.heat >= GETAWAY.calm ? "You stand out too much to get past anybody. Blend in first" : c ? t.taxiHere() ? "The taxi is waiting on the main street" : "The taxi is on its way" : !t.busOn ? void 0 : b <= 0 ? "The bus is at the stop right now" : `Next bus in about ${Math.max(5, Math.round(b / 5) * 5)} s`;
     }
     if (s && !a.op.done && s.kind === "escape") {
       const far = near5(s.from, e) >= s.dist, cool = a.heat < HEAT.clear;
@@ -49114,7 +49323,7 @@ var Coach = class {
         return false;
       } },
       { id: "hand", title: "Finish it", text: "Hand the parcel over: there are two ways, choose one. Then get some distance and be nobody again.", ok: () => a().done > 0 },
-      { id: "out", title: "Get out", text: "The job alone does not win: you have to leave. On foot, by taxi or on the bus, all of them are marked. In a real match the detective will be waiting.", ok: () => false }
+      { id: "out", title: "Get out", text: "The job alone does not win: you have to leave. First arrange a way out, then go there and leave calmly: nobody lets you out while you stand out or with an officer close by. In a real match the detective will be waiting.", ok: () => false }
     ];
   }
   /** the officer walks up to the trainee, wherever they are */
@@ -49263,7 +49472,7 @@ var InfiltratorBot = class {
       yield* wait(s, () => until() || o.who === me.id);
     }
     const brave = r() > H4.care + 0.05;
-    let way = "", way2 = "";
+    let way = "", way2 = "", balked = 0;
     const wary = /* @__PURE__ */ new Set();
     yield* relax((3 + r() * 8) * H4.rest + this.late, () => false);
     let hidAt = 0;
@@ -49369,7 +49578,16 @@ var InfiltratorBot = class {
           yield;
           continue;
         }
-        const list = s.options, q2 = list.find((z) => z.id === way) ?? (way = (list.find((z) => z.id === "bus" && r() < 0.35) ?? list[Math.floor(r() * list.length)]).id, list.find((z) => z.id === way));
+        const doors = s.options.filter((z) => !z.id.startsWith("get-")), plans = s.options.filter((z) => z.id.startsWith("get-"));
+        if (doors.length && !a.job && (a.comp || a.heat > GETAWAY.calm - 6)) {
+          yield* relax(10 * H4.rest, () => a.heat < 16 && !a.comp || hunted());
+          continue;
+        }
+        if (doors.length && plans.length && balked > 2 && !a.job) {
+          balked = 0;
+          way = plans[Math.floor(r() * plans.length)].id;
+        }
+        const list = way.startsWith("get-") && plans.some((z) => z.id === way) ? plans : doors.length ? doors : plans, q2 = list.find((z) => z.id === way) ?? (way = (list.find((z) => z.id === "bus" && r() < 0.35) ?? list[Math.floor(r() * list.length)]).id, list.find((z) => z.id === way));
         if (dist2(q2) > 1.05) {
           yield* go(q2.x, q2.y, hunted);
           if (dist2(q2) > 1.1) {
@@ -49380,7 +49598,12 @@ var InfiltratorBot = class {
         }
         if (!a.job) {
           const no = ops.operate(p);
-          if (no?.includes("officer")) way = "";
+          if (no?.includes("officer")) {
+            balked++;
+            if (r() < 0.6) way = "";
+            yield* relax(6 * H4.rest, hunted);
+            continue;
+          }
         }
         yield* wait(1, hunted);
         continue;
@@ -49589,6 +49812,7 @@ var DetectiveBot = class {
   fly = null;
   camAt = 0;
   shut = 0;
+  watchAt = null;
   // clues that belong together make a case; somebody is as suspicious as their two strongest cases, plus what was found on them directly
   cases = [];
   direct = /* @__PURE__ */ new Map();
@@ -49734,13 +49958,24 @@ var DetectiveBot = class {
       if (c.title === "Echo on the police radio" && r() < D.read) {
         for (const [id, n] of this.around(c.x, c.y, 5.4, 22)) if (n >= 8) this.add(id, 1.3);
       }
-      if (["alarm", "camera", "tip", "sensor", "witness"].includes(c.kind) || c.kind === "disturbance" && r() < 0.3) {
-        if (r() < D.react && c.x > 0) this.todo = { x: c.x, y: c.y, t: now + D.delay };
+      if (["alarm", "camera", "tip", "sensor", "witness"].includes(c.kind) || c.kind === "exit" && c.x > 0 || c.kind === "disturbance" && r() < 0.3) {
+        if (r() < D.react && c.x > 0) this.todo = { x: c.x, y: c.y, t: now + (c.kind === "exit" && c.strength === 3 ? D.delay * 0.4 : D.delay) };
         for (const e of sim.ents) if (c.x > 0 && this.visible(e) && Math.hypot(e.x - c.x, e.y - c.y) < 7) this.add(e.id, D.near);
         if (c.x > 0) {
           const cam = CAMERAS.map((q) => ({ id: q.id, d: Math.hypot(q.x - c.x, q.y - c.y) })).filter((q) => sim.camOnline(q.id)).sort((p, q) => p.d - q.d)[0];
           if (cam) this.hands.look?.(cam.id);
           if (!this.fly && r() < D.air * (this.ops.hunt.boost < 1 ? 0.8 : 0.5) && !sim.drone && !sim.air.launch(c.x, c.y)) this.fly = { x: c.x, y: c.y, until: now + 13e3, turn: r() * 6 };
+        }
+      }
+      if (c.kind === "exit" && c.x > 0) this.exits = Math.max(this.exits, now + 6e4);
+      if (c.kind === "exit" && r() < D.react) {
+        const g2 = c.title === "A ticket out of town" ? [33.5, 16.7] : c.title === "Change for a taxi" || c.title === "Taxi called" ? [20.5, 16.7] : c.title === "Somebody asked the way out" ? [[2, 16.5], [25.5, 29.5], [28.5, 2.5]][Math.floor(r() * 3)] : null;
+        if (g2) this.watchAt = { x: g2[0], y: g2[1], t: now + D.delay, until: now + 45e3 };
+      }
+      if (c.kind === "exit" && c.x > 0 && c.traits && r() < D.read) {
+        for (const e of sim.ents) if (this.visible(e) && Math.hypot(e.x - c.x, e.y - c.y) < 6.5) {
+          const t = [...traitsOf(e.app), exactTop(e.app)].map((q) => q.text);
+          if (c.traits.every((q) => t.includes(q))) this.add(e.id, c.strength === 3 ? 3 : 1.4);
         }
       }
       if (c.traits && r() < D.read) for (const e of sim.ents) {
@@ -49783,12 +50018,16 @@ var DetectiveBot = class {
     }
     const best = sim.ents.filter((e) => !e.removed && !this.cleared.has(e.id)).map((e) => [e.id, this.suspicion(e.id)]).sort((p, q) => q[1] - p[1]), free2 = this.hands.warrant() === null;
     this.hunt(now, best);
-    if (this.hands.left() > 0 && free2 && best[0]?.[1] >= D.sign + (this.ops.long ? 0.7 : 0) - (now < this.exits || this.hands.clock() < 80 ? 0.9 : 0) && this.visible(sim.byId.get(best[0][0])) && !this.hands.arrest(best[0][0])) return;
+    if (this.hands.left() > 0 && free2 && best[0]?.[1] >= D.sign + (this.ops.long && now >= this.exits ? 0.7 : 0) - (now < this.exits || this.hands.clock() < 80 ? 0.9 : 0) && this.visible(sim.byId.get(best[0][0])) && !this.hands.arrest(best[0][0])) return;
     if (free2 && (o.mode === "patrol" || o.mode === "hold" || o.mode === "guard" && this.todo)) {
       if (this.todo && now >= this.todo.t) {
         const q = this.todo;
         this.todo = null;
         if (!(ops.has("cordon") && !ops.has("prints") && r() < this.keen * 0.75 && !ops.order({ cmd: "sweep", x: q.x, y: q.y }))) ops.order({ cmd: "goto", x: q.x, y: q.y });
+      } else if (this.watchAt && now >= this.watchAt.t) {
+        const q = this.watchAt;
+        this.watchAt = null;
+        if (now < q.until) ops.order({ cmd: "guard", x: q.x, y: q.y });
       } else if (now < this.exits && r() < D.guard) {
         const q = [[33.5, 16.6], [20.5, 16.6], [2, 16.5], [25.5, 29.5], [28.5, 2.5]][Math.floor(r() * 5)];
         ops.order({ cmd: "guard", x: q[0], y: q[1] });
@@ -50287,7 +50526,7 @@ var Room = class {
   opCompleted(pid) {
     const sim = this.sim, tell = (text) => this.players.get(pid)?.socket?.emit("notice", { text, kind: "objective" }), g2 = this.goal(pid);
     if (g2.have >= g2.need) {
-      tell("That is all they asked for. Now get out of the city: the exits are marked.");
+      tell("That is all they asked for. Now lie low, arrange a way out and leave.");
       sim.later(1500, () => {
         if (this.sim === sim && this.state === "match" && !this.caught.has(pid)) this.ops.leave(pid);
       });
@@ -50479,7 +50718,7 @@ var Room = class {
     const e = this.entityOf(pid);
     if (!e?.aboard || e.removed) return null;
     const b = this.sim.transit.bus, now = this.sim.now, next = b.phase === "stop" ? b.stop : Math.min(b.stop, BUS_LINE.stops.length), s = b.phase === "away" ? BUS_LINE.stops[0] : BUS_LINE.stops[next];
-    return { on: true, stop: s?.name ?? "", ringing: e.ringing, out: !!this.ops?.mayLeave(this.ops.agents.get(pid)), ...b.phase === "stop" ? { open: this.sim.transit.doorsOpen() } : {}, ...b.phase === "away" ? { away: Math.max(1, Math.ceil((b.until - now) / 1e3)) } : {} };
+    return { on: true, stop: s?.name ?? "", ringing: e.ringing, out: !!this.ops?.rideOut(this.ops.agents.get(pid)), ...b.phase === "stop" ? { open: this.sim.transit.doorsOpen() } : {}, ...b.phase === "away" ? { away: Math.max(1, Math.ceil((b.until - now) / 1e3)) } : {} };
   }
   handleMove(p, x, y) {
     if (this.state !== "match" || this.caught.has(p.id)) return;
@@ -50872,7 +51111,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "0.92";
+var VERSION = "0.96";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
