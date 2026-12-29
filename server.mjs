@@ -39357,23 +39357,6 @@ function rolesFor(n, people = n) {
 function accusationsFor(infiltrators) {
   return infiltrators + 2;
 }
-function randomLook(r) {
-  const top = r() < 0.12 ? 4 : Math.floor(r() * 6);
-  return {
-    skin: Math.floor(r() * 6),
-    hair: Math.floor(r() * 8),
-    hairStyle: Math.floor(r() * 8),
-    shirt: Math.floor(r() * 14),
-    pants: Math.floor(r() * 8),
-    hat: r() < 0.22 ? 1 + Math.floor(r() * 3) : 0,
-    bag: r() < 0.25,
-    body: Math.floor(r() * 5),
-    top,
-    bottom: top === 4 ? 2 : r() < 0.2 ? 1 : r() < 0.15 ? 2 : 0,
-    acc: r() < 0.5 ? 0 : 1 + Math.floor(r() * 5),
-    shoe: Math.floor(r() * 5)
-  };
-}
 var DRONE = {
   battery: 6e4,
   /** ms on the ground between two flights */
@@ -39415,13 +39398,127 @@ var VEH_SPEED_NPC = [3, 2.7, 2.4];
 var HOOPS = { dribble: [1.8, 3.4], shoot: 1.15, playerMaxHold: 6, makeChance: 0.45 };
 var FLAG = { umbrella: 1, made: 2, scooter: 4, skate: 8 };
 
+// shared/cast.ts
+var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
+var RESIDENTS = 40;
+var CAST = [
+  { id: "NPC_001", name: "Helena Duarte", age: 34, head: "bare", legs: "long", top: "orange", like: [1, 2, 1, 6, 7] },
+  { id: "NPC_002", name: "Ot\xE1vio Ferraz", age: 58, head: "bare", legs: "long", top: "yellow", like: [1, 7, 2, 9, 4] },
+  { id: "NPC_003", name: "Kwame Asante", age: 27, head: "bare", legs: "long", top: "orange", like: [5, 0, 3, 9, 5] },
+  { id: "NPC_004", name: "Rosa Quintela", age: 45, head: "bare", legs: "long", top: "red", like: [3, 0, 4, 5, 6] },
+  { id: "NPC_005", name: "Th\xE9o Lambert", age: 22, head: "bare", legs: "long", top: "teal", like: [0, 3, 5, 7, 6] },
+  { id: "NPC_006", name: "Ingrid Solberg", age: 38, head: "bare", legs: "long", top: "blue", like: [1, 3, 6, 7, 7] },
+  { id: "NPC_007", name: "Amara Diallo", age: 30, head: "bare", legs: "long", top: "purple", like: [4, 0, 7, 11, 2] },
+  { id: "NPC_008", name: "Baptiste Moreau", age: 41, head: "bare", legs: "long", top: "green", like: [2, 0, 0, 11, 1] },
+  { id: "NPC_009", name: "Dante Ricci", age: 29, head: "bare", legs: "long", top: "dark", like: [1, 0, 1, 11, 5] },
+  { id: "NPC_010", name: "Violeta Prado", age: 24, head: "bare", legs: "long", top: "dark", like: [0, 6, 2, 11, 7] },
+  { id: "NPC_011", name: "Armando Leal", age: 72, head: "bare", legs: "long", top: "white", like: [1, 4, 3, 10, 0] },
+  { id: "NPC_012", name: "Nilo Barroso", age: 49, head: "hat", hat: "a beanie", legs: "long", top: "blue", like: [2, 5, 4, 11, 0] },
+  { id: "NPC_013", name: "Samira Haddad", age: 28, head: "hat", hat: "a headscarf", legs: "long", top: "teal", like: [2, 0, 5, 7, 7] },
+  { id: "NPC_014", name: "Lucien Aubry", age: 50, head: "hat", hat: "a beret", legs: "long", top: "blue", like: [1, 2, 6, 7, 4] },
+  { id: "NPC_015", name: "Harpreet Gill", age: 44, head: "hat", hat: "a turban", legs: "long", top: "orange", like: [4, 0, 7, 9, 7] },
+  { id: "NPC_016", name: "Carmen Olivares", age: 52, head: "hat", hat: "a sun hat", legs: "long", top: "red", like: [2, 1, 0, 6, 7] },
+  { id: "NPC_017", name: "Marisol Reyes", age: 21, head: "bare", legs: "short", top: "yellow", like: [2, 1, 1, 1, 7] },
+  { id: "NPC_018", name: "Bento Cruz", age: 25, head: "bare", legs: "short", top: "red", like: [5, 0, 2, 6, 5] },
+  { id: "NPC_019", name: "Yumi Tanaka", age: 23, head: "bare", legs: "short", top: "pink", like: [0, 0, 3, 5, 2] },
+  { id: "NPC_020", name: "Flora Kerr", age: 31, head: "bare", legs: "short", top: "green", like: [0, 5, 4, 13, 4] },
+  { id: "NPC_021", name: "Caio Marinho", age: 22, head: "bare", legs: "short", top: "blue", like: [3, 3, 5, 7, 7] },
+  { id: "NPC_022", name: "Zuri Okafor", age: 25, head: "bare", legs: "short", top: "purple", like: [4, 0, 6, 4, 5] },
+  { id: "NPC_023", name: "Edgar Voss", age: 37, head: "bare", glasses: true, legs: "long", top: "dark", like: [1, 1, 7, 11, 7] },
+  { id: "NPC_024", name: "Beatriz Salles", age: 54, head: "bare", glasses: true, legs: "long", top: "white", like: [1, 4, 0, 10, 5] },
+  { id: "NPC_025", name: "Milton Rocha", age: 66, head: "bare", glasses: true, legs: "long", top: "blue", like: [5, 4, 1, 11, 4] },
+  { id: "NPC_026", name: "Priya Nair", age: 29, head: "bare", glasses: true, legs: "long", top: "teal", like: [3, 0, 2, 7, 0] },
+  { id: "NPC_027", name: "J\xFAlio Bastos", age: 33, head: "bare", glasses: true, legs: "long", top: "orange", like: [2, 0, 3, 6, 0] },
+  { id: "NPC_028", name: "Olga Petrova", age: 74, head: "bare", glasses: true, legs: "long", top: "pink", like: [0, 4, 4, 0, 2] },
+  { id: "NPC_029", name: "Viktor Hahn", age: 57, head: "hat", hat: "a felt hat", legs: "long", top: "dark", like: [1, 2, 5, 11, 5] },
+  { id: "NPC_030", name: "Malu Teixeira", age: 21, head: "hat", hat: "a cap", legs: "long", top: "dark", like: [4, 0, 6, 11, 2] },
+  { id: "NPC_031", name: "Sofia Bellini", age: 27, head: "bare", legs: "long", bag: "a handbag", top: "brown", like: [1, 1, 7, 5, 1] },
+  { id: "NPC_032", name: "Rafael Nunes", age: 24, head: "bare", legs: "long", bag: "a backpack", top: "yellow", like: [1, 2, 0, 9, 6] },
+  { id: "NPC_033", name: "Hiro Nakamura", age: 32, head: "bare", legs: "long", bag: "a shoulder bag", top: "blue", like: [1, 0, 1, 11, 7] },
+  { id: "NPC_034", name: "Nadine Mbaye", age: 43, head: "bare", legs: "long", bag: "a shoulder bag", top: "green", like: [5, 4, 2, 13, 5] },
+  { id: "NPC_035", name: "Henrique S\xE1", age: 46, head: "bare", glasses: true, legs: "long", bag: "a briefcase", top: "white", like: [1, 2, 3, 10, 0] },
+  { id: "NPC_036", name: "Lin Mei", age: 36, head: "bare", glasses: true, legs: "long", bag: "a handbag", top: "dark", like: [0, 0, 4, 11, 5] },
+  { id: "NPC_037", name: "Pedro Alencar", age: 28, head: "hat", hat: "a bicycle helmet", legs: "short", top: "blue", like: [2, 0, 5, 7, 5] },
+  { id: "NPC_038", name: "Tom\xE9 Carvalho", age: 63, head: "hat", hat: "a bucket hat", legs: "short", top: "green", like: [2, 4, 6, 13, 7] },
+  { id: "NPC_039", name: "Clarice Weiss", age: 23, head: "bare", glasses: true, legs: "short", top: "orange", like: [1, 1, 7, 9, 6] },
+  { id: "NPC_040", name: "Gil Fontoura", age: 64, head: "bare", glasses: true, legs: "short", top: "red", like: [2, 4, 0, 6, 6] },
+  // not residents: the patrol officer and the people behind the counters (shared/staff.ts)
+  { id: "c_policia", head: "hat", hat: "a police cap", glasses: true, legs: "long", top: "blue", like: [2, 0, 0, 3, 1] },
+  { id: "c_cafe", head: "bare", legs: "long", like: [2, 1, 0, 1, 0] },
+  { id: "c_tia", head: "bare", legs: "long", like: [1, 3, 1, 4, 1] },
+  { id: "c_jardim", head: "hat", hat: "a cap", legs: "short", like: [3, 0, 2, 7, 2] },
+  { id: "c_pipoca", head: "bare", legs: "short", like: [0, 2, 3, 0, 3] },
+  { id: "c_nerd", head: "bare", glasses: true, legs: "long", like: [2, 4, 4, 3, 4] }
+];
+var castOf = (id) => CAST.findIndex((c) => c.id === id);
+var OFFICER_CAST = castOf("c_policia");
+function lookFor(id, cast) {
+  const [skin, hair, hairStyle, shirt, pants] = CAST[cast].like, c = CAST[cast];
+  return { id, skin, hair, hairStyle, shirt, pants, hat: c.head === "hat" ? 1 : 0, bag: !!c.bag, acc: c.glasses ? 1 : 0, cast };
+}
+function dealCast(n, r, taken = []) {
+  const mix2 = (a) => {
+    const b = [...a];
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+  const kinds = /* @__PURE__ */ new Map();
+  for (let k = 0; k < RESIDENTS; k++) if (!taken.includes(k)) {
+    const q = kindOf(k);
+    kinds.set(q, [...kinds.get(q) ?? [], k]);
+  }
+  if (taken.length) {
+    const here = new Set(taken.map(kindOf)), free2 = mix2([...kinds.values()].flat()), l = [...free2.filter((k) => here.has(kindOf(k))), ...free2.filter((k) => !here.has(kindOf(k)))].slice(0, n);
+    return l.length < n ? [...l, ...dealCast(n - l.length, r)] : l;
+  }
+  if (n > RESIDENTS) return [...dealCast(RESIDENTS, r), ...dealCast(n - RESIDENTS, r)];
+  const groups = mix2([...kinds.values()].map(mix2)), out = [];
+  let g2 = Math.min(groups.length, Math.max(1, Math.floor(n / 2) - Math.floor(r() * 3)));
+  while (g2 < groups.length && groups.slice(0, g2).reduce((s, q) => s + q.length, 0) < n) g2++;
+  const used = groups.slice(0, g2);
+  for (const q of used) out.push(...q.slice(0, 2));
+  out.push(...mix2(used.flatMap((q) => q.slice(2))));
+  return mix2(out.slice(0, n));
+}
+function anotherCast(now, worn, r) {
+  const s = CAST[now].like[0], free2 = Array.from({ length: RESIDENTS }, (_, k) => k).filter((k) => k !== now), cost = (k) => worn.filter((w) => w === k).length * 10 + Math.abs(CAST[k].like[0] - s) * 1.5 + (worn.some((w) => w !== k && kindOf(w) === kindOf(k)) ? 0 : 2) + r() * 3;
+  return free2.map((k) => [cost(k), k]).sort((a, b) => a[0] - b[0])[0][1];
+}
+function toneOf(a) {
+  return CAST[a.cast ?? 0].top ?? SHIRT_TONE[a.shirt % SHIRT_TONE.length];
+}
+var HUES = { "warm-coloured top": ["red", "orange", "yellow", "pink", "brown"], "cool-coloured top": ["green", "teal", "blue", "purple"], "plain light or dark top": ["white", "dark"] };
+var hueOf = (t) => Object.keys(HUES).find((k) => HUES[k].includes(t));
+var exactTop = (a) => ({ kind: "top", text: `${toneOf(a)} top` });
+function traitsOf(a) {
+  const c = CAST[a.cast ?? 0], t = [];
+  t.push({ kind: "head", text: c.head === "hat" ? "wore something on their head" : "had nothing on their head" });
+  t.push({ kind: "top", text: hueOf(toneOf(a)) });
+  t.push({ kind: "legs", text: c.legs === "short" ? "shorts or a skirt" : "long trousers" });
+  t.push({ kind: "glasses", text: c.glasses ? "wore glasses" : "no glasses" });
+  if (c.bag) t.push({ kind: "bag", text: "carried a bag of their own" });
+  return t;
+}
+var kindOf = (k) => traitsOf({ cast: k }).map((t) => t.text).join("|");
+function wrongTrait(t, r) {
+  if (t.kind === "top") {
+    const o = Object.keys(HUES).filter((x) => x !== t.text);
+    return { kind: "top", text: o[Math.floor(r() * o.length)] };
+  }
+  const flip = { "wore something on their head": "had nothing on their head", "had nothing on their head": "wore something on their head", "shorts or a skirt": "long trousers", "long trousers": "shorts or a skirt", "wore glasses": "no glasses", "no glasses": "wore glasses" };
+  return { kind: t.kind, text: flip[t.text] ?? t.text };
+}
+
 // shared/staff.ts
 var STAFF = [
-  { job: "barista", x: 3.05, y: 2.06, dir: 2, cast: 9, skin: 2, hair: 1, apron: "#2f9e90", at: { x: 3.5, y: 3.4 } },
-  { job: "cashier", x: 37.42, y: 8.75, dir: 4, cast: 17, skin: 1, hair: 3, apron: "#ff8f4a", at: { x: 35.4, y: 8.6 } },
-  { job: "flowers", x: 12.15, y: 9.74, dir: 2, cast: 12, skin: 3, hair: 0, apron: "#4f9f5f", at: { x: 12, y: 11.4 }, solid: true },
-  { job: "icecream", x: 16.62, y: 25.74, dir: 2, cast: 21, skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 16.5, y: 27.4 }, solid: true },
-  { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: 20, skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } }
+  { job: "barista", x: 3.05, y: 2.06, dir: 2, cast: castOf("c_cafe"), skin: 2, hair: 1, apron: "#2f9e90", at: { x: 3.5, y: 3.4 } },
+  { job: "cashier", x: 37.42, y: 8.75, dir: 4, cast: castOf("c_tia"), skin: 1, hair: 3, apron: "#ff8f4a", at: { x: 35.4, y: 8.6 } },
+  { job: "flowers", x: 12.15, y: 9.74, dir: 2, cast: castOf("c_jardim"), skin: 3, hair: 0, apron: "#4f9f5f", at: { x: 12, y: 11.4 }, solid: true },
+  { job: "icecream", x: 16.62, y: 25.74, dir: 2, cast: castOf("c_pipoca"), skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 16.5, y: 27.4 }, solid: true },
+  { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: castOf("c_nerd"), skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } }
 ];
 
 // shared/hides.ts
@@ -39438,6 +39535,31 @@ var HIDES = [
 var HIDE = { breath: 6, recover: 0.75, max: 26e3, reach: 1.15, find: 2.1, again: 22e3 };
 var hideNear = (x, y) => HIDES.map((h) => ({ h, d: Math.hypot(h.x - x, h.y - y) })).filter((q) => q.d <= HIDE.reach).sort((p, q) => p.d - q.d)[0]?.h;
 
+// shared/details.ts
+var Q = Math.PI / 2;
+var DETAILS = [
+  { n: "armario", x: 24.5, y: 10.95, ry: Q, r: 0.2, half: 0.16, along: Q },
+  { n: "armario", x: 29.5, y: 8.7, ry: -Q, r: 0.2, half: 0.16, along: Q },
+  { n: "armario", x: 2.1, y: 17.5, r: 0.2, half: 0.16, along: 0 },
+  { n: "parquimetro", x: 25.87, y: 3.25, ry: -Q, r: 0.07 },
+  { n: "parquimetro", x: 25.87, y: 11.2, ry: -Q, r: 0.07 },
+  { n: "parquimetro", x: 25.87, y: 19.25, ry: -Q, r: 0.07 },
+  { n: "p_poste", x: 25.87, y: 0.75, r: 0.05 },
+  { n: "p_poste", x: 25.87, y: 26.35, r: 0.05 },
+  { n: "carregador", x: 25.84, y: 26.8, ry: -0.75, r: 0.13 },
+  { n: "recicla", x: 29.5, y: 29.35, ry: -Q, r: 0.19, half: 0.36, along: Q },
+  { n: "recicla", x: 24.5, y: 6.55, ry: Q, r: 0.19, half: 0.36, along: Q },
+  { n: "bicicletario", x: 24.45, y: 26.75, ry: Q, r: 0.3, half: 0.42, along: Q },
+  { n: "painel", x: 4.6, y: 12.68, r: 0.06 },
+  { n: "mural", x: 30.42, y: 11.2, r: 0.1, half: 0.5, along: 0 },
+  { n: "obra", x: 18.95, y: 12.42, r: 0.32, half: 0.62, along: 0 },
+  { n: "carrinho", x: 38.4, y: 10.5, ry: 0.5, r: 0.24 },
+  { n: "caixotes", x: 13.4, y: 10.55, ry: -0.2, r: 0.2, half: 0.2, along: 0 },
+  { n: "caixas", x: 29.45, y: 9.95, ry: 0.2, r: 0.22, half: 0.12, along: 0 },
+  { n: "cavalete", x: 35.3, y: 28.45, ry: Q, r: 0.17 },
+  { n: "bici_velha", x: 31.6, y: 18.76, ry: -Q, r: 0.13, half: 0.5, along: 0 }
+];
+
 // shared/solids.ts
 var W = 40;
 var H = 32;
@@ -39451,7 +39573,7 @@ var PARK_LAMPS = [[2.66, 18.66], [22.34, 18.66], [2.66, 24.5], [11.66, 24.5], [2
 function kerbLine(c) {
   const g2 = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? "grass" : shop(i, j) ? "shop" : c.ground[j * W + i], out = { bushes: [], lamps: PARK_LAMPS.map(([x, y]) => ({ x, y })), pebbles: [], kerbs: [] };
   const posts = c.decos.filter((d) => ["lamp", "campole", "tlight", "busstop", "bin", "hydrant", "statue", "tree", "bench", "gymsign", "courtgate", "mailbox", "citysign", "stands", "tramshelter", "tramstop", "totem", "bollard"].includes(d.kind));
-  const clear = (x, y, m) => !posts.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.kind === "bench" ? 0.5 : d.kind === "statue" ? 0.35 : d.kind === "courtgate" ? 1.1 : 0)) && !RACKS.some((r) => Math.abs(x - r.x) < 1.35 && y - r.y > -0.75 && y - r.y < 0.95) && !c.pois.some((p) => Math.hypot(p.x - x, p.y - y) < 0.42) && !c.blocks.some((b) => Math.abs(b.i + 0.5 - x) < 0.72 && Math.abs(b.j + 0.5 - y) < 0.72);
+  const clear = (x, y, m) => !posts.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.kind === "bench" ? 0.5 : d.kind === "statue" ? 0.35 : d.kind === "courtgate" ? 1.1 : 0)) && !DETAILS.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.half ?? 0) + 0.1) && !RACKS.some((r) => Math.abs(x - r.x) < 1.35 && y - r.y > -0.75 && y - r.y < 0.95) && !c.pois.some((p) => Math.hypot(p.x - x, p.y - y) < 0.42) && !c.blocks.some((b) => Math.abs(b.i + 0.5 - x) < 0.72 && Math.abs(b.j + 0.5 - y) < 0.72);
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     if (g2(i, j) !== "grass") continue;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -39509,6 +39631,7 @@ function buildSolids(c) {
       bar("rack", r.x - 0.25, y + 0.02, 0, 0.55, 0.22);
     }
   }
+  for (const d of DETAILS) bar("detail", d.x, d.y, d.along ?? 0, d.half ?? 0, d.r);
   for (const x of [11.7, 13.3]) dot("gate", x, 17.5, 0.15);
   dot("hide", 35.6, 21.5, 0.33);
   for (const q of HIDES) if (q.kind === "bush" || q.kind === "bin") dot("hide", q.px, q.py, q.kind === "bin" ? 0.46 : 0.42);
@@ -39933,74 +40056,6 @@ function closureBlocks(closed2, ox, oy, nx, ny) {
   if (!closed2) return false;
   const insideOrDoor = (x, y) => inStore(x, y) || y >= 10 && y < 11 && x >= 33 && x < 35;
   return !insideOrDoor(ox, oy) && insideOrDoor(nx, ny);
-}
-
-// shared/cast.ts
-var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
-var CAST = [
-  { id: "c_obra", w: 0.35, head: "hat", hat: "a hard hat", legs: "long", top: "orange" },
-  { id: "c_policia", w: 0, head: "hat", hat: "a police cap", glasses: true, legs: "long", top: "blue" },
-  // worn only by the patrol officer
-  { id: "c_menina", w: 1, head: "hat", hat: "a bucket hat", legs: "long" },
-  { id: "c_executivo", w: 1, head: "bare", glasses: true, legs: "long", bag: "a briefcase", top: "white" },
-  { id: "c_estudante", w: 1, head: "bare", glasses: true, legs: "short", bag: "a backpack" },
-  { id: "c_vovo", w: 1, head: "bare", glasses: true, legs: "short", bag: "a handbag" },
-  { id: "c_chef", w: 0.35, head: "hat", hat: "a chef hat", legs: "long", top: "white" },
-  { id: "c_skate", w: 1, head: "hat", hat: "a beanie", legs: "long" },
-  { id: "c_dj", w: 1, head: "hat", hat: "a cap", legs: "long" },
-  { id: "c_cafe", w: 1, head: "bare", legs: "long" },
-  { id: "c_ciclista", w: 1, head: "bare", legs: "long" },
-  { id: "c_gato", w: 1, head: "bare", legs: "short" },
-  { id: "c_jardim", w: 1, head: "hat", hat: "a cap", legs: "short" },
-  { id: "c_turista", w: 1, head: "hat", hat: "a brown hat", legs: "long", top: "brown" },
-  { id: "c_artista", w: 1, head: "bare", legs: "long", top: "dark" },
-  { id: "c_corredora", w: 1, head: "bare", legs: "short" },
-  { id: "c_boneco", w: 1, head: "bare", legs: "long" },
-  { id: "c_tia", w: 1, head: "bare", legs: "long" },
-  { id: "c_mochileiro", w: 1, head: "hat", hat: "a cap", legs: "short", bag: "a backpack" },
-  { id: "c_empresaria", w: 1, head: "bare", legs: "long", top: "dark" },
-  { id: "c_nerd", w: 1, head: "bare", glasses: true, legs: "long" },
-  { id: "c_pipoca", w: 1, head: "bare", legs: "short" },
-  { id: "c_dancarina", w: 1, head: "bare", glasses: true, legs: "long" },
-  { id: "c_pescador", w: 1, head: "bare", glasses: true, legs: "long" }
-];
-var OFFICER_CAST = 1;
-var TOTAL = CAST.reduce((s, c) => s + c.w, 0);
-function randomCast(r, not = -1) {
-  for (let t = 0; t < 8; t++) {
-    let x = r() * TOTAL;
-    for (let k = 0; k < CAST.length; k++) {
-      x -= CAST[k].w;
-      if (CAST[k].w > 0 && x <= 0) {
-        if (k !== not) return k;
-        break;
-      }
-    }
-  }
-  return not === 2 ? 3 : 2;
-}
-function toneOf(a) {
-  return CAST[a.cast ?? 0].top ?? SHIRT_TONE[a.shirt % SHIRT_TONE.length];
-}
-var HUES = { "warm-coloured top": ["red", "orange", "yellow", "pink", "brown"], "cool-coloured top": ["green", "teal", "blue", "purple"], "plain light or dark top": ["white", "dark"] };
-var hueOf = (t) => Object.keys(HUES).find((k) => HUES[k].includes(t));
-var exactTop = (a) => ({ kind: "top", text: `${toneOf(a)} top` });
-function traitsOf(a) {
-  const c = CAST[a.cast ?? 0], t = [];
-  t.push({ kind: "head", text: c.head === "hat" ? "wore something on their head" : "had nothing on their head" });
-  t.push({ kind: "top", text: hueOf(toneOf(a)) });
-  t.push({ kind: "legs", text: c.legs === "short" ? "shorts or a skirt" : "long trousers" });
-  t.push({ kind: "glasses", text: c.glasses ? "wore glasses" : "no glasses" });
-  if (c.bag) t.push({ kind: "bag", text: "carried a bag of their own" });
-  return t;
-}
-function wrongTrait(t, r) {
-  if (t.kind === "top") {
-    const o = Object.keys(HUES).filter((x) => x !== t.text);
-    return { kind: "top", text: o[Math.floor(r() * o.length)] };
-  }
-  const flip = { "wore something on their head": "had nothing on their head", "had nothing on their head": "wore something on their head", "shorts or a skirt": "long trousers", "long trousers": "shorts or a skirt", "wore glasses": "no glasses", "no glasses": "wore glasses" };
-  return { kind: t.kind, text: flip[t.text] ?? t.text };
 }
 
 // shared/ops.ts
@@ -42829,9 +42884,6 @@ var Sim = class {
   pick(a) {
     return a[Math.floor(this.r() * a.length)];
   }
-  randomAppearance(id) {
-    return { id, ...randomLook(this.r), cast: randomCast(this.r) };
-  }
   /** Create population. humanCount characters are owned by players (pids). Returns map pid->entity id */
   populate(pids, npcCount, poolCount = 3) {
     this.transit.parkCars();
@@ -42842,6 +42894,7 @@ var Sim = class {
       [ids[i], ids[j]] = [ids[j], ids[i]];
     }
     const owner = /* @__PURE__ */ new Map();
+    const walking = pids.length + npcCount, seen = dealCast(walking, this.r), here = [...seen, ...dealCast(poolCount, this.r, seen)];
     let k = 0, clerks = npcCount >= 12 ? 3 : 0;
     const make = (pid) => {
       const id = ids[k++];
@@ -42864,7 +42917,7 @@ var Sim = class {
         animUntil: 0,
         lastMoveAt: 0,
         actions: [],
-        app: this.randomAppearance(id),
+        app: lookFor(id, here[k - 1] ?? 0),
         activity: null,
         onBike: false,
         vehicle: 0,
@@ -42896,32 +42949,9 @@ var Sim = class {
       e.aboard = true;
     }
     this.ents.sort((a, b) => a.id - b.id);
-    this.mixLooks();
     for (const e of this.ents) if (e.brain && !e.hidden) this.startNext(e, true);
     if (npcCount >= 12) this.street.pairUp(3);
     return owner;
-  }
-  /** nobody is the only one of their kind: whoever a description would single out gets another look, player or not (so this tells nothing about who is who) */
-  mixLooks() {
-    const key = (a) => traitsOf(a).map((t) => t.text).join("|"), same = (a, not) => {
-      const k = key(a);
-      return this.ents.filter((o) => o !== not && !o.hidden && key(o.app) === k).length;
-    };
-    const worn = (c, not) => this.ents.filter((o) => o !== not && o.app.cast === c).length;
-    for (let pass = 0; pass < 5; pass++) for (const e of [...this.ents].sort(() => this.r() - 0.5)) {
-      if (same(e.app, e) >= 1) continue;
-      let best = null, bw = 99;
-      for (let t = 0; t < 60; t++) {
-        const a = this.randomAppearance(e.id), m = same(a, e);
-        if (m < 1 || m > 2) continue;
-        const w = worn(a.cast, e);
-        if (w < bw) {
-          bw = w;
-          best = a;
-        }
-      }
-      if (best) e.app = best;
-    }
   }
   newBrain(persona) {
     const bias = process.env.PERSONA_BIAS;
@@ -43868,10 +43898,10 @@ var Sim = class {
     }, 4500);
   }
   // ---------------- The city reacts (v0.62) ----------------
-  /** new clothes: same person, same citizen number, different look. Told to clients through `onLook`. */
+  /** new clothes and a wig: same person, same citizen number, the look of a resident who is not in town today. Told to clients through `onLook`. */
   changeOutfit(e) {
     const old = e.app;
-    e.app = { ...randomLook(this.r), id: e.id, skin: old.skin, cast: randomCast(this.r, old.cast) };
+    e.app = lookFor(e.id, anotherCast(old.cast ?? 0, this.ents.filter((o) => o !== e && !o.removed).map((o) => o.app.cast ?? 0), this.r));
     this.onLook(e, old);
   }
   onLook = () => {
@@ -43975,7 +44005,7 @@ var Sim = class {
   }
   /** what somebody looks like to everybody else */
   faceOf(e) {
-    return e.badge ? { id: e.id, skin: e.app.skin, hair: 0, hairStyle: 0, shirt: 3, pants: 1, hat: 0, bag: false, cast: OFFICER_CAST } : e.app;
+    return e.badge ? { ...lookFor(e.id, OFFICER_CAST), skin: e.app.skin } : e.app;
   }
   onSound = () => {
   };
@@ -47063,7 +47093,7 @@ var Agent = class {
     this.credits.push({ text, pts });
   }
 };
-var PLAIN = { id: 0, skin: 2, hair: 1, hairStyle: 0, shirt: 11, pants: 3, hat: 0, bag: false, cast: 16 };
+var PLAIN = lookFor(0, castOf("NPC_009"));
 var an = (w) => (/^[aeiou]/.test(w) ? "an " : "a ") + w;
 var pad = (n) => String(n).padStart(2, "0");
 var STORY = {
@@ -51111,7 +51141,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "0.96";
+var VERSION = "0.97";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
