@@ -39296,7 +39296,7 @@ var PLAYER_SPEED = 2;
 var MAX_PLAYERS = 12;
 var MIN_PLAYERS = 2;
 function populationFor(walkers) {
-  return Math.min(30, Math.max(22, 18 + walkers));
+  return Math.min(32, Math.max(24, 20 + walkers));
 }
 var EVENT_KINDS = ["rain", "bus", "crowd", "closure", "blackout", "tournament", "march", "drill"];
 var PHASE_DURATIONS = {
@@ -39384,21 +39384,21 @@ var ACTIVITIES = {
   bike: { id: "bike", poi: "bike_rack", reach: 1.5, label: "Bike", icon: "bike", npcDur: [0, 0], perStation: 99, rainStops: false }
 };
 var ACTIVITY_ANIMS = [A.lift, A.dribble, A.shoot, A.guard, A.bike];
-var COURT = { x0: 13, y0: 20, x1: 21, y1: 24, rim: { x: 19.95, y: 21.5, h: 2.3 }, pole: { x: 20.55, y: 21.5 } };
-var COURT_FENCE = [[13, 20, 16.9, 20, false], [18.8, 20, 21, 20, false], [21, 20, 21, 24, true], [13, 24, 14.6, 24, false], [16.5, 24, 21, 24, false], [13, 20, 13, 20.95, false], [13, 23.05, 13, 24, false]];
-var GYM = { x0: 4, y0: 20, x1: 11, y1: 23 };
+var COURT = { x0: 13, y0: 25, x1: 21, y1: 29, rim: { x: 19.95, y: 26.5, h: 2.3 }, pole: { x: 20.55, y: 26.5 } };
+var COURT_FENCE = [[13, 25, 16.9, 25, false], [18.8, 25, 21, 25, false], [21, 25, 21, 29, true], [13, 29, 14.6, 29, false], [16.5, 29, 21, 29, false], [13, 25, 13, 25.95, false], [13, 28.05, 13, 29, false]];
+var GYM = { x0: 13, y0: 20, x1: 20, y1: 24 };
 var VEH_OF = { bike: 0, scooter: 1, skate: 2 };
 var RACKS = [
   { id: 0, kind: "bike", x: 18.5, y: 17.4, standX: 18.5, standY: 16.85, cap: 4, start: 3 },
   { id: 1, kind: "bike", x: 37.4, y: 12.4, standX: 37.4, standY: 11.85, cap: 4, start: 3 },
   { id: 2, kind: "scooter", x: 22.5, y: 17.4, standX: 22.5, standY: 16.85, cap: 3, start: 2 },
-  { id: 3, kind: "skate", x: 13.5, y: 26.5, standX: 13.5, standY: 25.9, cap: 3, start: 2 }
+  { id: 3, kind: "skate", x: 19.5, y: 30.95, standX: 19.5, standY: 30.35, cap: 3, start: 2 }
 ];
 var VEH_SPEED = [3.4, 3, 2.7];
 var VEH_SPEED_NPC = [3, 2.7, 2.4];
 var HOOPS = { dribble: [1.8, 3.4], shoot: 1.15, playerMaxHold: 6, makeChance: 0.45 };
 var FLAG = { umbrella: 1, made: 2, scooter: 4, skate: 8 };
-var FENCE_PILLARS = [[13, 20], [14.95, 20], [16.9, 20], [18.8, 20], [21, 20], [21, 22], [21, 24], [18.75, 24], [16.5, 24], [14.6, 24], [13, 24]];
+var FENCE_PILLARS = [[13, 25], [14.95, 25], [16.9, 25], [18.8, 25], [21, 25], [21, 27], [21, 29], [18.75, 29], [16.5, 29], [14.6, 29], [13, 29]];
 
 // shared/cast.ts
 var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
@@ -39445,7 +39445,7 @@ var CAST = [
   { id: "NPC_039", name: "Clarice Weiss", age: 23, head: "bare", glasses: true, legs: "short", top: "orange", like: [1, 1, 7, 9, 6] },
   { id: "NPC_040", name: "Gil Fontoura", age: 64, head: "bare", glasses: true, legs: "short", top: "red", like: [2, 4, 0, 6, 6] },
   // not residents: the patrol officer and the people behind the counters (shared/staff.ts)
-  { id: "c_policia", head: "hat", hat: "a police cap", glasses: true, legs: "long", top: "blue", like: [2, 0, 0, 3, 1] },
+  { id: "c_policia", head: "hat", hat: "a police cap", legs: "long", top: "blue", like: [2, 0, 0, 3, 1] },
   { id: "c_cafe", head: "bare", legs: "long", like: [2, 1, 0, 1, 0] },
   { id: "c_tia", head: "bare", legs: "long", like: [1, 3, 1, 4, 1] },
   { id: "c_jardim", head: "hat", hat: "a cap", legs: "short", like: [3, 0, 2, 7, 2] },
@@ -39525,7 +39525,7 @@ var STAFF = [
 
 // shared/hides.ts
 var HIDES = [
-  { id: 0, kind: "bush", x: 0.7, y: 23.2, px: 1.4, py: 22.95, name: "bush by the lake" },
+  { id: 0, kind: "bush", x: 0.7, y: 22.1, px: 1.4, py: 21.85, name: "bush by the lake" },
   { id: 1, kind: "bush", x: 12.7, y: 31, px: 12.7, py: 30.3, name: "bush at the south wall of the park" },
   { id: 2, kind: "bush", x: 1.3, y: 17.75, px: 0.75, py: 18.25, name: "bush by the cafe stop" },
   { id: 3, kind: "bush", x: 39.2, y: 3.2, px: 38.55, py: 3.7, name: "bush behind the store" },
@@ -39595,26 +39595,95 @@ var DETAILS = [
   { n: "relogio_rua", x: 12.7, y: 12.35, r: 0.17 },
   { n: "arco_flores", x: 22.55, y: 1, r: 0.11 },
   { n: "pe_arco", x: 24.45, y: 1, r: 0.11 },
+  // v1.00: the finger post of the square, the map of the town at the park gate, a luggage trolley at the tram stop
+  { n: "seta", x: 20.3, y: 12.45, r: 0.07 },
+  { n: "mapa_painel", x: 14.7, y: 18.8, ry: 0, r: 0.07, half: 0.48, along: 0 },
+  { n: "carrinho_mala", x: 9.75, y: 12.45, ry: 0.5, r: 0.22 },
+  // the park by the lake: posts of the bars, the carved board where the paths meet, hydrangeas between the path and the water
+  ...[13.8, 15.15, 16.5, 17.85, 19.2].flatMap((x) => [20.04, 20.66].map((y) => ({ n: "poste_barra", x, y, r: 0.055 }))),
+  { n: "eliptico", x: 13.75, y: 23.25, ry: 0.5, r: 0.26 },
+  { n: "eliptico", x: 14.85, y: 23.3, ry: 0.4, r: 0.26 },
+  { n: "bici_fixa", x: 17.2, y: 23.3, ry: -0.3, r: 0.24 },
+  { n: "bici_fixa", x: 18.25, y: 23.25, ry: -0.4, r: 0.24 },
+  { n: "placa_lago", x: 11.75, y: 24.35, ry: 0.5, r: 0.07, half: 0.4, along: -0.5 },
+  { n: "fontinha", x: 5.3, y: 31.68, r: 0.27 },
+  { n: "cesta_picnic", x: 8, y: 20.35, ry: 0.4, r: 0.13 },
+  { n: "horta", x: 5.2, y: 20.75, r: 0.38, half: 0.42, along: 0 },
+  // the gazebo on the islet (columns), the grotto, hydrangeas along the winding path
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => ({ n: "coluna", x: 3 + Math.cos((k + 0.5) * Math.PI / 4) * 1.2, y: 26 + Math.sin((k + 0.5) * Math.PI / 4) * 1.2, r: 0.1 })),
+  { n: "gruta", x: 6.52, y: 22.75, r: 0.5, half: 0.2, along: 0 },
+  { n: "hort_d", x: 8.35, y: 29.05, r: 0.24 },
+  { n: "hort_a", x: 9, y: 27, r: 0.24 },
+  { n: "hort_b", x: 8.45, y: 26.95, r: 0.22 },
+  { n: "hort_c", x: 3.2, y: 31.7, r: 0.24 },
+  { n: "hort_b", x: 6.4, y: 31.65, r: 0.24 },
+  { n: "hort_a", x: 7, y: 31.75, r: 0.22 },
+  { n: "hort_a", x: 12.4, y: 28.6, r: 0.24 },
+  { n: "hort_c", x: 12.45, y: 25.35, r: 0.24 },
+  { n: "hort_d", x: 11.1, y: 20.9, r: 0.24 },
+  { n: "hort_b", x: 11.35, y: 22.6, r: 0.24 },
+  { n: "hort_c", x: 8, y: 21.6, r: 0.22 },
+  { n: "hort_a", x: 1.35, y: 24.9, r: 0.2 },
+  { n: "hort_c", x: 3.9, y: 27.6, r: 0.18 },
+  { n: "hort_d", x: 13, y: 31.6, r: 0.24 },
+  { n: "hort_b", x: 18.1, y: 31.6, r: 0.24 },
+  // v1.06, the South Bank (drawn by client/src/three/southbank.ts and canal.ts): balustrade and railing of the canal, parapets of the footbridge, what stands on the quay
+  ...[33.66, 37.06].flatMap((y) => [[0.5, 0.45], [13.95, 10.95], [34.6, 5.4]].map(([x, half]) => ({ n: "s_grade", x, y, r: 0.12, half, along: 0 }))),
+  ...[1.08, 2.92].map((x) => ({ n: "s_ponte", x, y: 35.36, r: 0.07, half: 1.9, along: Q })),
+  ...[6.2, 10.2, 17.5, 33.2].map((x) => ({ n: "s_salgueiro", x, y: 37.72, r: 0.22 })),
+  ...[4.9, 14.7, 21.6, 38.4].map((x) => ({ n: "s_lampada", x, y: 37.5, r: 0.12 })),
+  ...[12, 13.4, 31.2].map((x) => ({ n: "s_livros", x, y: 37.86, r: 0.2, half: 0.42, along: 0 })),
+  ...[7.9, 15.9, 23.7, 29.9].map((x) => ({ n: "s_vaso", x, y: 37.6, r: 0.24 })),
+  ...[4.6, 7.4, 13.9, 16.4].map((x) => ({ n: "s_piquenique", x, y: 39.2, r: 0.5, half: 0.35, along: 0 })),
+  ...[3, 12, 21, 33].map((x) => ({ n: "s_poste", x, y: 39.6, r: 0.13 })),
+  { n: "s_carrossel", x: 12, y: 46.6, r: 1.95 },
+  { n: "s_bilheteria", x: 14.75, y: 47.6, r: 0.42 },
+  { n: "s_balanco", x: 3, y: 45.4, r: 0.24, half: 0.95, along: 0 },
+  { n: "s_escorregador", x: 6.2, y: 46.6, r: 0.34, half: 0.75, along: Q },
+  { n: "s_gangorra", x: 3, y: 48.3, r: 0.12, half: 0.85, along: 0 },
+  { n: "s_mola", x: 5.6, y: 49, r: 0.17 },
+  { n: "s_cerca", x: 1.8, y: 43.8, r: 0.06, half: 1.2, along: 0 },
+  { n: "s_cerca", x: 6.3, y: 43.8, r: 0.06, half: 1.1, along: 0 },
+  { n: "s_cerca", x: 7.45, y: 44.9, r: 0.06, half: 1.1, along: Q },
+  { n: "s_cerca", x: 7.45, y: 49, r: 0.06, half: 1, along: Q },
+  ...[45.1, 48].flatMap((y) => [18.2, 22.2].flatMap((x) => [{ n: "s_mesa", x, y, r: 0.24, half: 1.1, along: 0 }, ...[-1, 1].map((s) => ({ n: "s_banco", x, y: y + s * 0.56, r: 0.14, half: 1.1, along: 0 }))])),
+  ...[[16.6, 43.5], [24.6, 46.3], [16.3, 46.2], [24.55, 48.9], [20.3, 43.2]].map(([x, y]) => ({ n: "s_mastro", x, y, r: 0.05 })),
+  { n: "s_postais", x: 33.55, y: 44.55, r: 0.22 },
+  { n: "s_mesa_cafe", x: 38.2, y: 44.35, r: 0.3, half: 0.42, along: 0 },
+  { n: "s_cavalete", x: 35.4, y: 44.45, r: 0.18 },
+  // v1.04: the park gets what a park needs: the covered stand, a drinking fountain, bins of slats, the finger post, hoops for bicycles by the metro
+  { n: "arquibancada_coberta", x: 22.72, y: 27.2, r: 0.34, half: 1.1, along: Q },
+  { n: "portal_mureta", x: 14.12, y: 17.36, r: 0.15, half: 0.28, along: 0 },
+  { n: "direcoes", x: 12.86, y: 20.35, r: 0.12 },
+  { n: "bebedouro", x: 20.5, y: 22.5, r: 0.27 },
+  { n: "lixeira_ripas", x: 21.95, y: 25.3, r: 0.18 },
+  { n: "lixeira_ripas", x: 20.45, y: 20.6, r: 0.18 },
+  { n: "lixeira_ripas", x: 9, y: 28.4, r: 0.18 },
+  { n: "lixeira_ripas", x: 10.75, y: 19.75, r: 0.18 },
+  { n: "paraciclo", x: 7.4, y: 17.6, r: 0.05, half: 0.24, along: Q },
+  { n: "paraciclo", x: 7.85, y: 17.6, r: 0.05, half: 0.24, along: Q },
+  { n: "paraciclo", x: 8.3, y: 17.6, r: 0.05, half: 0.24, along: Q },
   { n: "cavalete", x: 35.3, y: 28.45, ry: Q, r: 0.17 },
   { n: "bici_velha", x: 31.6, y: 18.76, ry: -Q, r: 0.13, half: 0.5, along: 0 }
 ];
-var GARDEN_FENCE = [[24.98, 0.4, 24.98, 1.9], [24.98, 7.5, 24.98, 8.8], [0.3, 17.03, 4.9, 17.03], [23.98, 18.4, 23.98, 20.9], [23.98, 26.3, 23.98, 29.8], [29.02, 0.4, 29.02, 4.7], [29.02, 7.4, 29.02, 8.2], [29.02, 19, 29.02, 21.4]];
+var GARDEN_FENCE = [[24.98, 0.4, 24.98, 1.9], [24.98, 7.5, 24.98, 8.8], [0.3, 17.03, 4.9, 17.03], [23.98, 18.4, 23.98, 20.9], [23.98, 25.45, 23.98, 29.8], [5.5, 17.03, 6.95, 17.03], [14.55, 17.3, 16, 17.3], [19.95, 17.3, 21.3, 17.3], [29.02, 0.4, 29.02, 4.7], [29.02, 7.4, 29.02, 8.2], [29.02, 19, 29.02, 21.4]];
 
 // shared/solids.ts
 var W = 40;
-var H = 32;
+var H = 52;
+var H0 = 32;
 var hash = (a, b) => {
   const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
   return s - Math.floor(s);
 };
 var shop = (i, j) => i >= 1 && i <= 7 && j >= 1 && j <= 7 || i >= 30 && i <= 37 && j >= 3 && j <= 10 || i >= 30 && i <= 34 && j >= 19 && j <= 24;
 var KERB_LINE = { bushes: [], lamps: [], pebbles: [], kerbs: [] };
-var PARK_LAMPS = [[2.66, 18.66], [22.34, 18.66], [2.66, 24.5], [11.66, 24.5], [22.34, 24.5], [2.66, 30.34], [9.2, 30.34], [15.8, 30.34], [22.34, 30.34], [13.34, 18.3]];
+var PARK_LAMPS = [[2.66, 18.66], [22.34, 18.66], [2.55, 22.35], [11.66, 24.5], [22.34, 24.5], [4.2, 31.7], [9.9, 31.3], [18.4, 30.4], [23.6, 29.35], [13.34, 18.3]];
 function kerbLine(c) {
-  const g2 = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? "grass" : shop(i, j) ? "shop" : c.ground[j * W + i], out = { bushes: [], lamps: PARK_LAMPS.map(([x, y]) => ({ x, y })), pebbles: [], kerbs: [] };
+  const g2 = (i, j) => i < 0 || j < 0 || i >= W || j >= H0 ? "grass" : shop(i, j) ? "shop" : c.ground[j * W + i], out = { bushes: [], lamps: PARK_LAMPS.map(([x, y]) => ({ x, y })), pebbles: [], kerbs: [] };
   const posts = c.decos.filter((d) => ["lamp", "campole", "tlight", "busstop", "bin", "hydrant", "statue", "tree", "bench", "gymsign", "courtgate", "mailbox", "citysign", "stands", "tramshelter", "tramstop", "totem", "bollard"].includes(d.kind));
   const clear = (x, y, m) => !posts.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.kind === "bench" ? 0.5 : d.kind === "statue" ? 0.35 : d.kind === "courtgate" ? 1.1 : 0)) && !DETAILS.some((d) => Math.hypot(d.x - x, d.y - y) < m + (d.half ?? 0) + 0.1) && !RACKS.some((r) => Math.abs(x - r.x) < 1.35 && y - r.y > -0.75 && y - r.y < 0.95) && !c.pois.some((p) => Math.hypot(p.x - x, p.y - y) < 0.42) && !c.blocks.some((b) => Math.abs(b.i + 0.5 - x) < 0.72 && Math.abs(b.j + 0.5 - y) < 0.72);
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+  for (let j = 0; j < H0; j++) for (let i = 0; i < W; i++) {
     if (g2(i, j) !== "grass") continue;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nk = g2(i + dx, j + dy);
@@ -39679,7 +39748,7 @@ function buildSolids(c) {
     dot("fence", x1, y1, 0.14);
   }
   for (const d of DETAILS) bar("detail", d.x, d.y, d.along ?? 0, d.half ?? 0, d.r);
-  for (const x of [11.7, 13.3]) dot("gate", x, 17.5, 0.15);
+  for (const x of [11.46, 13.54]) dot("gate", x, 17.5, 0.2);
   dot("hide", 35.6, 21.5, 0.33);
   for (const q of HIDES) if (q.kind === "bush" || q.kind === "bin") dot("hide", q.px, q.py, q.kind === "bin" ? 0.46 : 0.42);
   for (const s of STAFF) if (s.solid) dot("staff", s.x, s.y, 0.17);
@@ -39710,7 +39779,7 @@ function solidAt(x, y, rad) {
 
 // shared/map.ts
 var W2 = 40;
-var H2 = 32;
+var H2 = 52;
 var ZONE_NAME = {
   plaza: "Central Plaza",
   cafe: "Cafe",
@@ -39720,7 +39789,8 @@ var ZONE_NAME = {
   park: "Park",
   residential: "Residential Block",
   street: "Street",
-  records: "Records Office"
+  records: "Records Office",
+  southbank: "South Bank"
 };
 var CAMERAS = [
   { id: 0, name: "CAM 01 \xB7 CENTRAL PLAZA", short: "Plaza", x: 16, y: 7, r: 9.5, zoom: 0.78, pole: { x: 24.55, y: 12.55 } },
@@ -39729,17 +39799,21 @@ var CAMERAS = [
   { id: 3, name: "CAM 04 \xB7 BUS STOP", short: "Bus Stop", x: 33, y: 16.5, r: 6.5, zoom: 1.05, pole: { x: 29.4, y: 18.6 } },
   { id: 4, name: "CAM 05 \xB7 STORE", short: "Store", x: 33.5, y: 8.5, r: 6.5, zoom: 1, pole: { x: 39.55, y: 13.1 } },
   // inside the City Records office: the only camera that looks behind the partition
-  { id: 5, name: "CAM 06 \xB7 RECORDS", short: "Records", x: 32.5, y: 21.9, r: 3.6, zoom: 1.35, pole: { x: 36.2, y: 24.6 } }
+  { id: 5, name: "CAM 06 \xB7 RECORDS", short: "Records", x: 32.5, y: 21.9, r: 3.6, zoom: 1.35, pole: { x: 36.2, y: 24.6 } },
+  // v1.06: across the canal
+  { id: 6, name: "CAM 07 \xB7 SOUTH BANK", short: "South Bank", x: 15.5, y: 45, r: 11, zoom: 0.72, pole: { x: 15.9, y: 42.7 } }
 ];
 var METRO = { x0: 9, y0: 17, x1: 11, y1: 19 };
+var BEER_TABLES = [{ x: 18.2, y: 45.1 }, { x: 22.2, y: 45.1 }, { x: 18.2, y: 48 }, { x: 22.2, y: 48 }];
+var STAND = { x: 22.55, y: 27.2 };
 var FOUNTAIN = { x: 16.5, y: 6.5 };
 var PERFORMER = { x: 16.5, y: 9.6 };
 var STORE_IN = { x0: 31, y0: 4, x1: 36, y1: 9 };
 var OFFICE = { x0: 30, y0: 19, x1: 34, y1: 24, front: { x: 33.5, y: 19.5 }, back: { x: 33.5, y: 24.5 }, archiveY: 22 };
 var inOffice = (x, y) => x >= OFFICE.x0 && x < OFFICE.x1 + 1 && y >= OFFICE.y0 && y < OFFICE.y1 + 1;
 var inArchive = (x, y) => inOffice(x, y) && y >= OFFICE.archiveY;
-var CABINETS = [{ x: 39.5, y: 11.5, standX: 39.4, standY: 12.45, cams: [4, 3, 5] }, { x: 1.5, y: 21.5, standX: 2.5, standY: 21.5, cams: [2, 0] }];
-var EXITS = [{ id: "west", x: 0.6, y: 16.5, name: "west end of the main street" }, { id: "south", x: 25.5, y: 31.2, name: "south end of the avenue" }, { id: "north", x: 28.5, y: 0.7, name: "north end of the avenue" }];
+var CABINETS = [{ x: 39.5, y: 11.5, standX: 39.4, standY: 12.45, cams: [4, 3, 5] }, { x: 1.5, y: 21.5, standX: 2.5, standY: 21.5, cams: [2, 0, 6] }];
+var EXITS = [{ id: "west", x: 0.6, y: 16.5, name: "west end of the main street" }, { id: "south", x: 25.5, y: 51.2, name: "south end of the avenue" }, { id: "north", x: 28.5, y: 0.7, name: "north end of the avenue" }];
 var STORE_DOORS = [{ i: 33, j: 10 }, { i: 34, j: 10 }];
 var idx = (i, j) => j * W2 + i;
 function faceDir(x, y, tx, ty) {
@@ -39805,8 +39879,18 @@ function buildCity() {
   fill(12, 17, 12, 18, "path");
   fill(12, 20, 12, 23, "path");
   fill(13, 24, 20, 24, "path");
-  fill(5, 24, 10, 28, "water");
-  fill(7, 24, 7, 28, "wood");
+  fill(3, 29, 11, 29, "grass");
+  fill(3, 19, 10, 19, "grass");
+  fill(3, 20, 3, 28, "grass");
+  fill(12, 23, 12, 23, "grass");
+  fill(0, 23, 6, 23, "water");
+  fill(6, 22, 6, 22, "water");
+  fill(0, 24, 6, 27, "water");
+  fill(0, 28, 5, 28, "water");
+  fill(2, 24, 3, 27, "grass");
+  fill(1, 25, 4, 26, "grass");
+  fill(5, 25, 6, 26, "wood");
+  poi("park_spot", 1.75, 25.2, 4);
   const cafeWall = "#f3a6a0";
   for (let i = 1; i <= 7; i++) {
     block(i, 1, 1.9, "wall", cafeWall, 100);
@@ -39892,38 +39976,43 @@ function buildCity() {
   poi("vending", 36.5, 16.4, 0);
   decos.push({ kind: "busstop", x: 8.9, y: 17.1 });
   for (const [x, y] of [[7.2, 16.5], [8.2, 16.45], [9, 16.55]]) poi("bus_wait", x, y, 6);
-  block(16, 26, 1, "cart", "#ffafcc");
-  poi("icecream", 16.5, 27.4, 0);
-  for (const [x, y, tx, ty] of [[13.5, 25.5, 13.5, 24.6], [19.5, 25.5, 19.5, 24.6], [4.4, 26.5, 3.5, 26.5], [20.3, 27.5, 21.5, 27.5]]) {
+  block(15, 30, 1, "cart", "#ffafcc");
+  poi("icecream", 15.5, 29.55, 2);
+  for (const [x, y, tx, ty] of [[6.2, 21.15, 6.2, 22], [8.2, 28.1, 7.2, 28.1], [8.25, 24.1, 7.2, 24.1]]) {
     const d = faceDir(x, y, tx, ty);
     decos.push({ kind: "bench", x, y, dir: d });
     poi("bench_park", x, y, d, true);
   }
-  for (const [x, y] of [[14.5, 28.2], [18.4, 28.2], [1.5, 18.5], [1.5, 24.5], [0.5, 30.5], [8.5, 30.5], [23.5, 19.5], [23.5, 25.5], [23.5, 30.5], [17.5, 30.5], [11.5, 21.5], [11.5, 26.5]]) {
-    decos.push({ kind: "tree", x, y, v: Math.floor(r() * 3) });
+  for (const [x, y] of [[4.7, 20.5], [2.4, 19.6], [1.5, 18.5], [0.6, 20.4], [10.9, 31.3], [7.2, 31.35], [23.5, 19.5], [23.4, 24.35], [23.5, 30.5], [21.3, 31.2], [11.5, 21.5], [11.5, 26.5]]) {
+    const v = Math.floor(r() * 3);
+    if (x < 21 || y < 30) decos.push({ kind: "tree", x, y, v });
   }
-  for (const [x, y] of [[12.4, 28.2], [19.6, 25.8], [15.5, 25.6], [11.5, 24.6]]) decos.push({ kind: "flowers", x, y });
+  for (const [x, y] of [[8.9, 31.3], [7.4, 20.45], [22.6, 24.2], [11.5, 25]]) decos.push({ kind: "flowers", x, y });
   const ring2 = [];
   for (let i = 3; i <= 21; i += 3) {
     ring2.push([i + 0.5, 19.5], [i + 0.5, 29.5]);
   }
   for (let j = 22; j <= 28; j += 3) {
-    ring2.push([3.5, j + 0.5], [21.5, j + 0.5]);
+    ring2.push(j < 24 ? [3.5, j + 0.5] : [10.6, j - 0.2], [21.5, j + 0.5]);
   }
   for (const [x, y] of ring2) poi("park_spot", x, y);
-  for (const [x, y] of [[15.5, 24.5], [19.5, 24.5], [12.5, 26], [11.6, 25.6], [6, 23.5]]) poi("park_spot", x, y);
+  for (const [x, y] of [[15.5, 24.5], [19.5, 24.5], [12.5, 26], [11.6, 25.6], [4.4, 22]]) poi("park_spot", x, y);
   fill(GYM.x0, GYM.y0, GYM.x1 - 1, GYM.y1 - 1, "rubber");
   fill(COURT.x0, COURT.y0, COURT.x1 - 1, COURT.y1 - 1, "court");
-  for (const i of [4, 6, 8]) block(i, 21, 0.9, "gymrack", "#3d405b");
-  for (const x of [5.5, 7.5, 9.5]) poi("gym_station", x, 21.35, 2);
-  decos.push({ kind: "gymsign", x: 10.5, y: 20.5 });
-  block(20, 21, 0.4, "hoop", "#e76f51", 0, true);
-  for (const [x, y] of [[17.6, 21.5], [16.1, 20.5], [16.1, 22.5], [14.7, 21.5]]) poi("hoop_spot", x, y, faceDir(x, y, COURT.rim.x, COURT.rim.y));
+  for (const i of [13, 15, 17]) block(i, 21, 0.9, "gymrack", "#3d405b");
+  for (const x of [14.5, 16.5, 18.5]) poi("gym_station", x, 21.35, 2);
+  block(20, 26, 0.4, "hoop", "#e76f51", 0, true);
+  for (const [x, y] of [[17.6, 26.5], [16.1, 25.6], [16.1, 27.5], [14.7, 26.5]]) poi("hoop_spot", x, y, faceDir(x, y, COURT.rim.x, COURT.rim.y));
   for (const r2 of RACKS) {
     decos.push({ kind: "bikerack", x: r2.x, y: r2.y, v: r2.id });
     poi("bike_rack", r2.standX, r2.standY, 2);
   }
   for (let j = METRO.y0; j < METRO.y1; j++) for (let i = METRO.x0; i < METRO.x1; i++) block(i, j, 1, "metro", "#d9ccb0");
+  fill(21, 30, 23, 31, "path");
+  fill(22, 29, 23, 29, "path");
+  for (let i = 21; i <= 23; i++) for (let j = 30; j <= 31; j++) block(i, j, 2.6, "wc", "#d8c9ac");
+  for (const y of [26.35, 27.2, 28.05]) poi("bench_park", STAND.x - 0.18, y, 4, true);
+  poi("park_spot", 23.2, 29.45, 2);
   const homes = [
     [37, 19, 39, 24, 5.4, "#caffbf"],
     [30, 28, 34, 31, 3.2, "#bdb2ff"],
@@ -39979,7 +40068,7 @@ function buildCity() {
   for (const y of [20.1, 28.4]) decos.push({ kind: "lamp", x: 29.16, y });
   for (const [v, x, y, dir] of [[0, 13.25, 13.84, 0], [0, 10.75, 16.16, 4], [1, 38.25, 13.84, 0], [1, 35.75, 16.16, 4], [2, 28.16, 4.75, 2], [2, 25.84, 7.25, 2], [3, 28.16, 21.75, 2], [3, 25.84, 24.25, 2]]) decos.push({ kind: "tlight", x, y, v, dir });
   for (const c of CAMERAS) decos.push({ kind: "campole", x: c.pole.x, y: c.pole.y, v: c.id });
-  for (const [j, v] of [[9, 1], [28, 3]]) decos.push({ kind: "car", x: 25.5, y: j + 1, v, dir: 2 });
+  for (const [j, v] of [[9, 1], [28, 3], [17, 6]]) decos.push({ kind: "car", x: 25.5, y: j + 1, v, dir: 2 });
   for (const [x, y] of [[22.1, 12.72], [2.2, 12.72], [29.3, 10.9], [16.4, 17.12], [35.75, 25.6], [21.4, 18.72]]) {
     decos.push({ kind: "bin", x, y });
     poi("bin", x, y + (y > 16 && y < 18 ? -0.5 : y > 18 && y < 20 ? 0.6 : 0.5), y > 16 && y < 18 ? 2 : 6);
@@ -39988,7 +40077,7 @@ function buildCity() {
   for (const [x, y, v] of [[8.3, 3.4, 0], [8.3, 5.8, 1], [29.4, 11.6, 2], [38.6, 11.6, 0], [3.6, 7.85, 1], [5.4, 7.85, 2]]) decos.push({ kind: "pot", x, y, v });
   decos.push({ kind: "mailbox", x: 23.2, y: 13.12 });
   for (const [x, y, v] of [[6.5, 17.95, 0], [16.9, 17.95, 0]]) decos.push({ kind: "statue", x, y, v });
-  decos.push({ kind: "courtgate", x: COURT.x0, y: 22 });
+  decos.push({ kind: "courtgate", x: COURT.x0, y: 27 });
   decos.push({ kind: "chalk", x: 8.45, y: 4.6 });
   decos.push({ kind: "shopfront", x: 37.2, y: 25, face: "l", len: 2.6, v: 1, label: "FLOWERS" });
   decos.push({ kind: "shopfront", x: 35, y: 28.3, face: "r", len: 3.2, v: 2, label: "LAUNDRY" });
@@ -40006,7 +40095,46 @@ function buildCity() {
   poi("street_spot", 5.7, 12.78, 2);
   poi("street_spot", 34.3, 13.2, 2);
   poi("street_spot", 11.5, 18.5, 4);
-  for (const [x, y] of [[10.6, 0.6], [22.5, 0.6], [30.4, 0.6], [0.7, 23], [35.5, 29.6]]) poi("street_spot", x, y, x < 5 ? 4 : x > 35 ? 4 : 6);
+  for (const [x, y] of [[10.6, 0.6], [22.5, 0.6], [30.4, 0.6], [0.7, 22], [35.5, 29.6]]) poi("street_spot", x, y, x < 5 ? 4 : x > 35 ? 4 : 6);
+  fill(0, 32, 24, 33, "side");
+  fill(29, 32, 39, 33, "side");
+  fill(0, 34, 24, 36, "water");
+  fill(29, 34, 39, 36, "water");
+  fill(1, 34, 2, 36, "wood");
+  fill(0, 37, 24, 38, "side");
+  fill(29, 37, 39, 38, "side");
+  fill(0, 40, 24, 42, "side");
+  fill(29, 40, 39, 42, "side");
+  fill(0, 43, 24, 50, "path");
+  fill(29, 43, 39, 44, "path");
+  fill(34, 45, 34, 50, "path");
+  fill(39, 45, 39, 50, "path");
+  fill(0, 51, 24, 51, "path");
+  fill(29, 51, 39, 51, "path");
+  fill(25, 32, 25, 51, "side");
+  fill(28, 32, 28, 51, "side");
+  fill(26, 32, 27, 51, "road");
+  for (let j = 45; j <= 48; j++) {
+    for (let i = 30; i <= 33; i++) block(i, j, 3, "wc", "#e2c79a");
+    for (let i = 35; i <= 38; i++) block(i, j, 3, "wc", "#cdd6c6");
+  }
+  for (let i = 19; i <= 21; i++) block(i, 50, 2.4, "wc", "#a96b3b");
+  for (const [x, y, tx, ty] of [[3.6, 37.72, 3.6, 36], [19.6, 37.72, 19.6, 36], [36.2, 37.72, 36.2, 36], [8.75, 46.6, 12, 46.6], [12, 50.1, 12, 46], [3.2, 50.6, 3.2, 47], [5.6, 50.6, 5.6, 47]]) {
+    const d = faceDir(x, y, tx, ty);
+    decos.push({ kind: "bench", x, y, dir: d });
+    poi("bench_park", x, y, d, true);
+  }
+  for (const t of BEER_TABLES) for (const s of [-1, 1]) for (const u of [-0.65, 0.65]) poi("bench_park", t.x + u, t.y + s * 0.56, s < 0 ? 2 : 6, true);
+  for (const [x, y] of [[9.6, 43.9], [14.6, 44.2], [7.7, 48.6], [14.9, 49.2], [16.2, 46.7], [20.2, 43.5], [24.1, 46.6], [30.2, 43.7], [34.5, 47.4], [10.2, 38.3], [16.2, 38.4], [31.4, 38.4], [5.4, 42.4], [22.4, 42.3], [37.4, 42.3], [4.2, 43.4], [20.3, 49.5]]) poi("park_spot", x, y);
+  poi("street_spot", 31.2, 44.35, 2);
+  poi("street_spot", 36.4, 44.35, 2);
+  for (const [x, y] of [[20.2, 46.55], [24.3, 44], [16.8, 49.9], [24.3, 49.6], [0.7, 44.4], [0.7, 49.6], [7.9, 50.8], [29.5, 49.6]]) decos.push({ kind: "tree", x, y, v: 0 });
+  for (const [x, y] of [[8.1, 43.3], [24.5, 43.1], [34.5, 43.1], [8.1, 49.6], [15.8, 48.2]]) decos.push({ kind: "lamp", x, y });
+  for (const y of [38.6, 46.4]) decos.push({ kind: "lamp", x: 29.16, y }, { kind: "lamp", x: 24.84, y: y + 2.2 });
+  for (const [x, y] of [[9, 42.6], [16.3, 43.4], [34.6, 44.6]]) {
+    decos.push({ kind: "bin", x, y });
+    poi("bin", x, y - 0.5, 2);
+  }
   const walk = new Uint8Array(W2 * H2);
   const cost = new Float32Array(W2 * H2);
   const treeCells = /* @__PURE__ */ new Set();
@@ -40074,6 +40202,7 @@ function zoneAt(x, y) {
   if (x >= 29 && x < 38 && y >= 16 && y < 19) return "busstop";
   if (x >= 0 && x < 25 && y >= 17 && y < 32) return "park";
   if (x >= 29 && x < 40 && y >= 19 && y < 32) return "residential";
+  if (y >= 32 && (x < 25 || x >= 29)) return "southbank";
   return "street";
 }
 function poisOf(kind) {
@@ -40279,7 +40408,7 @@ var Air = class {
     const d = this.drone;
     if (!d) return;
     d.tx = Math.max(1, Math.min(39, x));
-    d.ty = Math.max(1, Math.min(31, y));
+    d.ty = Math.max(1, Math.min(H2 - 1, y));
     if (Number.isFinite(yaw)) d.yaw = yaw;
   }
   /** home, with whatever is left in the battery */
@@ -41223,14 +41352,15 @@ var { east: E, west: Wl, north: N2 } = LANE;
 var ring = [[N2, -5.6], [27.75, -6.55], [28.35, -7.4], [28.72, -8.3], [28.82, -9.1], [28.7, -9.95], [28.3, -10.8], [27.75, -11.5], [N2, -12.4]].map(([x, y]) => ({ x, y }));
 var BUMPS = [{ x: 27, y: 8.45 }, { x: 27, y: 19.36 }, { x: 27, y: 26.72 }];
 var OUT = 12;
+var SOUTH = 57;
 var ROUTES = {
   E: [{ x: -5 - OUT, y: E }, { x: 45 + OUT, y: E }],
   EN: [{ x: -5 - OUT, y: E }, ...arc(25.7, E, N2, E, N2, 13.6), ...ring, { x: N2, y: -5 - OUT }],
   W: [{ x: 45 + OUT, y: Wl }, { x: -5 - OUT, y: Wl }],
   WN: [{ x: 45 + OUT, y: Wl }, ...arc(28.6, Wl, N2, Wl, N2, 13.2), ...ring, { x: N2, y: -5 - OUT }],
-  N: [{ x: N2, y: 37 + OUT }, ...ring, { x: N2, y: -5 - OUT }],
-  NE: [{ x: N2, y: 37 + OUT }, ...arc(N2, 16.6, N2, E, 28.7, E), { x: 45 + OUT, y: E }],
-  NW: [{ x: N2, y: 37 + OUT }, ...arc(N2, 16.2, N2, Wl, 25.4, Wl), { x: -5 - OUT, y: Wl }]
+  N: [{ x: N2, y: SOUTH + OUT }, ...ring, { x: N2, y: -5 - OUT }],
+  NE: [{ x: N2, y: SOUTH + OUT }, ...arc(N2, 16.6, N2, E, 28.7, E), { x: 45 + OUT, y: E }],
+  NW: [{ x: N2, y: SOUTH + OUT }, ...arc(N2, 16.2, N2, Wl, 25.4, Wl), { x: -5 - OUT, y: Wl }]
 };
 var track = (pts) => {
   const at = [0];
@@ -41267,10 +41397,11 @@ var FIRETRUCK = 11;
 var TRAM = { kind: 12, len: 4.7, wid: 0.98, speed: 2.3, dwell: 6, every: 42, first: 9, wire: 3.05, lines: { W: [33.3, 6.2], E: [8, 33.5] } };
 var VESPA = 13;
 var EV = 14;
+var PATROL = 15;
 var SLIM = { len: 1.05, wid: 0.44 };
 var lenOf = (kind) => kind === TRAM.kind ? TRAM.len : kind === VESPA ? SLIM.len : CAR.len;
 var widOf = (kind) => kind === TRAM.kind ? TRAM.wid : kind === VESPA ? SLIM.wid : CAR.wid;
-var BLOCK = { west: { x: 1.5, y: 16.8, a: 0.3, from: { x: -13, y: 15.4 } }, south: { x: 26.5, y: 30.6, a: -Math.PI / 2, from: { x: 27.4, y: 45 } }, north: { x: 28.95, y: 1.6, a: Math.PI / 2 + 0.3, from: { x: 27.46, y: -13 } } };
+var BLOCK = { west: { x: 1.5, y: 16.8, a: 0.3, from: { x: -13, y: 15.4 } }, south: { x: 26.5, y: 50.6, a: -Math.PI / 2, from: { x: 27.4, y: 65 } }, north: { x: 28.95, y: 1.6, a: Math.PI / 2 + 0.3, from: { x: 27.46, y: -13 } } };
 var BUS_LINE = { len: 4.4, wid: 1.2, lane: 15.46, speed: 3.6, dwell: 9, away: 17, seats: 10, stops: [{ x: 8, name: "Cafe stop" }, { x: 33.5, name: "Bus Stop" }], doorY: 16.45, reach: 1.5 };
 var TAXI_STAND = { x: 20.5, y: 16.45, wait: 14, again: 40 };
 var KERBS = [{ x: 18.6, y: 13.45, route: "W" }, { x: 33.2, y: 13.45, route: "W" }, { x: 6.2, y: 13.45, route: "W" }, { x: 15.4, y: 16.45, route: "E" }];
@@ -41279,7 +41410,7 @@ var SIGN = { brake: 1, left: 2, right: 4 };
 // server/transit.ts
 var PAINT = ["blue", "red", "green", "white", "purple", "orange", "dark blue", "pink", "light blue", "olive", "dark red", "grey"];
 var MODEL = ["sedan", "taxi", "estate car", "hatchback", "beetle", "pickup", "van", "sports car", "jeep"];
-var FORK = 37 + OUT - 16.75;
+var FORK = SOUTH + OUT - 16.75;
 var KERB_X = 25.5;
 var MIX = [5, 4, 4, 4, 3, 3, 2.4, 1.2, 2];
 var ROAD = (x, y) => {
@@ -41501,7 +41632,7 @@ var Transit = class {
     this.sim.releaseSeat(e);
     if (e.activity) this.sim.acts.end(e);
     if (e.onBike) this.sim.acts.leave(e);
-    const c = { id: k.id, kind: k.kind, route: "N", s: 37 + OUT - k.y, v: 0, x: k.x, y: k.y, a: -Math.PI / 2, brake: false, horn: 0, stuck: 0, seen: 0, shock: 0, lat: 1, own: { e, dir: "N", fast: false, ran: /* @__PURE__ */ new Set(), t0: this.sim.now } };
+    const c = { id: k.id, kind: k.kind, route: "N", s: SOUTH + OUT - k.y, v: 0, x: k.x, y: k.y, a: -Math.PI / 2, brake: false, horn: 0, stuck: 0, seen: 0, shock: 0, lat: 1, own: { e, dir: "N", fast: false, ran: /* @__PURE__ */ new Set(), t0: this.sim.now } };
     this.cars.push(c);
     e.hidden = true;
     e.car = c.id;
@@ -41626,6 +41757,7 @@ var Transit = class {
     const q = this.sim.r();
     if (q < 0.17) return VESPA;
     if (q < 0.27) return EV;
+    if (q < 0.31 && !this.cars.some((c) => c.kind === PATROL)) return PATROL;
     let x = this.sim.r() * MIX.reduce((s, w) => s + w, 0);
     for (let k = 0; k < MIX.length; k++) {
       x -= MIX[k];
@@ -41672,7 +41804,7 @@ var Transit = class {
     for (let d = 0.15; d < best; d += 0.45) {
       const p = along(T, nose + d), nx = -Math.sin(p.a), ny = Math.cos(p.a);
       for (const q2 of this.onRoad) {
-        if (blind && !q2.pet || q2.soon && (self ?? this.bus).stuck > 2.5) continue;
+        if (blind && (!q2.pet || blind === "all") || q2.soon && (self ?? this.bus).stuck > 2.5) continue;
         const dx = q2.x - p.x, dy = q2.y - p.y;
         if (Math.abs(dx * nx + dy * ny) < wid / 2 + 0.34 && Math.abs(dx * Math.cos(p.a) + dy * Math.sin(p.a)) < 0.45) {
           if (d < best) {
@@ -41694,7 +41826,7 @@ var Transit = class {
         best = Math.max(0, d - 0.35);
         person = false;
       }
-      if (self && this.bus.phase !== "away" && this.inBox(p.x, p.y, this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2 + 0.1, 0.4) && d < best) {
+      if (self && this.bus.phase !== "away" && this.inBox(p.x, p.y, this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2 + 0.1, 0.62) && d < best) {
         best = Math.max(0, d - 0.35);
         person = false;
       }
@@ -41879,7 +42011,7 @@ var Transit = class {
           person = b.person;
         }
       } else if (c.seen && now > c.seen + 400) c.seen = 0;
-      if (c.stuck > 5 && person) d = Math.max(d, 0.14);
+      if (c.stuck > 5 && person) d = Math.max(d, Math.min(0.14, this.ahead(c.route, c.s, len, wid, c, 5, "all").d));
       if (c.jam && c.jam > 5 && this.inJunction(c.x, c.y, CAR.len, c.a) && !this.cars.some((o) => o !== c && (o.jam ?? 0) > c.jam)) c.squeeze = now + 2600;
       if ((c.squeeze ?? 0) > now && !person && !this.cars.some((o) => o.tram && Math.abs(o.x - c.x) < TRAM.len / 2 + 2.6)) d = Math.max(d, Math.min(0.7, this.gap(c)));
       if (now < c.shock) d = 0;
@@ -42755,7 +42887,7 @@ var ActivitySystem = class {
       }
       const sx = COURT.rim.x - 0.3, sy = COURT.rim.y;
       const clear = (x, y) => {
-        for (let f2 = 0.1; f2 <= 1.001; f2 += 0.1) if (!canStand(sx + (x - sx) * f2, sy + (y - sy) * f2)) return false;
+        for (let f2 = 0.02; f2 <= 1.001; f2 += 0.02) if (!canStand(sx + (x - sx) * f2, sy + (y - sy) * f2)) return false;
         return true;
       };
       while (Math.hypot(tx - sx, ty - sy) > 1 && !clear(tx, ty)) {
@@ -43181,7 +43313,10 @@ var Sim = class {
     return this.pick(opts);
   }
   makeActivity(e, kind) {
-    const p = (k) => this.pick(poisOf(k));
+    const p = (k) => this.pick(poisOf(k)), out = (k) => {
+      const l = poisOf(k), s = this.r() < 0.3 ? l.filter((q) => q.y > 36) : [];
+      return this.pick(s.length ? s : l);
+    };
     const at = (poi, anim, dur, extra = {}) => ({ kind, poi, target: { x: poi.x, y: poi.y }, anim, dur, ...extra });
     const jitter = (poi, s = 0.35) => {
       for (let t = 0; t < 8; t++) {
@@ -43240,17 +43375,17 @@ var Sim = class {
       case "icecream":
         return this.useAct(kind, p("icecream"));
       case "wander": {
-        const poi = p(["plaza_spot", "street_spot", "park_spot", "plaza_spot"]);
+        const poi = out(["plaza_spot", "street_spot", "park_spot", "plaza_spot"]);
         const r = this.r();
         return { kind, poi, target: jitter(poi, 0.6), anim: r < 0.3 ? A.phone : r < 0.5 ? A.wait : A.idle, dur: this.rnd(1, 6) };
       }
       case "parkWalk": {
-        const poi = p("park_spot");
+        const poi = out(["park_spot"]);
         const run = e.brain.persona === "athlete" && this.r() < 0.6;
         return { run, kind, poi, target: jitter(poi, 0.3), anim: A.idle, dur: this.rnd(0.5, 3), chain: 2 + Math.floor(this.r() * 3) };
       }
       case "phoneSpot": {
-        const poi = p(["plaza_spot", "street_spot", "park_spot"]);
+        const poi = out(["plaza_spot", "street_spot", "park_spot"]);
         return { kind, poi, target: jitter(poi, 0.6), anim: A.phone, dur: this.rnd(6, 15) };
       }
       case "home": {
@@ -44719,7 +44854,7 @@ function bikeAcross() {
 }
 function infiltratorTasks(r, pickFollow) {
   const objKinds = ["vending", "newsstand", "mapboard", "fountain", "icecream"];
-  const zones = ["plaza", "cafe", "store", "park", "busstop"];
+  const zones = ["plaza", "cafe", "store", "park", "busstop", "southbank"];
   const pool = [
     () => visitZones(shuffle([...zones], r).slice(0, 3)),
     () => storeNoBuy(),
@@ -45188,7 +45323,7 @@ function kit(S, id) {
   const blind = () => {
     const l = [];
     for (let k = 0; k < 400 && l.length < 2; k++) {
-      const p = { x: 1.5 + r() * 37, y: 1.5 + r() * 29 };
+      const p = { x: 1.5 + r() * 37, y: 1.5 + r() * (H2 - 3) };
       if (canStand(p.x, p.y, false, 0.35) && [[0, 0], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].every(([dx, dy]) => !camerasSeeing(p.x + dx, p.y + dy).length) && !["records", "street"].includes(zoneAt(p.x, p.y)) && zoneAt(p.x, p.y) in ZONE_NAME && l.every((q) => near2(q, p) > 9)) l.push(p);
     }
     return l;
@@ -45308,7 +45443,7 @@ function makeOperation(S, id, way = {}) {
     ] };
   }
   if (id === "wire") {
-    const all = [["the cafe counter", cafe], ["the store counter", store], ["the newsstand", poisOf("newsstand")[0]], ["the city map", poisOf("mapboard")[0]], ["the fountain", poisOf("fountain")[1]], ["the front desk of City Records", desk], ["the ice cream cart", poisOf("icecream")[0]], ["the vending machine", poisOf("vending")[0]]], five = some(all, 4);
+    const all = [["the cafe counter", cafe], ["the store counter", store], ["the newsstand", poisOf("newsstand")[0]], ["the city map", poisOf("mapboard")[0]], ["the fountain", poisOf("fountain")[1]], ["the front desk of City Records", desk], ["the ice cream cart", poisOf("icecream")[0]], ["the vending machine", poisOf("vending")[0]], ["the carousel", { x: 12, y: 44.1 }], ["the beer garden", { x: 20.2, y: 49.3 }]], five = some(all, 4);
     const kit2 = some([opt("kitmail", "Collect the listening devices from the mailbox", "Looks like posting a letter", at(mailbox), 1.8, A.use, 0.3, take("bugs")), opt("kitbin", "Collect the listening devices under the park bin", "Crouching by a bin looks odd", at(poisOf("bin")[5]), 2, A.pickup, 0.55, take("bugs")), person("kitman", (n) => `Get the listening devices from the contact, #${N5(n)}`, "tourist", 2.8, take("bugs"))], 2);
     const plant = { label: "Hide three listening devices", tip: "Four places will do and you need three, in any order. Each one is quick, but you are all over the city.", kind: "do", need: "bugs", count: 3, options: five.map(([n, p], k) => opt("bug" + k, `Hide one at ${n}`, "Quick, and it looks almost normal", at(p), 2.4, A.use, 0.5, (a) => {
       a.heat = Math.min(100, a.heat + 5);
@@ -45370,7 +45505,7 @@ function makeOperation(S, id, way = {}) {
     let van = null, held = -1, sent = 0;
     const back = () => {
       const p = van !== null ? T.rear(van) : null;
-      return p && p.x > 0.5 && p.x < 39.5 && p.y > 0.5 && p.y < 31.5 ? { x: p.x, y: p.y } : null;
+      return p && p.x > 0.5 && p.x < 39.5 && p.y > 0.5 && p.y < H2 - 0.5 ? { x: p.x, y: p.y } : null;
     };
     return { ...base, title: "Red Light", brief: "A white van is carrying a case through the city. It never stops. Unless a light tells it to.", stages: [
       { label: "Get the key for the traffic lights", tip: "Two places have one today. Pick the one that suits you.", kind: "do", options: some([
@@ -45447,7 +45582,7 @@ function makeOperation(S, id, way = {}) {
     ] };
   }
   if (id === "friend") {
-    const two = some(poisOf(["plaza_spot", "park_spot", "street_spot"]).filter((p) => ["plaza", "park", "cafe", "street"].includes(zoneAt(p.x, p.y))), 2);
+    const two = some(poisOf(["plaza_spot", "park_spot", "street_spot"]).filter((p) => ["plaza", "park", "cafe", "street", "southbank"].includes(zoneAt(p.x, p.y))), 2);
     let pal = null, near22 = 0;
     const chat = (k) => person("chat" + k, (n) => `Get talking to citizen #${N5(n)}`, k ? "tourist" : "social", 3.2, (a) => {
       const e = S.sim.byId.get(S.lifted.get(a.pid) ?? -1);
@@ -45936,7 +46071,7 @@ var Officer = class {
   nextBeat() {
     if (this.area) for (let k = 0; k < 20; k++) {
       const p = { x: this.area.x + this.sim.rnd(-5, 5), y: this.area.y + this.sim.rnd(-5, 5) };
-      if (p.x > 0 && p.y > 0 && p.x < W2 && p.y < 32 && canStand(p.x, p.y) && !["road", "cross"].includes(CITY.ground[Math.floor(p.y) * W2 + Math.floor(p.x)])) return p;
+      if (p.x > 0 && p.y > 0 && p.x < W2 && p.y < H2 && canStand(p.x, p.y) && !["road", "cross"].includes(CITY.ground[Math.floor(p.y) * W2 + Math.floor(p.x)])) return p;
     }
     if (this.gates.length && !this.area && this.sim.r() < GETAWAY.beat * this.gateKeen) {
       let k = Math.floor(this.sim.r() * this.gates.length);
@@ -46125,7 +46260,7 @@ var Officer = class {
     }
     for (let k = 0; k < 40 && left.length < 3; k++) {
       const a = this.sim.rnd(0, 6.283), d = this.sim.rnd(2.5, 6), p = { x: l.x + Math.cos(a) * d, y: l.y + Math.sin(a) * d };
-      if (p.x > 0.5 && p.y > 0.5 && p.x < W2 - 0.5 && p.y < 31.5 && canStand(p.x, p.y) && !inStore(p.x, p.y) && (!inOffice(p.x, p.y) || k > 25) && left.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 2.5) && findPath(this.x, this.y, p.x, p.y, false)) left.push(p);
+      if (p.x > 0.5 && p.y > 0.5 && p.x < W2 - 0.5 && p.y < H2 - 0.5 && canStand(p.x, p.y) && !inStore(p.x, p.y) && (!inOffice(p.x, p.y) || k > 25) && left.every((q) => Math.hypot(q.x - p.x, q.y - p.y) > 2.5) && findPath(this.x, this.y, p.x, p.y, false)) left.push(p);
     }
     for (const q of HIDES) if (Math.hypot(q.x - l.x, q.y - l.y) < 7.5 && this.sim.r() < 0.62) {
       const p = this.standable(q.x, q.y);
@@ -46888,7 +47023,7 @@ var Crimes = class {
     const a0 = Math.atan2(e.y - p.y, e.x - p.x), sim = this.sim;
     for (let k = 0; k < 14; k++) {
       const a = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.35 + sim.rnd(-0.2, 0.2), d = sim.rnd(r0, r1), q = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
-      if (q.x < 0.6 || q.y < 0.6 || q.x > 39.4 || q.y > 31.4 || !canStand(q.x, q.y, false, 0.2) || sim.onRoad(q.x, q.y) || room(q)) continue;
+      if (q.x < 0.6 || q.y < 0.6 || q.x > 39.4 || q.y > H2 - 0.6 || !canStand(q.x, q.y, false, 0.2) || sim.onRoad(q.x, q.y) || room(q)) continue;
       sim.assign(e, { kind: "confused", target: q, anim: run ? A.confused : A.watch, dur: sim.rnd(3, 8), face: p, run });
       return true;
     }
@@ -47554,7 +47689,7 @@ var OpsSystem = class {
       return;
     }
     e.x = Math.max(0.6, Math.min(39.4, c.x));
-    e.y = Math.max(0.6, Math.min(31.4, c.y));
+    e.y = Math.max(0.6, Math.min(H2 - 0.6, c.y));
     a.seen = this.sim.camAt(c.x, c.y) >= 0 || this.police.some((o) => o.dist(c.x, c.y) < 6);
     a.crowd = 0;
     a.down = [];
@@ -51272,7 +51407,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "0.99";
+var VERSION = "1.06";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
