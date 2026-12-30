@@ -39385,6 +39385,7 @@ var ACTIVITIES = {
 };
 var ACTIVITY_ANIMS = [A.lift, A.dribble, A.shoot, A.guard, A.bike];
 var COURT = { x0: 13, y0: 20, x1: 21, y1: 24, rim: { x: 19.95, y: 21.5, h: 2.3 }, pole: { x: 20.55, y: 21.5 } };
+var COURT_FENCE = [[13, 20, 16.9, 20, false], [18.8, 20, 21, 20, false], [21, 20, 21, 24, true], [13, 24, 14.6, 24, false], [16.5, 24, 21, 24, false], [13, 20, 13, 20.95, false], [13, 23.05, 13, 24, false]];
 var GYM = { x0: 4, y0: 20, x1: 11, y1: 23 };
 var VEH_OF = { bike: 0, scooter: 1, skate: 2 };
 var RACKS = [
@@ -39397,6 +39398,7 @@ var VEH_SPEED = [3.4, 3, 2.7];
 var VEH_SPEED_NPC = [3, 2.7, 2.4];
 var HOOPS = { dribble: [1.8, 3.4], shoot: 1.15, playerMaxHold: 6, makeChance: 0.45 };
 var FLAG = { umbrella: 1, made: 2, scooter: 4, skate: 8 };
+var FENCE_PILLARS = [[13, 20], [14.95, 20], [16.9, 20], [18.8, 20], [21, 20], [21, 22], [21, 24], [18.75, 24], [16.5, 24], [14.6, 24], [13, 24]];
 
 // shared/cast.ts
 var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
@@ -39528,7 +39530,7 @@ var HIDES = [
   { id: 2, kind: "bush", x: 1.3, y: 17.75, px: 0.75, py: 18.25, name: "bush by the cafe stop" },
   { id: 3, kind: "bush", x: 39.2, y: 3.2, px: 38.55, py: 3.7, name: "bush behind the store" },
   { id: 4, kind: "bush", x: 9.4, y: 1.6, px: 9, py: 1.05, name: "bush in the corner of the plaza" },
-  { id: 5, kind: "car", x: 25.45, y: 28.5, px: 26.5, py: 28, name: "parked car on the avenue" },
+  { id: 5, kind: "car", x: 24.5, y: 29.3, px: 25.5, py: 29, name: "parked car on the avenue" },
   { id: 6, kind: "bin", x: 29.45, y: 23.2, px: 29.4, py: 22.2, name: "container in the alley" },
   { id: 7, kind: "sheets", x: 38.4, y: 25.55, px: 39.5, py: 25.5, name: "sheets of the laundry" }
 ];
@@ -39538,27 +39540,65 @@ var hideNear = (x, y) => HIDES.map((h) => ({ h, d: Math.hypot(h.x - x, h.y - y) 
 // shared/details.ts
 var Q = Math.PI / 2;
 var DETAILS = [
-  { n: "armario", x: 24.5, y: 10.95, ry: Q, r: 0.2, half: 0.16, along: Q },
+  { n: "armario", x: 24.22, y: 9.3, ry: Q, r: 0.2, half: 0.16, along: Q },
   { n: "armario", x: 29.5, y: 8.7, ry: -Q, r: 0.2, half: 0.16, along: Q },
   { n: "armario", x: 2.1, y: 17.5, r: 0.2, half: 0.16, along: 0 },
-  { n: "parquimetro", x: 25.87, y: 3.25, ry: -Q, r: 0.07 },
-  { n: "parquimetro", x: 25.87, y: 11.2, ry: -Q, r: 0.07 },
-  { n: "parquimetro", x: 25.87, y: 19.25, ry: -Q, r: 0.07 },
-  { n: "p_poste", x: 25.87, y: 0.75, r: 0.05 },
-  { n: "p_poste", x: 25.87, y: 26.35, r: 0.05 },
-  { n: "carregador", x: 25.84, y: 26.8, ry: -0.75, r: 0.13 },
+  { n: "parquimetro", x: 24.88, y: 11.1, ry: -Q, r: 0.07 },
+  { n: "parquimetro", x: 24.88, y: 18.98, ry: -Q, r: 0.07 },
+  { n: "parquimetro", x: 24.88, y: 26.2, ry: -Q, r: 0.07 },
+  { n: "pl_vaga", x: 25.86, y: 30.25, ry: 0, r: 0.05 },
+  { n: "pl_vaga", x: 25.86, y: 13.15, ry: 0, r: 0.05 },
+  { n: "pl_vaga", x: 25.86, y: 21.2, ry: 0, r: 0.05 },
+  { n: "carregador", x: 24.84, y: 28.03, ry: Q, r: 0.16 },
+  { n: "carregador_livre", x: 24.82, y: 19.25, ry: Q, r: 0.16 },
   { n: "recicla", x: 29.5, y: 29.35, ry: -Q, r: 0.19, half: 0.36, along: Q },
   { n: "recicla", x: 24.5, y: 6.55, ry: Q, r: 0.19, half: 0.36, along: Q },
-  { n: "bicicletario", x: 24.45, y: 26.75, ry: Q, r: 0.3, half: 0.42, along: Q },
+  { n: "bicicletario", x: 24.45, y: 24.75, ry: Q, r: 0.3, half: 0.42, along: Q },
   { n: "painel", x: 4.6, y: 12.68, r: 0.06 },
   { n: "mural", x: 30.42, y: 11.2, r: 0.1, half: 0.5, along: 0 },
   { n: "obra", x: 18.95, y: 12.42, r: 0.32, half: 0.62, along: 0 },
   { n: "carrinho", x: 38.4, y: 10.5, ry: 0.5, r: 0.24 },
   { n: "caixotes", x: 13.4, y: 10.55, ry: -0.2, r: 0.2, half: 0.2, along: 0 },
   { n: "caixas", x: 29.45, y: 9.95, ry: 0.2, r: 0.22, half: 0.12, along: 0 },
+  { n: "coluna_cartaz", x: 24.45, y: 3, r: 0.4 },
+  { n: "painel_rua", x: 24.3, y: 22.9, ry: Q, r: 0.09, half: 0.66, along: Q },
+  // traffic signs: `ry` = the way they look, towards whoever drives up to them
+  { n: "pl_30", x: 28.14, y: 30.7, ry: 0, r: 0.05 },
+  { n: "pl_lombada", x: 28.14, y: 28.1, ry: 0, r: 0.05 },
+  { n: "pl_faixa", x: 28.14, y: 25.7, ry: 0, r: 0.05 },
+  { n: "pl_lombada", x: 28.14, y: 20.7, ry: 0, r: 0.05 },
+  { n: "pl_bonde", x: 28.14, y: 18.3, ry: 0, r: 0.05 },
+  { n: "pl_proibido", x: 28.14, y: 16.7, ry: 2 * Q, r: 0.05 },
+  { n: "pl_proibido", x: 25.86, y: 16.7, ry: 2 * Q, r: 0.05 },
+  { n: "pl_lombada", x: 28.14, y: 10.2, ry: 0, r: 0.05 },
+  { n: "pl_faixa", x: 28.14, y: 8.3, ry: 0, r: 0.05 },
+  { n: "pl_rotatoria", x: 28.14, y: 2.2, ry: 0, r: 0.05 },
+  { n: "pl_preferencia", x: 28.14, y: 0.35, ry: 0, r: 0.05 },
+  { n: "pl_faixa", x: 8.4, y: 16.13, ry: -Q, r: 0.05 },
+  { n: "pl_30", x: 1.6, y: 16.13, ry: -Q, r: 0.05 },
+  { n: "pl_30", x: 39.6, y: 13.87, ry: Q, r: 0.05 },
+  { n: "pl_eletrico", x: 24.82, y: 29.75, ry: Q, r: 0.05 },
+  { n: "pl_eletrico", x: 24.82, y: 20.75, ry: Q, r: 0.05 },
+  { n: "pl_moto", x: 24.88, y: 12.8, ry: Q, r: 0.05 },
+  { n: "vespa", x: 25.5, y: 11.38, ry: -Q, r: 0.2, half: 0.32, along: 0 },
+  { n: "vespa", x: 25.5, y: 12, ry: -Q, r: 0.2, half: 0.32, along: 0 },
+  { n: "vespa", x: 25.5, y: 12.62, ry: -Q, r: 0.2, half: 0.32, along: 0 },
+  // the old town (v0.98): drinking fountain, the phone box full of books, hoops for bicycles, ticket machine, two stalls of the morning market
+  { n: "fonte_beber", x: 22.5, y: 5.6, r: 0.3 },
+  { n: "cabine_livros", x: 9.4, y: 3.15, ry: Q, r: 0.27 },
+  { n: "bilheteria", x: 7.75, y: 12.5, r: 0.17 },
+  { n: "paraciclo", x: 15.4, y: 12.35, r: 0.05, half: 0.24, along: Q },
+  { n: "paraciclo", x: 16.1, y: 12.35, r: 0.05, half: 0.24, along: Q },
+  { n: "paraciclo", x: 16.8, y: 12.35, r: 0.05, half: 0.24, along: Q },
+  { n: "barraca_flor", x: 12.6, y: 2.55, ry: Math.PI / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
+  { n: "barraca_pao", x: 20.6, y: 10.05, ry: -Math.PI * 3 / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
+  { n: "relogio_rua", x: 12.7, y: 12.35, r: 0.17 },
+  { n: "arco_flores", x: 22.55, y: 1, r: 0.11 },
+  { n: "pe_arco", x: 24.45, y: 1, r: 0.11 },
   { n: "cavalete", x: 35.3, y: 28.45, ry: Q, r: 0.17 },
   { n: "bici_velha", x: 31.6, y: 18.76, ry: -Q, r: 0.13, half: 0.5, along: 0 }
 ];
+var GARDEN_FENCE = [[24.98, 0.4, 24.98, 1.9], [24.98, 7.5, 24.98, 8.8], [0.3, 17.03, 4.9, 17.03], [23.98, 18.4, 23.98, 20.9], [23.98, 26.3, 23.98, 29.8], [29.02, 0.4, 29.02, 4.7], [29.02, 7.4, 29.02, 8.2], [29.02, 19, 29.02, 21.4]];
 
 // shared/solids.ts
 var W = 40;
@@ -39596,7 +39636,7 @@ var grid = [];
 function buildSolids(c) {
   KERB_LINE = kerbLine(c);
   const out = [], dot = (kind, x, y, r) => out.push({ kind, x0: x, y0: y, x1: x, y1: y, r }), bar = (kind, x, y, a, half, r) => out.push({ kind, x0: x - Math.cos(a) * half, y0: y - Math.sin(a) * half, x1: x + Math.cos(a) * half, y1: y + Math.sin(a) * half, r });
-  const R = { lamp: 0.13, campole: 0.12, tlight: 0.11, busstop: 0.07, hydrant: 0.14, bin: 0.2, pot: 0.15, mailbox: 0.17, statue: 0.4, tramstop: 0.07, bollard: 0.06, totem: 0.17, netpost: 0.05, hedge: 0.34, gymsign: 0.12 };
+  const R = { lamp: 0.13, campole: 0.12, tlight: 0.11, busstop: 0.07, hydrant: 0.14, bin: 0.2, pot: 0.15, mailbox: 0.17, statue: 0.4, tramstop: 0.07, bollard: 0.06, totem: 0.24, hedge: 0.34, gymsign: 0.12 };
   for (const d of c.decos) {
     if (d.kind === "tree") {
       if (!c.blockAt[Math.floor(d.y) * W + Math.floor(d.x)]) dot("tree", d.x, d.y, 0.24);
@@ -39631,6 +39671,13 @@ function buildSolids(c) {
       bar("rack", r.x - 0.25, y + 0.02, 0, 0.55, 0.22);
     }
   }
+  for (const [x0, y0, x1, y1] of COURT_FENCE) out.push({ kind: "fence", x0, y0, x1, y1, r: 0.06 });
+  for (const x of FENCE_PILLARS) dot("fence", x[0], x[1], 0.15);
+  for (const [x0, y0, x1, y1] of GARDEN_FENCE) {
+    out.push({ kind: "fence", x0, y0, x1, y1, r: 0.05 });
+    dot("fence", x0, y0, 0.14);
+    dot("fence", x1, y1, 0.14);
+  }
   for (const d of DETAILS) bar("detail", d.x, d.y, d.along ?? 0, d.half ?? 0, d.r);
   for (const x of [11.7, 13.3]) dot("gate", x, 17.5, 0.15);
   dot("hide", 35.6, 21.5, 0.33);
@@ -39641,7 +39688,6 @@ function buildSolids(c) {
   for (const l of KERB_LINE.lamps) dot("plamp", l.x, l.y, 0.1);
   grid = Array.from({ length: W * H }, () => []);
   for (const s of out) for (let j = Math.floor(Math.min(s.y0, s.y1) - s.r - 0.45); j <= Math.floor(Math.max(s.y0, s.y1) + s.r + 0.45); j++) for (let i = Math.floor(Math.min(s.x0, s.x1) - s.r - 0.45); i <= Math.floor(Math.max(s.x0, s.x1) + s.r + 0.45); i++) if (i >= 0 && j >= 0 && i < W && j < H) grid[j * W + i].push(s);
-  void COURT;
   return out;
 }
 function solidDist(s, x, y) {
@@ -39745,6 +39791,10 @@ function buildCity() {
   fill(36, 14, 37, 15, "cross");
   fill(26, 5, 27, 6, "cross");
   fill(26, 22, 27, 23, "cross");
+  for (const [a, b] of [[9, 12], [17, 20], [26, 29]]) {
+    fill(25, a, 25, b, "bay");
+    fill(24, a, 24, b, "side");
+  }
   fill(11, 17, 11, 18, "path");
   fill(35, 18, 35, 31, "side");
   fill(29, 26, 39, 26, "side");
@@ -39853,14 +39903,14 @@ function buildCity() {
     decos.push({ kind: "tree", x, y, v: Math.floor(r() * 3) });
   }
   for (const [x, y] of [[12.4, 28.2], [19.6, 25.8], [15.5, 25.6], [11.5, 24.6]]) decos.push({ kind: "flowers", x, y });
-  const ring = [];
+  const ring2 = [];
   for (let i = 3; i <= 21; i += 3) {
-    ring.push([i + 0.5, 19.5], [i + 0.5, 29.5]);
+    ring2.push([i + 0.5, 19.5], [i + 0.5, 29.5]);
   }
   for (let j = 22; j <= 28; j += 3) {
-    ring.push([3.5, j + 0.5], [21.5, j + 0.5]);
+    ring2.push([3.5, j + 0.5], [21.5, j + 0.5]);
   }
-  for (const [x, y] of ring) poi("park_spot", x, y);
+  for (const [x, y] of ring2) poi("park_spot", x, y);
   for (const [x, y] of [[15.5, 24.5], [19.5, 24.5], [12.5, 26], [11.6, 25.6], [6, 23.5]]) poi("park_spot", x, y);
   fill(GYM.x0, GYM.y0, GYM.x1 - 1, GYM.y1 - 1, "rubber");
   fill(COURT.x0, COURT.y0, COURT.x1 - 1, COURT.y1 - 1, "court");
@@ -39925,10 +39975,11 @@ function buildCity() {
   for (const x of [3, 15, 21, 33.4]) decos.push({ kind: "lamp", x, y: 12.86 });
   for (const x of [3, 15, 21, 33.4, 39]) decos.push({ kind: "lamp", x, y: 17.16 });
   for (const y of [2.4, 9.6]) decos.push({ kind: "lamp", x: 29.16, y });
-  for (const y of [20.1, 28.4]) decos.push({ kind: "lamp", x: 24.84, y }, { kind: "lamp", x: 29.16, y });
-  for (const [v, x, y, dir] of [[0, 13.25, 13.84, 1], [0, 10.75, 16.16, 5], [1, 38.25, 13.84, 1], [1, 35.75, 16.16, 5], [2, 28.16, 4.75, 1], [2, 25.84, 7.25, 5], [3, 28.16, 21.75, 1], [3, 25.84, 24.25, 5]]) decos.push({ kind: "tlight", x, y, v, dir });
+  for (const y of [21.4, 30.5]) decos.push({ kind: "lamp", x: 24.84, y });
+  for (const y of [20.1, 28.4]) decos.push({ kind: "lamp", x: 29.16, y });
+  for (const [v, x, y, dir] of [[0, 13.25, 13.84, 0], [0, 10.75, 16.16, 4], [1, 38.25, 13.84, 0], [1, 35.75, 16.16, 4], [2, 28.16, 4.75, 2], [2, 25.84, 7.25, 2], [3, 28.16, 21.75, 2], [3, 25.84, 24.25, 2]]) decos.push({ kind: "tlight", x, y, v, dir });
   for (const c of CAMERAS) decos.push({ kind: "campole", x: c.pole.x, y: c.pole.y, v: c.id });
-  for (const [j, v] of [[1, 0], [9, 1], [17, 2], [27, 3]]) decos.push({ kind: "car", x: 26.5, y: j + 1, v, dir: 2 });
+  for (const [j, v] of [[9, 1], [28, 3]]) decos.push({ kind: "car", x: 25.5, y: j + 1, v, dir: 2 });
   for (const [x, y] of [[22.1, 12.72], [2.2, 12.72], [29.3, 10.9], [16.4, 17.12], [35.75, 25.6], [21.4, 18.72]]) {
     decos.push({ kind: "bin", x, y });
     poi("bin", x, y + (y > 16 && y < 18 ? -0.5 : y > 18 && y < 20 ? 0.6 : 0.5), y > 16 && y < 18 ? 2 : 6);
@@ -39947,7 +39998,11 @@ function buildCity() {
   decos.push({ kind: "tramshelter", x: 6.2, y: 12.42 }, { kind: "tramstop", x: 34.95, y: 12.86 });
   for (const [x, y] of [[5, 13.5], [18, 13.5], [22, 16.5], [8, 16.5], [25.5, 8], [28.5, 6], [25.5, 25], [28.5, 24], [35.5, 22], [32, 26.5], [38, 12], [30, 12]]) poi("street_spot", x, y);
   for (const [x, y] of [[13.95, 16.12], [14.55, 16.12], [9.2, 13.88], [9.8, 13.88], [38.95, 16.12], [39.55, 16.12]]) decos.push({ kind: "bollard", x, y });
-  decos.push({ kind: "totem", x: 8.5, y: 18.35 }, { kind: "netpost", x: COURT.x1 - 0.06, y: COURT.y0 + 0.1 }, { kind: "netpost", x: COURT.x1 - 0.06, y: COURT.y1 - 0.1 });
+  for (let k = 0; k < 6; k++) {
+    decos.push({ kind: "bollard", x: 20.2 + k * 0.8, y: 13.88 });
+    if (k < 5) decos.push({ kind: "bollard", x: 17.6 + k * 0.8, y: 16.12 });
+  }
+  decos.push({ kind: "totem", x: 8.5, y: 18.35 });
   poi("street_spot", 5.7, 12.78, 2);
   poi("street_spot", 34.3, 13.2, 2);
   poi("street_spot", 11.5, 18.5, 4);
@@ -39965,7 +40020,7 @@ function buildCity() {
     const b = blockAt[k];
     const blocked = g2 === "water" || b && b.solid || treeCells.has(k);
     walk[k] = blocked ? 0 : 1;
-    cost[k] = g2 === "road" ? 7 : g2 === "grass" ? 1.6 : 1;
+    cost[k] = g2 === "road" ? 7 : g2 === "bay" ? 3.5 : g2 === "grass" ? 1.6 : 1;
     if (inOffice(i + 0.5, j + 0.5)) cost[k] = 25;
   }
   for (const p of pois) if (p.seat) {
@@ -41158,20 +41213,22 @@ var MENU = [
 ];
 
 // shared/transit.ts
-var LANE = { east: 15.4, west: 14.36, north: 27.46 };
+var LANE = { east: 15.46, west: 14.36, north: 27.46 };
 var APPROACH = { E: "e", EN: "e", W: "w", WN: "w", N: "n", NE: "n", NW: "n" };
 var arc = (x0, y0, cx, cy, x1, y1) => Array.from({ length: 9 }, (_, k) => {
   const t = k / 8, u = 1 - t;
   return { x: u * u * x0 + 2 * u * t * cx + t * t * x1, y: u * u * y0 + 2 * u * t * cy + t * t * y1 };
 });
 var { east: E, west: Wl, north: N2 } = LANE;
+var ring = [[N2, -5.6], [27.75, -6.55], [28.35, -7.4], [28.72, -8.3], [28.82, -9.1], [28.7, -9.95], [28.3, -10.8], [27.75, -11.5], [N2, -12.4]].map(([x, y]) => ({ x, y }));
+var BUMPS = [{ x: 27, y: 8.45 }, { x: 27, y: 19.36 }, { x: 27, y: 26.72 }];
 var OUT = 12;
 var ROUTES = {
   E: [{ x: -5 - OUT, y: E }, { x: 45 + OUT, y: E }],
-  EN: [{ x: -5 - OUT, y: E }, ...arc(25.7, E, N2, E, N2, 13.6), { x: N2, y: -5 - OUT }],
+  EN: [{ x: -5 - OUT, y: E }, ...arc(25.7, E, N2, E, N2, 13.6), ...ring, { x: N2, y: -5 - OUT }],
   W: [{ x: 45 + OUT, y: Wl }, { x: -5 - OUT, y: Wl }],
-  WN: [{ x: 45 + OUT, y: Wl }, ...arc(28.6, Wl, N2, Wl, N2, 13.2), { x: N2, y: -5 - OUT }],
-  N: [{ x: N2, y: 37 + OUT }, { x: N2, y: -5 - OUT }],
+  WN: [{ x: 45 + OUT, y: Wl }, ...arc(28.6, Wl, N2, Wl, N2, 13.2), ...ring, { x: N2, y: -5 - OUT }],
+  N: [{ x: N2, y: 37 + OUT }, ...ring, { x: N2, y: -5 - OUT }],
   NE: [{ x: N2, y: 37 + OUT }, ...arc(N2, 16.6, N2, E, 28.7, E), { x: 45 + OUT, y: E }],
   NW: [{ x: N2, y: 37 + OUT }, ...arc(N2, 16.2, N2, Wl, 25.4, Wl), { x: -5 - OUT, y: Wl }]
 };
@@ -41207,11 +41264,14 @@ var TAXI = 1;
 var POLICE = 9;
 var AMBULANCE = 10;
 var FIRETRUCK = 11;
-var TRAM = { kind: 12, route: "W", len: 4.7, wid: 0.98, speed: 2.3, dwell: 6, every: 42, first: 9, wire: 3.05, stops: [33.3, 6.2] };
-var lenOf = (kind) => kind === TRAM.kind ? TRAM.len : CAR.len;
-var widOf = (kind) => kind === TRAM.kind ? TRAM.wid : CAR.wid;
-var BLOCK = { west: { x: 1.5, y: 16.72, a: 0.3, from: { x: -13, y: 15.4 } }, south: { x: 25, y: 30.1, a: -Math.PI / 2 - 0.3, from: { x: 27.4, y: 45 } }, north: { x: 28.95, y: 1.6, a: Math.PI / 2 + 0.3, from: { x: 27.46, y: -13 } } };
-var BUS_LINE = { len: 4.4, wid: 1.2, lane: 15.38, speed: 3.6, dwell: 9, away: 17, seats: 10, stops: [{ x: 8, name: "Cafe stop" }, { x: 33.5, name: "Bus Stop" }], doorY: 16.45, reach: 1.5 };
+var TRAM = { kind: 12, len: 4.7, wid: 0.98, speed: 2.3, dwell: 6, every: 42, first: 9, wire: 3.05, lines: { W: [33.3, 6.2], E: [8, 33.5] } };
+var VESPA = 13;
+var EV = 14;
+var SLIM = { len: 1.05, wid: 0.44 };
+var lenOf = (kind) => kind === TRAM.kind ? TRAM.len : kind === VESPA ? SLIM.len : CAR.len;
+var widOf = (kind) => kind === TRAM.kind ? TRAM.wid : kind === VESPA ? SLIM.wid : CAR.wid;
+var BLOCK = { west: { x: 1.5, y: 16.8, a: 0.3, from: { x: -13, y: 15.4 } }, south: { x: 26.5, y: 30.6, a: -Math.PI / 2, from: { x: 27.4, y: 45 } }, north: { x: 28.95, y: 1.6, a: Math.PI / 2 + 0.3, from: { x: 27.46, y: -13 } } };
+var BUS_LINE = { len: 4.4, wid: 1.2, lane: 15.46, speed: 3.6, dwell: 9, away: 17, seats: 10, stops: [{ x: 8, name: "Cafe stop" }, { x: 33.5, name: "Bus Stop" }], doorY: 16.45, reach: 1.5 };
 var TAXI_STAND = { x: 20.5, y: 16.45, wait: 14, again: 40 };
 var KERBS = [{ x: 18.6, y: 13.45, route: "W" }, { x: 33.2, y: 13.45, route: "W" }, { x: 6.2, y: 13.45, route: "W" }, { x: 15.4, y: 16.45, route: "E" }];
 var SIGN = { brake: 1, left: 2, right: 4 };
@@ -41220,7 +41280,7 @@ var SIGN = { brake: 1, left: 2, right: 4 };
 var PAINT = ["blue", "red", "green", "white", "purple", "orange", "dark blue", "pink", "light blue", "olive", "dark red", "grey"];
 var MODEL = ["sedan", "taxi", "estate car", "hatchback", "beetle", "pickup", "van", "sports car", "jeep"];
 var FORK = 37 + OUT - 16.75;
-var KERB_X = 26.5;
+var KERB_X = 25.5;
 var MIX = [5, 4, 4, 4, 3, 3, 2.4, 1.2, 2];
 var ROAD = (x, y) => {
   const g2 = CITY.ground[Math.floor(y) * W2 + Math.floor(x)];
@@ -41364,9 +41424,15 @@ var Transit = class {
     const b = BLOCK[id];
     this.patrol = { id, k: 0, out: false, ...b.from, a: b.a };
   }
+  /** the patrol car drives in on the lane of the bus and the tram: it keeps its distance, and only pulls out again when the lane is empty */
+  inTheWay(p) {
+    const l = [...this.cars.filter((c) => APPROACH[c.route] === "e").map((c) => ({ x: c.x, h: lenOf(c.kind) / 2 })), ...this.bus.phase === "away" ? [] : [{ x: this.bus.x, h: BUS_LINE.len / 2 }]];
+    return p.out ? p.x > 0.5 && l.some((q) => q.x - q.h < 4.5) : p.y < 16.4 && l.some((q) => q.x + q.h > p.x - 0.5 && q.x - q.h < p.x + 2.6);
+  }
   movePatrol(dt) {
     const p = this.patrol;
     if (!p) return;
+    if (p.id === "west" && this.inTheWay(p)) return;
     const b = BLOCK[p.id], d = Math.hypot(b.x - b.from.x, b.y - b.from.y);
     p.k = p.out ? p.k - dt * 3.6 / d : Math.min(1, p.k + dt * Math.min(5.2, 0.8 + (1 - p.k) * d * 1.6) / d);
     if (p.k <= 0) {
@@ -41422,11 +41488,11 @@ var Transit = class {
   kerb = [];
   parkCars() {
     const l = [0, 2, 3, 4, 5, 7, 8].sort(() => this.sim.r() - 0.5);
-    this.kerb = [{ id: 981 + Math.floor(this.sim.r() * 4) * 2, kind: l[0], x: KERB_X, y: 25.45 }, { id: 982 + Math.floor(this.sim.r() * 4) * 2, kind: l[1], x: KERB_X, y: 20.75 }];
+    this.kerb = [{ id: 981 + Math.floor(this.sim.r() * 4) * 2, kind: l[0], x: KERB_X, y: 27 }, { id: 982 + Math.floor(this.sim.r() * 4) * 2, kind: l[1], x: KERB_X, y: 18 }];
   }
   door(id) {
     const k = this.kerb.find((q) => q.id === id);
-    return k ? { x: 25.5, y: k.y } : null;
+    return k ? { x: 24.6, y: k.y } : null;
   }
   steal(id, e) {
     const i = this.kerb.findIndex((q) => q.id === id);
@@ -41549,6 +41615,7 @@ var Transit = class {
   add(route, kind) {
     const p = along(TRACKS[route], 0);
     if (this.cars.some((c2) => Math.hypot(c2.x - p.x, c2.y - p.y) < (lenOf(c2.kind) + lenOf(kind)) / 2 + 1.45) || APPROACH[route] === "e" && this.bus.phase === "run" && this.bus.x < 5 - OUT) return null;
+    if (APPROACH[route] === "e" && this.patrol?.id === "west" && (this.patrol.out || this.patrol.k < 0.98)) return null;
     const c = { id: this.nextId++, kind, route, s: 0, v: CAR.speed, x: p.x, y: p.y, a: p.a, brake: false, horn: 0, stuck: 0, seen: 0, shock: 0 };
     if (this.nextId > 900) this.nextId = 1;
     this.cars.push(c);
@@ -41556,6 +41623,9 @@ var Transit = class {
   }
   /** which car comes next: ordinary ones often, vans and the odd sports car now and then */
   model() {
+    const q = this.sim.r();
+    if (q < 0.17) return VESPA;
+    if (q < 0.27) return EV;
     let x = this.sim.r() * MIX.reduce((s, w) => s + w, 0);
     for (let k = 0; k < MIX.length; k++) {
       x -= MIX[k];
@@ -41563,15 +41633,16 @@ var Transit = class {
     }
     return 0;
   }
-  tramAt = 0;
+  tramAt = { W: 0, E: 0 };
   spawn(now) {
-    if (!this.tramAt) this.tramAt = now + TRAM.first * 1e3;
-    if (now > this.tramAt && !this.halts.length && !this.calls.length && !this.cars.some((c) => c.tram || c.call)) {
-      const c = this.add(TRAM.route, TRAM.kind);
+    if (!this.tramAt.W) this.tramAt = { W: now + TRAM.first * 1e3, E: now + (TRAM.first + 14) * 1e3 };
+    const b = this.bus, room2 = !this.busOn || (b.phase !== "away" && b.stop >= 1 && b.x > 8.5 || b.phase === "away" && b.lap > 0 && b.until - now > (BUS_LINE.away - LEAD) * 1e3 - 3e3);
+    for (const r of ["W", "E"]) if (now > this.tramAt[r] && (r === "W" || room2) && !this.halts.length && !this.calls.length && !this.cars.some((c) => c.tram && c.route === r || c.call)) {
+      const c = this.add(r, TRAM.kind);
       if (c) {
         c.tram = { k: 0, until: 0 };
         c.v = TRAM.speed;
-        this.tramAt = now + TRAM.every * 1e3;
+        this.tramAt[r] = now + TRAM.every * 1e3;
       }
     }
     if (this.first) {
@@ -41600,9 +41671,9 @@ var Transit = class {
     let best = max, person = false;
     for (let d = 0.15; d < best; d += 0.45) {
       const p = along(T, nose + d), nx = -Math.sin(p.a), ny = Math.cos(p.a);
-      for (const q of this.onRoad) {
-        if (blind && !q.pet || q.soon && (self ?? this.bus).stuck > 2.5) continue;
-        const dx = q.x - p.x, dy = q.y - p.y;
+      for (const q2 of this.onRoad) {
+        if (blind && !q2.pet || q2.soon && (self ?? this.bus).stuck > 2.5) continue;
+        const dx = q2.x - p.x, dy = q2.y - p.y;
         if (Math.abs(dx * nx + dy * ny) < wid / 2 + 0.34 && Math.abs(dx * Math.cos(p.a) + dy * Math.sin(p.a)) < 0.45) {
           if (d < best) {
             best = Math.max(0, d - 0.55);
@@ -41610,12 +41681,18 @@ var Transit = class {
           }
         }
       }
+      const wide = !self || self.tram ? 0.5 : 0.2;
       for (const c of this.cars) {
         if (c === self) continue;
-        if (this.inBox(p.x, p.y, c.x, c.y, c.a, lenOf(c.kind) / 2 + 0.1, widOf(c.kind) / 2 + 0.2) && d < best) {
+        if (this.inBox(p.x, p.y, c.x, c.y, c.a, lenOf(c.kind) / 2 + 0.1, widOf(c.kind) / 2 + wide) && d < best) {
           best = Math.max(0, d - 0.35);
           person = false;
         }
+      }
+      const q = this.patrol;
+      if (q && self && !self.own && this.inBox(p.x, p.y, q.x, q.y, q.a, CAR.len / 2 + 0.2, CAR.wid / 2 + 0.05) && d < best) {
+        best = Math.max(0, d - 0.35);
+        person = false;
       }
       if (self && this.bus.phase !== "away" && this.inBox(p.x, p.y, this.bus.x, BUS_LINE.lane, 0, BUS_LINE.len / 2 + 0.1, 0.4) && d < best) {
         best = Math.max(0, d - 0.35);
@@ -41632,6 +41709,7 @@ var Transit = class {
   line(route, s, len, who) {
     const T = TRACKS[route], nose = along(T, s + len / 2), app2 = APPROACH[route];
     let best = Infinity;
+    if (nose.y < 3) return best;
     CROSSINGS.forEach((c, k) => {
       const horiz = Math.abs(Math.cos(nose.a)) > 0.7;
       if (c.axis === "h" !== horiz) return;
@@ -41641,15 +41719,67 @@ var Transit = class {
     });
     const dj = app2 === "e" ? 25.1 - nose.x : app2 === "w" ? nose.x - 28.7 : nose.y - 16.7;
     if (dj >= -0.2 && dj < 6 && !who.in) {
-      const busy = [...this.cars.filter((c) => c !== who && this.inJunction(c.x, c.y, lenOf(c.kind), c.a)).map((c) => ({ r: c.route })), ...who !== this.bus && this.bus.phase === "run" && this.bus.x + BUS_LINE.len / 2 > 25 && this.bus.x - BUS_LINE.len / 2 < 28.8 ? [{ r: "E" }] : []];
-      const clash = busy.some((b) => APPROACH[b.r] !== app2 && !(["E", "W"].includes(b.r) && ["E", "W"].includes(route)));
-      if (clash && dj < best) best = Math.max(0, dj);
+      const busy = [...this.cars.filter((c) => c !== who && ((c.go ?? 0) > this.sim.now || this.inJunction(c.x, c.y, lenOf(c.kind), c.a))).map((c) => ({ r: c.route })), ...who !== this.bus && this.bus.phase === "run" && this.bus.x + BUS_LINE.len / 2 > 25 && this.bus.x - BUS_LINE.len / 2 < 28.8 ? [{ r: "E" }] : []];
+      const clash = busy.some((b) => b.r !== route && !(["E", "W"].includes(b.r) && ["E", "W"].includes(route))) || this.exitFull(route, len, who);
+      if (clash) {
+        if (dj < best) best = Math.max(0, dj);
+      } else if (dj < 0.9 && who.v > 0.6 && best > 1) who.go = this.sim.now + 600;
     }
     return best;
   }
+  /** the trams go first: nobody turns or drives across the rails while one is in the junction or could reach it before they are over. And a tram stays out until the
+   *  junction is empty of everybody whose way crosses its own. This holds for sirens and stolen cars too, so nothing ever touches a tram */
+  rails(c, len) {
+    const app2 = APPROACH[c.route], nose = along(TRACKS[c.route], c.s + len / 2), sec = this.sim.now;
+    if (nose.y < 12) return Infinity;
+    if (c.tram) {
+      const dj2 = app2 === "e" ? 25.1 - nose.x : nose.x - 28.9;
+      if (dj2 < -0.25 || dj2 > 6) return Infinity;
+      const cross = this.cars.some((o) => {
+        if (o === c || o.tram) return false;
+        const h = lenOf(o.kind) / 2, l = h + 0.15, a = APPROACH[o.route];
+        if (a === "n") return o.y - h < 16.5 && o.y + l > (app2 === "w" ? 13.75 : 14.8) && Math.abs(o.x - 27.2) < 2.6;
+        return app2 === "w" && o.route === "EN" && o.x + h > 25.3 && o.y + l > 13.75 && o.x < 29;
+      });
+      return cross ? Math.max(0, dj2) : Infinity;
+    }
+    const w = app2 === "n" || c.route === "EN", e = app2 === "n";
+    if (!w) return Infinity;
+    const dj = app2 === "n" ? nose.y - 16.75 : 25.05 - nose.x;
+    if (dj < -0.25 || dj > 6) return Infinity;
+    const need = 1.6 + Math.max(0, dj) / 3 + (c.v < 1 ? 1.2 : 0), run = TRAM.speed * need + 0.4;
+    for (const t of this.cars) {
+      if (!t.tram) continue;
+      const h = TRAM.len / 2, still = t.tram.until ? Math.max(0, (t.tram.until - sec) / 1e3) : 0, go = still > need ? 0.3 : run;
+      if (t.route === "W" ? w && c.route !== "NE" && t.x - h - go < 29 && t.x + h > 25.4 : e && t.x + h + go > 25.4 && t.x - h < 29) return Math.max(0, dj);
+    }
+    return Infinity;
+  }
+  /** to the next vehicle that goes the same way */
+  gap(c) {
+    let g2 = 9;
+    const ca = Math.cos(c.a), sa = Math.sin(c.a);
+    for (const o of [...this.cars, ...this.bus.phase === "away" ? [] : [{ x: this.bus.x, y: BUS_LINE.lane, a: 0, kind: -1 }]]) {
+      if (o === c || Math.cos(o.a - c.a) < 0.7) continue;
+      const f2 = (o.x - c.x) * ca + (o.y - c.y) * sa, w = Math.abs(-(o.x - c.x) * sa + (o.y - c.y) * ca);
+      if (f2 > 0 && w < 0.95) g2 = Math.min(g2, f2 - (o.kind < 0 ? BUS_LINE.len : lenOf(o.kind)) / 2 - lenOf(c.kind) / 2 - 0.25);
+    }
+    return Math.max(0, g2);
+  }
+  /** no room behind the junction: wait in front of it, not in the middle */
+  exitFull(route, len, who) {
+    const to = route === "E" || route === "NE" ? "e" : route === "W" || route === "NW" ? "w" : "n", need = len + 0.75;
+    for (const c of [...this.cars.filter((c2) => c2 !== who).map((c2) => ({ x: c2.x, y: c2.y, v: c2.v, h: lenOf(c2.kind) / 2 })), ...who !== this.bus && this.bus.phase !== "away" ? [{ x: this.bus.x, y: BUS_LINE.lane, v: this.bus.v, h: BUS_LINE.len / 2 }] : []]) {
+      if (c.v > 1.2) continue;
+      if (to === "e" && Math.abs(c.y - 15.46) < 0.5 && c.x - c.h > 26.4 && c.x - c.h < 28.7 + need) return true;
+      if (to === "w" && Math.abs(c.y - 14.36) < 0.5 && c.x + c.h < 27.6 && c.x + c.h > 25.3 - need) return true;
+      if (to === "n" && Math.abs(c.x - 27.46) < 0.5 && c.y + c.h < 15.6 && c.y + c.h > 13.6 - need) return true;
+    }
+    return false;
+  }
   inJunction(x, y, len, a) {
     const c = Math.abs(Math.cos(a)) * len / 2, s = Math.abs(Math.sin(a)) * len / 2;
-    return x + c > 25.2 && x - c < 28.6 && y + s > 13.8 && y - s < 16.4;
+    return x + c > 25.2 && x - c < 28.58 && y + s > 13.8 && y - s < 16.45;
   }
   drive(v, free2, top, dt) {
     const safe = Math.sqrt(Math.max(0, 2 * 6.5 * Math.max(0, free2 - 0.12))), goal = Math.min(top, safe);
@@ -41749,12 +41879,13 @@ var Transit = class {
           person = b.person;
         }
       } else if (c.seen && now > c.seen + 400) c.seen = 0;
-      if (c.stuck > 5) d = Math.max(d, 0.14);
+      if (c.stuck > 5 && person) d = Math.max(d, 0.14);
       if (c.jam && c.jam > 5 && this.inJunction(c.x, c.y, CAR.len, c.a) && !this.cars.some((o) => o !== c && (o.jam ?? 0) > c.jam)) c.squeeze = now + 2600;
-      if ((c.squeeze ?? 0) > now && !person) d = Math.max(d, 0.7);
+      if ((c.squeeze ?? 0) > now && !person && !this.cars.some((o) => o.tram && Math.abs(o.x - c.x) < TRAM.len / 2 + 2.6)) d = Math.max(d, Math.min(0.7, this.gap(c)));
       if (now < c.shock) d = 0;
       const siren = !!c.call, hurry = !c.tram && (siren || (c.way ?? 0) > now || !!c.own?.fast);
       if (!hurry) d = Math.min(d, this.line(c.route, c.s, len, c));
+      d = Math.min(d, this.rails(c, len));
       if (!siren) for (const h of this.halts) {
         const f2 = (h.x - c.x) * Math.cos(c.a) + (h.y - c.y) * Math.sin(c.a), w = Math.abs(-(h.x - c.x) * Math.sin(c.a) + (h.y - c.y) * Math.cos(c.a));
         if (w < 1 && f2 > 0 && f2 < 6) d = Math.min(d, Math.max(0, f2 - len / 2 - 0.7));
@@ -41811,8 +41942,8 @@ var Transit = class {
           L.who?.out();
         }
       }
-      if (c.tram && c.tram.k < TRAM.stops.length) {
-        const q = c.tram, f2 = c.x - TRAM.stops[q.k];
+      if (c.tram && c.tram.k < 2) {
+        const q = c.tram, f2 = (c.route === "W" ? 1 : -1) * (c.x - TRAM.lines[c.route][q.k]);
         if (q.until) {
           d = 0;
           if (now > q.until) {
@@ -41824,7 +41955,7 @@ var Transit = class {
           if (f2 < 0.35) q.until = now + TRAM.dwell * 1e3;
         }
       }
-      const v = this.drive(c.v, d, c.tram ? TRAM.speed : c.own ? c.own.fast ? 5.3 : 3.2 : siren ? c.call.done ? 3.6 : 5.4 : hurry ? 4.7 : CAR.speed * (this.sim.rain ? 0.85 : 1) * (this.sim.power ? 0.72 : 1), dt);
+      const v = this.drive(c.v, d, c.tram ? TRAM.speed : APPROACH[c.route] === "n" && c.x > 27 && BUMPS.some((b) => Math.abs(b.y - c.y) < 1.15) ? siren || c.own?.fast ? 3.4 : 1.8 : c.own ? c.own.fast ? 5.3 : 3.2 : siren ? c.call.done ? 3.6 : 5.4 : hurry ? 4.7 : CAR.speed * (this.sim.rain ? 0.85 : 1) * (this.sim.power ? 0.72 : 1), dt);
       c.brake = v < c.v - 0.01 || v < 0.05;
       c.v = v;
       c.s += v * dt;
@@ -41833,10 +41964,10 @@ var Transit = class {
       c.y = p.y;
       c.a = p.a;
       if (c.lat) {
-        c.lat = Math.max(0, c.lat - v * dt / 2.6);
+        c.lat = Math.max(0, c.lat - v * dt / 3.1);
         const q = c.lat * c.lat * (3 - 2 * c.lat);
         c.x += (KERB_X - 27.46) * q;
-        if (v > 0.4) c.a += Math.sin(Math.PI * c.lat) * 0.32;
+        if (v > 0.4) c.a += Math.sin(Math.PI * c.lat) * 0.55;
       }
       this.strike(c.x, c.y, c.a, len, wid, c.tram ? 0 : c.v, "car", () => {
         c.shock = now + 2600;
@@ -41863,7 +41994,7 @@ var Transit = class {
     if (!this.busOn) return;
     if (b.phase === "away") {
       if (!b.until) b.until = now + 6e3 - LEAD * 1e3;
-      if (now >= b.until && !this.cars.some((c) => APPROACH[c.route] === "e" && c.x < 2 - OUT)) {
+      if (now >= b.until && !this.cars.some((c) => APPROACH[c.route] === "e" && c.x < 2 - OUT) && !(this.patrol?.id === "west" && (this.patrol.out || this.patrol.k < 0.98))) {
         b.phase = "run";
         b.x = -4 - OUT;
         b.v = BUS_LINE.speed;
@@ -41882,7 +42013,7 @@ var Transit = class {
     } else {
       const s = b.x + 5 + OUT;
       const way = this.ahead("E", s, BUS_LINE.len, BUS_LINE.wid, null, 6);
-      if (b.stuck > 5) way.d = Math.max(way.d, 0.14);
+      if (b.stuck > 5 && way.person) way.d = Math.max(way.d, 0.14);
       let d = Math.min(way.d, this.line("E", s, BUS_LINE.len, b));
       const st = BUS_LINE.stops[b.stop];
       if (st) d = Math.min(d, Math.max(0, st.x - b.x));
@@ -44997,7 +45128,7 @@ var standBy = (p) => {
   }
   return p;
 };
-var VAN = { x: 25.45, y: 27.6 };
+var VAN = { x: 24.45, y: 28.75 };
 var place = (p) => ZONE_NAME[zoneAt(p.x, p.y)];
 function kit(S, id) {
   const r = () => S.rand(), pick = (l) => l[Math.floor(r() * l.length)], some = (l, n) => [...l].sort(() => r() - 0.5).slice(0, n);
@@ -45422,7 +45553,7 @@ function makeOperation(S, id, way = {}) {
 }
 
 // server/officer.ts
-var BEAT = [{ x: 24.5, y: 12.6 }, { x: 16.5, y: 10.5 }, { x: 8.4, y: 9.5 }, { x: 8.4, y: 13.5 }, { x: 12.5, y: 19.5 }, { x: 21.5, y: 19.5 }, { x: 21.5, y: 26 }, { x: 25.5, y: 22 }, { x: 28.5, y: 20.5 }, { x: 35.5, y: 22 }, { x: 35.5, y: 18.5 }, { x: 34.5, y: 16.4 }, { x: 34, y: 12.3 }, { x: 25.5, y: 9.5 }];
+var BEAT = [{ x: 23.5, y: 12.4 }, { x: 16.5, y: 10.5 }, { x: 8.5, y: 10.4 }, { x: 8.4, y: 13.5 }, { x: 12.5, y: 19.5 }, { x: 21.5, y: 19.5 }, { x: 21.5, y: 26 }, { x: 25.5, y: 22 }, { x: 28.5, y: 20.5 }, { x: 35.5, y: 22 }, { x: 35.5, y: 18.5 }, { x: 34.5, y: 16.4 }, { x: 34, y: 12.3 }, { x: 25.5, y: 8.2 }];
 var Officer = class {
   constructor(sim, ev) {
     this.sim = sim;
@@ -49445,7 +49576,7 @@ var InfiltratorBot = class {
     const { sim, ops, me, r } = this, p = this.pid, a = ops.agents.get(p), o = ops.officer, H4 = HAND[this.level], over = () => this.over, dist2 = (q) => Math.hypot(q.x - me.x, q.y - me.y);
     this.plan.push(a.op.id);
     const hunted = () => o.mode === "arrest" && o.who === me.id && o.dist(me.x, me.y) < 10;
-    const ring = (z) => {
+    const ring2 = (z) => {
       for (let k = 0; k < 16; k++) {
         const x = z.x + Math.cos(k / 16 * 6.283) * 0.7, y = z.y + Math.sin(k / 16 * 6.283) * 0.7;
         if (canStand(x, y) && findPath(me.x, me.y, x, y)) return { x, y };
@@ -49552,7 +49683,7 @@ var InfiltratorBot = class {
       if (ops.cover(p)?.trail && !a.job && !hunted() && o.who !== me.id && r() < H4.care) {
         const l = sim.ents.filter((e) => e !== me && !e.hidden && !e.removed && !e.onBike && dist2(e) > 1.5 && dist2(e) < 12), c = l.map((e) => ({ e, n: l.filter((q2) => q2 !== e && Math.hypot(q2.x - e.x, q2.y - e.y) < 1.8).length })).filter((q2) => q2.n).sort((z, w) => dist2(z.e) - w.n - dist2(w.e) + z.n)[0], on = () => !ops.cover(p)?.trail || hunted();
         if (c) {
-          const at = ring(c.e);
+          const at = ring2(c.e);
           if (at) {
             yield* go(at.x, at.y, on);
             if (!on()) {
@@ -49744,7 +49875,7 @@ var InfiltratorBot = class {
       }
       this.plan.push(q.id);
       if (v.at === 1 && r() < H4.tricks) {
-        const c = CAMERAS.filter((z) => dist2(z.pole) < 12 && sim.camOnline(z.id)).sort((z, w) => +camCovers(w, q.x, q.y) - +camCovers(z, q.x, q.y))[0], at = c && ring(c.pole);
+        const c = CAMERAS.filter((z) => dist2(z.pole) < 12 && sim.camOnline(z.id)).sort((z, w) => +camCovers(w, q.x, q.y) - +camCovers(z, q.x, q.y))[0], at = c && ring2(c.pole);
         if (at) {
           yield* go(at.x, at.y, () => false);
           if (!ops.camera(p, r() < 0.5 ? "cut" : "loop")) {
@@ -49999,7 +50130,7 @@ var DetectiveBot = class {
       }
       if (c.kind === "exit" && c.x > 0) this.exits = Math.max(this.exits, now + 6e4);
       if (c.kind === "exit" && r() < D.react) {
-        const g2 = c.title === "A ticket out of town" ? [33.5, 16.7] : c.title === "Change for a taxi" || c.title === "Taxi called" ? [20.5, 16.7] : c.title === "Somebody asked the way out" ? [[2, 16.5], [25.5, 29.5], [28.5, 2.5]][Math.floor(r() * 3)] : null;
+        const g2 = c.title === "A ticket out of town" ? [33.5, 16.7] : c.title === "Change for a taxi" || c.title === "Taxi called" ? [20.5, 16.7] : c.title === "Somebody asked the way out" ? [[2, 16.5], [25.5, 30.8], [28.5, 2.5]][Math.floor(r() * 3)] : null;
         if (g2) this.watchAt = { x: g2[0], y: g2[1], t: now + D.delay, until: now + 45e3 };
       }
       if (c.kind === "exit" && c.x > 0 && c.traits && r() < D.read) {
@@ -50059,7 +50190,7 @@ var DetectiveBot = class {
         this.watchAt = null;
         if (now < q.until) ops.order({ cmd: "guard", x: q.x, y: q.y });
       } else if (now < this.exits && r() < D.guard) {
-        const q = [[33.5, 16.6], [20.5, 16.6], [2, 16.5], [25.5, 29.5], [28.5, 2.5]][Math.floor(r() * 5)];
+        const q = [[33.5, 16.6], [20.5, 16.6], [2, 16.5], [25.5, 30.8], [28.5, 2.5]][Math.floor(r() * 5)];
         ops.order({ cmd: "guard", x: q[0], y: q[1] });
       } else for (const [id, s] of best.slice(0, 3)) {
         const e = sim.byId.get(id);
@@ -51141,7 +51272,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "0.97";
+var VERSION = "0.99";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
