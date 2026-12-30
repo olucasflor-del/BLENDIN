@@ -39651,6 +39651,36 @@ var DETAILS = [
   { n: "s_postais", x: 33.55, y: 44.55, r: 0.22 },
   { n: "s_mesa_cafe", x: 38.2, y: 44.35, r: 0.3, half: 0.42, along: 0 },
   { n: "s_cavalete", x: 35.4, y: 44.45, r: 0.18 },
+  // v1.07: the South Bank gets the things a street has. The first ones are drawn by lived.ts like everywhere else
+  { n: "pl_bonde", x: 24.82, y: 38.2, ry: 0, r: 0.05 },
+  { n: "pl_30", x: 28.14, y: 43.4, ry: 0, r: 0.05 },
+  { n: "pl_faixa", x: 28.14, y: 39.4, ry: 0, r: 0.05 },
+  { n: "pl_preferencia", x: 24.6, y: 42.35, ry: Q, r: 0.05 },
+  { n: "pl_preferencia", x: 29.35, y: 39.85, ry: -Q, r: 0.05 },
+  { n: "pl_proibido", x: 0.5, y: 42.45, ry: Q, r: 0.05 },
+  { n: "mapa_painel", x: 23, y: 43.6, ry: Math.PI, r: 0.07, half: 0.48, along: 0 },
+  { n: "coluna_cartaz", x: 11.4, y: 42.75, r: 0.4 },
+  { n: "cabine_livros", x: 7.95, y: 47.2, ry: Q, r: 0.27 },
+  { n: "fonte_beber", x: 15.7, y: 50.3, r: 0.3 },
+  { n: "recicla", x: 28.75, y: 41.4, ry: -Q, r: 0.19, half: 0.36, along: Q },
+  { n: "armario", x: 34.75, y: 42.75, r: 0.2, half: 0.16, along: 0, ry: Math.PI },
+  { n: "armario", x: 17, y: 42.8, r: 0.2, half: 0.16, along: 0, ry: Math.PI },
+  { n: "bicicletario", x: 28.6, y: 44.9, ry: Q, r: 0.3, half: 0.42, along: Q },
+  { n: "barraca_flor", x: 29.85, y: 44.35, ry: Math.PI, r: 0.42, half: 0.3, along: 0 },
+  { n: "barraca_pao", x: 9.55, y: 49, ry: Q, r: 0.42, half: 0.3, along: Q },
+  { n: "relogio_rua", x: 24.35, y: 41.9, r: 0.17 },
+  { n: "painel_rua", x: 24.35, y: 47.6, ry: Q, r: 0.09, half: 0.66, along: Q },
+  ...[5, 5.7, 6.4].map((x) => ({ n: "paraciclo", x, y: 42.75, r: 0.05, half: 0.24, along: Q })),
+  ...[25.45, 25.45].map((x, i) => ({ n: "parquimetro", x: x - 0.75, y: 44.6 + i * 4.6, ry: -Q, r: 0.07 })),
+  { n: "lixeira_ripas", x: 8.7, y: 38.9, r: 0.18 },
+  { n: "lixeira_ripas", x: 18.1, y: 38.9, r: 0.18 },
+  { n: "lixeira_ripas", x: 23.9, y: 50.4, r: 0.18 },
+  { n: "lixeira_ripas", x: 37.4, y: 38.9, r: 0.18 },
+  { n: "s_direcoes", x: 10.2, y: 43.6, r: 0.12 },
+  { n: "s_monumento", x: 20.5, y: 39.45, r: 0.4, half: 1.15, along: 0 },
+  ...[[31.2, 43.75], [37, 43.3]].map(([x, y]) => ({ n: "s_mesa_sol", x, y, r: 0.3, half: 0.3, along: 0 })),
+  ...[[5.9, 40.5], [16.6, 40.5], [32, 40.5]].map(([x, y]) => ({ n: "s_carro", x, y, r: 0.42, half: 0.45, along: 0 })),
+  ...[11.9, 12.5, 13.1].map((x) => ({ n: "s_vespa", x, y: 40.4, r: 0.18, half: 0.32, along: Q })),
   // v1.04: the park gets what a park needs: the covered stand, a drinking fountain, bins of slats, the finger post, hoops for bicycles by the metro
   { n: "arquibancada_coberta", x: 22.72, y: 27.2, r: 0.34, half: 1.1, along: Q },
   { n: "portal_mureta", x: 14.12, y: 17.36, r: 0.15, half: 0.28, along: 0 },
@@ -39804,6 +39834,7 @@ var CAMERAS = [
   { id: 6, name: "CAM 07 \xB7 SOUTH BANK", short: "South Bank", x: 15.5, y: 45, r: 11, zoom: 0.72, pole: { x: 15.9, y: 42.7 } }
 ];
 var METRO = { x0: 9, y0: 17, x1: 11, y1: 19 };
+var STATIONS = [{ ...METRO, k: "e_parque" }, { x0: 18, y0: 1, x1: 20, y1: 3, k: "e_praca" }, { x0: 0, y0: 38, x1: 2, y1: 40, k: "e_canal" }, { x0: 34, y0: 38, x1: 36, y1: 40, k: "e_sul" }];
 var BEER_TABLES = [{ x: 18.2, y: 45.1 }, { x: 22.2, y: 45.1 }, { x: 18.2, y: 48 }, { x: 22.2, y: 48 }];
 var STAND = { x: 22.55, y: 27.2 };
 var FOUNTAIN = { x: 16.5, y: 6.5 };
@@ -39947,7 +39978,7 @@ function buildCity() {
     }
   }
   for (const y of [2.4, 9.6]) decos.push({ kind: "lamp", x: 8.35, y }, { kind: "lamp", x: 23.65, y });
-  decos.push({ kind: "flowers", x: 13.5, y: 1.5 }, { kind: "flowers", x: 19.5, y: 1.5 });
+  decos.push({ kind: "flowers", x: 13.5, y: 1.5 });
   for (const [x, y, v] of [[10.5, 4.4, 0], [22.5, 4.4, 1], [10.5, 8.8, 1], [22.5, 9, 0]]) decos.push({ kind: "tree", x, y, v });
   const storeWall = "#9ad0f5";
   for (let i = 30; i <= 37; i++) {
@@ -40007,7 +40038,7 @@ function buildCity() {
     decos.push({ kind: "bikerack", x: r2.x, y: r2.y, v: r2.id });
     poi("bike_rack", r2.standX, r2.standY, 2);
   }
-  for (let j = METRO.y0; j < METRO.y1; j++) for (let i = METRO.x0; i < METRO.x1; i++) block(i, j, 1, "metro", "#d9ccb0");
+  for (const s of STATIONS) for (let j = s.y0; j < s.y1; j++) for (let i = s.x0; i < s.x1; i++) block(i, j, 1, "metro", "#d9ccb0");
   fill(21, 30, 23, 31, "path");
   fill(22, 29, 23, 29, "path");
   for (let i = 21; i <= 23; i++) for (let j = 30; j <= 31; j++) block(i, j, 2.6, "wc", "#d8c9ac");
@@ -40131,6 +40162,12 @@ function buildCity() {
   for (const [x, y] of [[20.2, 46.55], [24.3, 44], [16.8, 49.9], [24.3, 49.6], [0.7, 44.4], [0.7, 49.6], [7.9, 50.8], [29.5, 49.6]]) decos.push({ kind: "tree", x, y, v: 0 });
   for (const [x, y] of [[8.1, 43.3], [24.5, 43.1], [34.5, 43.1], [8.1, 49.6], [15.8, 48.2]]) decos.push({ kind: "lamp", x, y });
   for (const y of [38.6, 46.4]) decos.push({ kind: "lamp", x: 29.16, y }, { kind: "lamp", x: 24.84, y: y + 2.2 });
+  for (const [x, y] of [[9.9, 39.5], [23.5, 39.4], [30.6, 39.45], [38.9, 39.4], [2.6, 42.75], [19.2, 42.7], [31.4, 42.65], [38.8, 42.7], [30.7, 50.2], [32.9, 49.8], [36.6, 50.1], [38.9, 50.2]]) decos.push({ kind: "tree", x, y, v: 1 });
+  for (const [x, y, x2, y2] of [[3, 39.6, 8.1, 43.3], [12, 39.6, 8.1, 43.3], [21, 39.6, 24.5, 43.1], [33, 39.6, 34.5, 43.1]]) decos.push({ kind: "bunting", x, y, x2, y2 });
+  decos.push({ kind: "totem", x: 17.4, y: 2.35 }, { kind: "totem", x: 33.45, y: 39.35 });
+  poi("street_spot", 20.5, 2, 4);
+  poi("street_spot", 2.5, 39, 4);
+  poi("street_spot", 36.5, 39, 4);
   for (const [x, y] of [[9, 42.6], [16.3, 43.4], [34.6, 44.6]]) {
     decos.push({ kind: "bin", x, y });
     poi("bin", x, y - 0.5, 2);
@@ -41851,12 +41888,14 @@ var Transit = class {
     });
     const dj = app2 === "e" ? 25.1 - nose.x : app2 === "w" ? nose.x - 28.7 : nose.y - 16.7;
     if (dj >= -0.2 && dj < 6 && !who.in) {
-      const busy = [...this.cars.filter((c) => c !== who && ((c.go ?? 0) > this.sim.now || this.inJunction(c.x, c.y, lenOf(c.kind), c.a))).map((c) => ({ r: c.route })), ...who !== this.bus && this.bus.phase === "run" && this.bus.x + BUS_LINE.len / 2 > 25 && this.bus.x - BUS_LINE.len / 2 < 28.8 ? [{ r: "E" }] : []];
-      const clash = busy.some((b) => b.r !== route && !(["E", "W"].includes(b.r) && ["E", "W"].includes(route))) || this.exitFull(route, len, who);
+      const busy = [...this.cars.filter((c) => c !== who && ((c.go ?? 0) > this.sim.now || this.inJunction(c.x, c.y, lenOf(c.kind), c.a))).map((c) => ({ r: c.route, v: c.v })), ...who !== this.bus && this.bus.phase === "run" && this.bus.x + BUS_LINE.len / 2 > 25 && this.bus.x - BUS_LINE.len / 2 < 28.8 ? [{ r: "E", v: this.bus.v }] : []];
+      const others = busy.filter((b) => b.r !== route && !(["E", "W"].includes(b.r) && ["E", "W"].includes(route))), full = this.exitFull(route, len, who), me = who, now = this.sim.now;
+      if (who !== this.bus) me.held = others.length && !full && dj < 1 ? me.held ?? now : void 0;
+      const mine = me.held !== void 0 && now - me.held > 7e3 && others.every((b) => b.v < 0.05) && !this.cars.some((o) => o !== me && o.held !== void 0 && (o.held < me.held || o.held === me.held && o.id < me.id)), clash = others.length > 0 && !mine || full;
       if (clash) {
         if (dj < best) best = Math.max(0, dj);
       } else if (dj < 0.9 && who.v > 0.6 && best > 1) who.go = this.sim.now + 600;
-    }
+    } else if (who !== this.bus) who.held = void 0;
     return best;
   }
   /** the trams go first: nobody turns or drives across the rails while one is in the junction or could reach it before they are over. And a tram stays out until the
@@ -51407,7 +51446,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "1.06";
+var VERSION = "1.07";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
