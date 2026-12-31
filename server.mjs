@@ -39413,150 +39413,9 @@ var caroSpot = (k, turn) => {
 var onCarousel = (x, y) => Math.abs(Math.hypot(x - HUB.x, y - HUB.y) - CARO.r) < 0.3;
 var BAND = { x: 3, y: 26, near: 1.45, far: 4.6 };
 
-// shared/cast.ts
-var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
-var RESIDENTS = 40;
-var CAST = [
-  { id: "NPC_001", name: "Helena Duarte", age: 34, head: "bare", legs: "long", top: "orange", like: [1, 2, 1, 6, 7] },
-  { id: "NPC_002", name: "Ot\xE1vio Ferraz", age: 58, head: "bare", legs: "long", top: "yellow", like: [1, 7, 2, 9, 4] },
-  { id: "NPC_003", name: "Kwame Asante", age: 27, head: "bare", legs: "long", top: "orange", like: [5, 0, 3, 9, 5] },
-  { id: "NPC_004", name: "Rosa Quintela", age: 45, head: "bare", legs: "long", top: "red", like: [3, 0, 4, 5, 6] },
-  { id: "NPC_005", name: "Th\xE9o Lambert", age: 22, head: "bare", legs: "long", top: "teal", like: [0, 3, 5, 7, 6] },
-  { id: "NPC_006", name: "Ingrid Solberg", age: 38, head: "bare", legs: "long", top: "blue", like: [1, 3, 6, 7, 7] },
-  { id: "NPC_007", name: "Amara Diallo", age: 30, head: "bare", legs: "long", top: "purple", like: [4, 0, 7, 11, 2] },
-  { id: "NPC_008", name: "Baptiste Moreau", age: 41, head: "bare", legs: "long", top: "green", like: [2, 0, 0, 11, 1] },
-  { id: "NPC_009", name: "Dante Ricci", age: 29, head: "bare", legs: "long", top: "dark", like: [1, 0, 1, 11, 5] },
-  { id: "NPC_010", name: "Violeta Prado", age: 24, head: "bare", legs: "long", top: "dark", like: [0, 6, 2, 11, 7] },
-  { id: "NPC_011", name: "Armando Leal", age: 72, head: "bare", legs: "long", top: "white", like: [1, 4, 3, 10, 0] },
-  { id: "NPC_012", name: "Nilo Barroso", age: 49, head: "hat", hat: "a beanie", legs: "long", top: "blue", like: [2, 5, 4, 11, 0] },
-  { id: "NPC_013", name: "Samira Haddad", age: 28, head: "hat", hat: "a headscarf", legs: "long", top: "teal", like: [2, 0, 5, 7, 7] },
-  { id: "NPC_014", name: "Lucien Aubry", age: 50, head: "hat", hat: "a beret", legs: "long", top: "blue", like: [1, 2, 6, 7, 4] },
-  { id: "NPC_015", name: "Harpreet Gill", age: 44, head: "hat", hat: "a turban", legs: "long", top: "orange", like: [4, 0, 7, 9, 7] },
-  { id: "NPC_016", name: "Carmen Olivares", age: 52, head: "hat", hat: "a sun hat", legs: "long", top: "red", like: [2, 1, 0, 6, 7] },
-  { id: "NPC_017", name: "Marisol Reyes", age: 21, head: "bare", legs: "short", top: "yellow", like: [2, 1, 1, 1, 7] },
-  { id: "NPC_018", name: "Bento Cruz", age: 25, head: "bare", legs: "short", top: "red", like: [5, 0, 2, 6, 5] },
-  { id: "NPC_019", name: "Yumi Tanaka", age: 23, head: "bare", legs: "short", top: "pink", like: [0, 0, 3, 5, 2] },
-  { id: "NPC_020", name: "Flora Kerr", age: 31, head: "bare", legs: "short", top: "green", like: [0, 5, 4, 13, 4] },
-  { id: "NPC_021", name: "Caio Marinho", age: 22, head: "bare", legs: "short", top: "blue", like: [3, 3, 5, 7, 7] },
-  { id: "NPC_022", name: "Zuri Okafor", age: 25, head: "bare", legs: "short", top: "purple", like: [4, 0, 6, 4, 5] },
-  { id: "NPC_023", name: "Edgar Voss", age: 37, head: "bare", glasses: true, legs: "long", top: "dark", like: [1, 1, 7, 11, 7] },
-  { id: "NPC_024", name: "Beatriz Salles", age: 54, head: "bare", glasses: true, legs: "long", top: "white", like: [1, 4, 0, 10, 5] },
-  { id: "NPC_025", name: "Milton Rocha", age: 66, head: "bare", glasses: true, legs: "long", top: "blue", like: [5, 4, 1, 11, 4] },
-  { id: "NPC_026", name: "Priya Nair", age: 29, head: "bare", glasses: true, legs: "long", top: "teal", like: [3, 0, 2, 7, 0] },
-  { id: "NPC_027", name: "J\xFAlio Bastos", age: 33, head: "bare", glasses: true, legs: "long", top: "orange", like: [2, 0, 3, 6, 0] },
-  { id: "NPC_028", name: "Olga Petrova", age: 74, head: "bare", glasses: true, legs: "long", top: "pink", like: [0, 4, 4, 0, 2] },
-  { id: "NPC_029", name: "Viktor Hahn", age: 57, head: "hat", hat: "a felt hat", legs: "long", top: "dark", like: [1, 2, 5, 11, 5] },
-  { id: "NPC_030", name: "Malu Teixeira", age: 21, head: "hat", hat: "a cap", legs: "long", top: "dark", like: [4, 0, 6, 11, 2] },
-  { id: "NPC_031", name: "Sofia Bellini", age: 27, head: "bare", legs: "long", bag: "a handbag", top: "brown", like: [1, 1, 7, 5, 1] },
-  { id: "NPC_032", name: "Rafael Nunes", age: 24, head: "bare", legs: "long", bag: "a backpack", top: "yellow", like: [1, 2, 0, 9, 6] },
-  { id: "NPC_033", name: "Hiro Nakamura", age: 32, head: "bare", legs: "long", bag: "a shoulder bag", top: "blue", like: [1, 0, 1, 11, 7] },
-  { id: "NPC_034", name: "Nadine Mbaye", age: 43, head: "bare", legs: "long", bag: "a shoulder bag", top: "green", like: [5, 4, 2, 13, 5] },
-  { id: "NPC_035", name: "Henrique S\xE1", age: 46, head: "bare", glasses: true, legs: "long", bag: "a briefcase", top: "white", like: [1, 2, 3, 10, 0] },
-  { id: "NPC_036", name: "Lin Mei", age: 36, head: "bare", glasses: true, legs: "long", bag: "a handbag", top: "dark", like: [0, 0, 4, 11, 5] },
-  { id: "NPC_037", name: "Pedro Alencar", age: 28, head: "hat", hat: "a bicycle helmet", legs: "short", top: "blue", like: [2, 0, 5, 7, 5] },
-  { id: "NPC_038", name: "Tom\xE9 Carvalho", age: 63, head: "hat", hat: "a bucket hat", legs: "short", top: "green", like: [2, 4, 6, 13, 7] },
-  { id: "NPC_039", name: "Clarice Weiss", age: 23, head: "bare", glasses: true, legs: "short", top: "orange", like: [1, 1, 7, 9, 6] },
-  { id: "NPC_040", name: "Gil Fontoura", age: 64, head: "bare", glasses: true, legs: "short", top: "red", like: [2, 4, 0, 6, 6] },
-  // not residents: the patrol officer and the people behind the counters (shared/staff.ts)
-  { id: "c_policia", head: "hat", hat: "a police cap", legs: "long", top: "blue", like: [2, 0, 0, 3, 1] },
-  { id: "c_cafe", head: "bare", legs: "long", like: [2, 1, 0, 1, 0] },
-  { id: "c_tia", head: "bare", legs: "long", like: [1, 3, 1, 4, 1] },
-  { id: "c_jardim", head: "hat", hat: "a cap", legs: "short", like: [3, 0, 2, 7, 2] },
-  { id: "c_pipoca", head: "bare", legs: "short", like: [0, 2, 3, 0, 3] },
-  { id: "c_nerd", head: "bare", glasses: true, legs: "long", like: [2, 4, 4, 3, 4] },
-  // the band in the gazebo on the lake: nobody else in town looks like them
-  { id: "c_violao", head: "hat", hat: "a straw hat", legs: "long", like: [4, 4, 0, 5, 1] },
-  { id: "c_sanfona", head: "hat", hat: "a beret", legs: "long", like: [0, 3, 1, 4, 2] },
-  { id: "c_baixo", head: "hat", hat: "a flat cap", glasses: true, legs: "long", like: [3, 0, 2, 3, 0] }
-];
-var castOf = (id) => CAST.findIndex((c) => c.id === id);
-var OFFICER_CAST = castOf("c_policia");
-function lookFor(id, cast) {
-  const [skin, hair, hairStyle, shirt, pants] = CAST[cast].like, c = CAST[cast];
-  return { id, skin, hair, hairStyle, shirt, pants, hat: c.head === "hat" ? 1 : 0, bag: !!c.bag, acc: c.glasses ? 1 : 0, cast };
-}
-function dealCast(n, r, taken = []) {
-  const mix2 = (a) => {
-    const b = [...a];
-    for (let i = b.length - 1; i > 0; i--) {
-      const j = Math.floor(r() * (i + 1));
-      [b[i], b[j]] = [b[j], b[i]];
-    }
-    return b;
-  };
-  const kinds = /* @__PURE__ */ new Map();
-  for (let k = 0; k < RESIDENTS; k++) if (!taken.includes(k)) {
-    const q = kindOf(k);
-    kinds.set(q, [...kinds.get(q) ?? [], k]);
-  }
-  if (taken.length) {
-    const here = new Set(taken.map(kindOf)), free2 = mix2([...kinds.values()].flat()), l = [...free2.filter((k) => here.has(kindOf(k))), ...free2.filter((k) => !here.has(kindOf(k)))].slice(0, n);
-    return l.length < n ? [...l, ...dealCast(n - l.length, r)] : l;
-  }
-  if (n > RESIDENTS) return [...dealCast(RESIDENTS, r), ...dealCast(n - RESIDENTS, r)];
-  const groups = mix2([...kinds.values()].map(mix2)), out = [];
-  let g2 = Math.min(groups.length, Math.max(1, Math.floor(n / 2) - Math.floor(r() * 3)));
-  while (g2 < groups.length && groups.slice(0, g2).reduce((s, q) => s + q.length, 0) < n) g2++;
-  const used = groups.slice(0, g2);
-  for (const q of used) out.push(...q.slice(0, 2));
-  out.push(...mix2(used.flatMap((q) => q.slice(2))));
-  return mix2(out.slice(0, n));
-}
-function anotherCast(now, worn, r) {
-  const s = CAST[now].like[0], free2 = Array.from({ length: RESIDENTS }, (_, k) => k).filter((k) => k !== now), cost = (k) => worn.filter((w) => w === k).length * 10 + Math.abs(CAST[k].like[0] - s) * 1.5 + (worn.some((w) => w !== k && kindOf(w) === kindOf(k)) ? 0 : 2) + r() * 3;
-  return free2.map((k) => [cost(k), k]).sort((a, b) => a[0] - b[0])[0][1];
-}
-function toneOf(a) {
-  return CAST[a.cast ?? 0].top ?? SHIRT_TONE[a.shirt % SHIRT_TONE.length];
-}
-var HUES = { "warm-coloured top": ["red", "orange", "yellow", "pink", "brown"], "cool-coloured top": ["green", "teal", "blue", "purple"], "plain light or dark top": ["white", "dark"] };
-var hueOf = (t) => Object.keys(HUES).find((k) => HUES[k].includes(t));
-var exactTop = (a) => ({ kind: "top", text: `${toneOf(a)} top` });
-function traitsOf(a) {
-  const c = CAST[a.cast ?? 0], t = [];
-  t.push({ kind: "head", text: c.head === "hat" ? "wore something on their head" : "had nothing on their head" });
-  t.push({ kind: "top", text: hueOf(toneOf(a)) });
-  t.push({ kind: "legs", text: c.legs === "short" ? "shorts or a skirt" : "long trousers" });
-  t.push({ kind: "glasses", text: c.glasses ? "wore glasses" : "no glasses" });
-  if (c.bag) t.push({ kind: "bag", text: "carried a bag of their own" });
-  return t;
-}
-var kindOf = (k) => traitsOf({ cast: k }).map((t) => t.text).join("|");
-function wrongTrait(t, r) {
-  if (t.kind === "top") {
-    const o = Object.keys(HUES).filter((x) => x !== t.text);
-    return { kind: "top", text: o[Math.floor(r() * o.length)] };
-  }
-  const flip = { "wore something on their head": "had nothing on their head", "had nothing on their head": "wore something on their head", "shorts or a skirt": "long trousers", "long trousers": "shorts or a skirt", "wore glasses": "no glasses", "no glasses": "wore glasses" };
-  return { kind: t.kind, text: flip[t.text] ?? t.text };
-}
-
-// shared/staff.ts
-var STAFF = [
-  { job: "barista", x: 3.05, y: 2.06, dir: 2, cast: castOf("c_cafe"), skin: 2, hair: 1, apron: "#2f9e90", at: { x: 3.5, y: 3.4 } },
-  { job: "cashier", x: 37.42, y: 8.75, dir: 4, cast: castOf("c_tia"), skin: 1, hair: 3, apron: "#ff8f4a", at: { x: 35.4, y: 8.6 } },
-  { job: "flowers", x: 12.15, y: 9.74, dir: 2, cast: castOf("c_jardim"), skin: 3, hair: 0, apron: "#4f9f5f", at: { x: 12, y: 11.4 }, solid: true },
-  { job: "icecream", x: 15.62, y: 31.28, dir: 6, cast: castOf("c_pipoca"), skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 15.5, y: 29.55 }, solid: true },
-  { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: castOf("c_nerd"), skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } }
-];
-var BANDMEN = [{ plays: "violao", cast: castOf("c_violao"), x: 2.86, y: 26.62, dir: 2 }, { plays: "sanfona", cast: castOf("c_sanfona"), x: 3.62, y: 26, dir: 0 }, { plays: "contrabaixo", cast: castOf("c_baixo"), x: 2.66, y: 25.62, dir: 1 }];
-
-// shared/hides.ts
-var HIDES = [
-  { id: 0, kind: "bush", x: 0.7, y: 22.1, px: 1.4, py: 21.85, name: "bush by the lake" },
-  { id: 1, kind: "bush", x: 12.7, y: 31, px: 12.7, py: 30.3, name: "bush at the south wall of the park" },
-  { id: 2, kind: "bush", x: 1.3, y: 17.75, px: 0.75, py: 18.25, name: "bush by the cafe stop" },
-  { id: 3, kind: "bush", x: 39.2, y: 3.2, px: 38.55, py: 3.7, name: "bush behind the store" },
-  { id: 4, kind: "bush", x: 9.4, y: 1.6, px: 9, py: 1.05, name: "bush in the corner of the plaza" },
-  { id: 5, kind: "car", x: 24.5, y: 29.3, px: 25.5, py: 29, name: "parked car on the avenue" },
-  { id: 6, kind: "bin", x: 29.45, y: 23.2, px: 29.4, py: 22.2, name: "container in the alley" },
-  { id: 7, kind: "sheets", x: 38.4, y: 25.55, px: 39.5, py: 25.5, name: "sheets of the laundry" }
-];
-var HIDE = { breath: 6, recover: 0.75, max: 26e3, reach: 1.15, find: 2.1, again: 22e3 };
-var hideNear = (x, y) => HIDES.map((h) => ({ h, d: Math.hypot(h.x - x, h.y - y) })).filter((q) => q.d <= HIDE.reach).sort((p, q) => p.d - q.d)[0]?.h;
-
 // shared/details.ts
 var Q = Math.PI / 2;
+var MARKET = [{ n: "banca_fruta", x: 18.75, y: 40.42 }, { n: "banca_louca", x: 20.25, y: 40.42 }, { n: "banca_queijo", x: 22.35, y: 40.42 }, { n: "banca_peixe", x: 23.85, y: 40.42 }];
 var DETAILS = [
   { n: "armario", x: 24.22, y: 9.3, ry: Q, r: 0.2, half: 0.16, along: Q },
   { n: "armario", x: 29.5, y: 8.7, ry: -Q, r: 0.2, half: 0.16, along: Q },
@@ -39568,13 +39427,12 @@ var DETAILS = [
   { n: "pl_vaga", x: 25.86, y: 13.15, ry: 0, r: 0.05 },
   { n: "pl_vaga", x: 25.86, y: 21.2, ry: 0, r: 0.05 },
   { n: "carregador", x: 24.84, y: 28.03, ry: Q, r: 0.16 },
-  { n: "carregador_livre", x: 24.82, y: 19.25, ry: Q, r: 0.16 },
   { n: "recicla", x: 29.5, y: 29.35, ry: -Q, r: 0.19, half: 0.36, along: Q },
   { n: "recicla", x: 24.5, y: 6.55, ry: Q, r: 0.19, half: 0.36, along: Q },
   { n: "bicicletario", x: 24.45, y: 24.75, ry: Q, r: 0.3, half: 0.42, along: Q },
   { n: "painel", x: 4.6, y: 12.68, r: 0.06 },
   { n: "mural", x: 30.42, y: 11.2, r: 0.1, half: 0.5, along: 0 },
-  { n: "obra", x: 18.95, y: 12.42, r: 0.32, half: 0.62, along: 0 },
+  { n: "obra", x: 34.6, y: 32.95, r: 0.32, half: 0.62, along: 0 },
   { n: "carrinho", x: 38.4, y: 10.5, ry: 0.5, r: 0.24 },
   { n: "caixotes", x: 13.4, y: 10.55, ry: -0.2, r: 0.2, half: 0.2, along: 0 },
   { n: "caixas", x: 29.45, y: 9.95, ry: 0.2, r: 0.22, half: 0.12, along: 0 },
@@ -39596,7 +39454,6 @@ var DETAILS = [
   { n: "pl_30", x: 1.6, y: 16.13, ry: -Q, r: 0.05 },
   { n: "pl_30", x: 39.6, y: 13.87, ry: Q, r: 0.05 },
   { n: "pl_eletrico", x: 24.82, y: 29.75, ry: Q, r: 0.05 },
-  { n: "pl_eletrico", x: 24.82, y: 20.75, ry: Q, r: 0.05 },
   { n: "pl_moto", x: 24.88, y: 12.8, ry: Q, r: 0.05 },
   { n: "vespa", x: 25.5, y: 11.38, ry: -Q, r: 0.2, half: 0.32, along: 0 },
   { n: "vespa", x: 25.5, y: 12, ry: -Q, r: 0.2, half: 0.32, along: 0 },
@@ -39605,9 +39462,8 @@ var DETAILS = [
   { n: "fonte_beber", x: 22.5, y: 5.6, r: 0.3 },
   { n: "cabine_livros", x: 9.4, y: 3.15, ry: Q, r: 0.27 },
   { n: "bilheteria", x: 7.75, y: 12.5, r: 0.17 },
-  { n: "paraciclo", x: 15.4, y: 12.35, r: 0.05, half: 0.24, along: Q },
-  { n: "paraciclo", x: 16.1, y: 12.35, r: 0.05, half: 0.24, along: Q },
-  { n: "paraciclo", x: 16.8, y: 12.35, r: 0.05, half: 0.24, along: Q },
+  { n: "paraciclo", x: 31.2, y: 26.25, r: 0.05, half: 0.24, along: Q },
+  { n: "paraciclo", x: 31.9, y: 26.25, r: 0.05, half: 0.24, along: Q },
   { n: "barraca_flor", x: 12.6, y: 2.55, ry: Math.PI / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
   { n: "barraca_pao", x: 20.6, y: 10.05, ry: -Math.PI * 3 / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
   { n: "relogio_rua", x: 12.7, y: 12.35, r: 0.17 },
@@ -39616,7 +39472,6 @@ var DETAILS = [
   // v1.00: the finger post of the square, the map of the town at the park gate, a luggage trolley at the tram stop
   { n: "seta", x: 20.3, y: 12.45, r: 0.07 },
   { n: "mapa_painel", x: 14.7, y: 18.8, ry: 0, r: 0.07, half: 0.48, along: 0 },
-  { n: "carrinho_mala", x: 9.75, y: 12.45, ry: 0.5, r: 0.22 },
   // the park by the lake: posts of the bars, the carved board where the paths meet, hydrangeas between the path and the water
   ...[13.8, 15.15, 16.5, 17.85, 19.2].flatMap((x) => [20.04, 20.66].map((y) => ({ n: "poste_barra", x, y, r: 0.055 }))),
   { n: "eliptico", x: 13.75, y: 23.25, ry: 0.5, r: 0.26 },
@@ -39695,9 +39550,9 @@ var DETAILS = [
   { n: "lixeira_ripas", x: 23.9, y: 50.4, r: 0.18 },
   { n: "lixeira_ripas", x: 37.4, y: 38.9, r: 0.18 },
   { n: "s_direcoes", x: 10.2, y: 43.6, r: 0.12 },
-  { n: "s_monumento", x: 20.5, y: 39.45, r: 0.4, half: 1.15, along: 0 },
+  { n: "s_monumento", x: 31.3, y: 39.45, r: 0.4, half: 1.15, along: 0 },
   ...[[31.2, 43.75], [37, 43.3]].map(([x, y]) => ({ n: "s_mesa_sol", x, y, r: 0.3, half: 0.3, along: 0 })),
-  ...[[5.9, 40.5], [16.6, 40.5], [32, 40.5]].map(([x, y]) => ({ n: "s_carro", x, y, r: 0.42, half: 0.45, along: 0 })),
+  ...[[5.9, 40.5], [16.6, 40.5]].map(([x, y]) => ({ n: "s_carro", x, y, r: 0.42, half: 0.45, along: 0 })),
   ...[11.9, 12.5, 13.1].map((x) => ({ n: "s_vespa", x, y: 40.4, r: 0.18, half: 0.32, along: Q })),
   // v1.04: the park gets what a park needs: the covered stand, a drinking fountain, bins of slats, the finger post, hoops for bicycles by the metro
   { n: "arquibancada_coberta", x: 22.72, y: 27.2, r: 0.34, half: 1.1, along: Q },
@@ -39708,13 +39563,190 @@ var DETAILS = [
   { n: "lixeira_ripas", x: 20.45, y: 20.6, r: 0.18 },
   { n: "lixeira_ripas", x: 9, y: 28.4, r: 0.18 },
   { n: "lixeira_ripas", x: 10.75, y: 19.75, r: 0.18 },
-  { n: "paraciclo", x: 7.4, y: 17.6, r: 0.05, half: 0.24, along: Q },
-  { n: "paraciclo", x: 7.85, y: 17.6, r: 0.05, half: 0.24, along: Q },
-  { n: "paraciclo", x: 8.3, y: 17.6, r: 0.05, half: 0.24, along: Q },
   { n: "cavalete", x: 35.3, y: 28.45, ry: Q, r: 0.17 },
-  { n: "bici_velha", x: 31.6, y: 18.76, ry: -Q, r: 0.13, half: 0.5, along: 0 }
+  { n: "bici_velha", x: 31.6, y: 18.76, ry: -Q, r: 0.13, half: 0.5, along: 0 },
+  // v1.09, a more even town: the market in the street of the South Bank, the painter on the quay, benches' neighbours on the north quay, the yard and the back street in the east (client/src/three/feira.ts)
+  ...MARKET.map((m) => ({ n: "s_banca", x: m.x, y: m.y, r: 0.34, half: 0.34, along: 0 })),
+  { n: "s_cavalete", x: 22.2, y: 37.5, ry: -0.55, r: 0.2, half: 0.12, along: 0 },
+  ...[1.15, -1.15].map((s) => ({ n: "s_varal", x: 32.2 + s, y: 49.55, r: 0.06, half: 0.16, along: Q })),
+  ...[[38.7, 7.1], [32, 27.35], [36.4, 44.9 - 1.3]].map(([x, y]) => ({ n: "s_mesa_sol", x, y, r: 0.3, half: 0.3, along: 0 })),
+  ...[[8, 33.1], [16.2, 33.1], [22.6, 33.1], [30.2, 33.1], [38.6, 33.1], [33, 11.35]].map(([x, y]) => ({ n: "s_pote", x, y, r: 0.22 })),
+  { n: "hort_b", x: 38.35, y: 3.4, r: 0.24 },
+  { n: "hort_d", x: 38.4, y: 9.55, r: 0.22 },
+  { n: "hort_a", x: 30.6, y: 1.4, r: 0.24 },
+  { n: "hort_c", x: 36.9, y: 1.3, r: 0.24 },
+  { n: "hort_a", x: 33.6, y: 27.35, r: 0.22 },
+  { n: "hort_d", x: 30.6, y: 27.35, r: 0.22 },
+  { n: "hort_b", x: 20.4, y: 31.35, r: 0.22 },
+  { n: "hort_c", x: 36, y: 31.4, r: 0.22 },
+  { n: "horta", x: 38.75, y: 2.35, r: 0.38, half: 0.42, along: 0 },
+  // v1.10, the European districts: names with eu_ are drawn by client/src/three/paises.ts, s_eu_ only marks what is drawn elsewhere
+  ...[[8.9, 11], [14.1, 1.15], [21.6, 8.8]].map(([x, y]) => ({ n: "eu_coluna_cartaz", x, y, r: 0.4 })),
+  { n: "eu_livreiro", x: 17, y: 12, r: 0.27, half: 0.85, along: 0 },
+  { n: "eu_livreiro", x: 8.9, y: 9.2, ry: Q, r: 0.27, half: 0.85, along: Q },
+  { n: "eu_tulipas", x: 36.25, y: 29.25, ry: Q, r: 0.24, half: 0.6, along: Q },
+  { n: "eu_onibus_cha", x: 3.6, y: 30.3, r: 0.57, half: 1.2, along: 0 },
+  ...[2.45, 4.55].map((x) => ({ n: "s_eu_mesa", x, y: 31.75, r: 0.28, half: 0.35, along: 0 })),
+  { n: "eu_cabine_vermelha", x: 17.75, y: 32.65, r: 0.34 },
+  { n: "eu_cabine_vermelha", x: 11.7, y: 28.2, r: 0.34 },
+  { n: "eu_correio_vermelho", x: 18.35, y: 32.65, r: 0.22 },
+  { n: "eu_roseiral", x: 9.75, y: 30.5, r: 0 },
+  ...[-1.5, 1.5].map((s) => ({ n: "s_eu_rosas", x: 9.75 + s, y: 30.5, r: 0.4, half: 0.33, along: 0 })),
+  ...[-0.62, 0.62].map((s) => ({ n: "s_eu_arco", x: 9.75 + s, y: 30.5, r: 0.05, half: 0.25, along: Q })),
+  { n: "eu_quiosque_nata", x: 7.65, y: 19.45, r: 0.72 },
+  { n: "eu_galo", x: 5.2, y: 17.9, r: 0.34 },
+  { n: "s_eu_mastro", x: 20.2, y: 46.55, r: 0.55 },
+  { n: "s_eu_pretzel", x: 8.5, y: 44.25, r: 0.42, half: 0.2, along: 0 },
+  ...[[8, 42.5], [15.6, 50.9], [24.7, 42.6], [29.4, 42.8], [34.2, 42.9]].map(([x, y]) => ({ n: "s_eu_bandeira", x, y, r: 0.1 }))
 ];
 var GARDEN_FENCE = [[24.98, 0.4, 24.98, 1.9], [24.98, 7.5, 24.98, 8.8], [0.3, 17.03, 4.9, 17.03], [23.98, 18.4, 23.98, 20.9], [23.98, 25.45, 23.98, 29.8], [5.5, 17.03, 6.95, 17.03], [14.55, 17.3, 16, 17.3], [19.95, 17.3, 21.3, 17.3], [29.02, 0.4, 29.02, 4.7], [29.02, 7.4, 29.02, 8.2], [29.02, 19, 29.02, 21.4]];
+
+// shared/cast.ts
+var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
+var RESIDENTS = 40;
+var CAST = [
+  { id: "NPC_001", name: "Helena Duarte", age: 34, head: "bare", legs: "long", top: "orange", like: [1, 2, 1, 6, 7] },
+  { id: "NPC_002", name: "Ot\xE1vio Ferraz", age: 58, head: "bare", legs: "long", top: "yellow", like: [1, 7, 2, 9, 4] },
+  { id: "NPC_003", name: "Kwame Asante", age: 27, head: "bare", legs: "long", top: "orange", like: [5, 0, 3, 9, 5] },
+  { id: "NPC_004", name: "Rosa Quintela", age: 45, head: "bare", legs: "long", top: "red", like: [3, 0, 4, 5, 6] },
+  { id: "NPC_005", name: "Th\xE9o Lambert", age: 22, head: "bare", legs: "long", top: "teal", like: [0, 3, 5, 7, 6] },
+  { id: "NPC_006", name: "Ingrid Solberg", age: 38, head: "bare", legs: "long", top: "blue", like: [1, 3, 6, 7, 7] },
+  { id: "NPC_007", name: "Amara Diallo", age: 30, head: "bare", legs: "long", top: "purple", like: [4, 0, 7, 11, 2] },
+  { id: "NPC_008", name: "Baptiste Moreau", age: 41, head: "bare", legs: "long", top: "green", like: [2, 0, 0, 11, 1] },
+  { id: "NPC_009", name: "Dante Ricci", age: 29, head: "bare", legs: "long", top: "dark", like: [1, 0, 1, 11, 5] },
+  { id: "NPC_010", name: "Violeta Prado", age: 24, head: "bare", legs: "long", top: "dark", like: [0, 6, 2, 11, 7] },
+  { id: "NPC_011", name: "Armando Leal", age: 72, head: "bare", legs: "long", top: "white", like: [1, 4, 3, 10, 0] },
+  { id: "NPC_012", name: "Nilo Barroso", age: 49, head: "hat", hat: "a beanie", legs: "long", top: "blue", like: [2, 5, 4, 11, 0] },
+  { id: "NPC_013", name: "Samira Haddad", age: 28, head: "hat", hat: "a headscarf", legs: "long", top: "teal", like: [2, 0, 5, 7, 7] },
+  { id: "NPC_014", name: "Lucien Aubry", age: 50, head: "hat", hat: "a beret", legs: "long", top: "blue", like: [1, 2, 6, 7, 4] },
+  { id: "NPC_015", name: "Harpreet Gill", age: 44, head: "hat", hat: "a turban", legs: "long", top: "orange", like: [4, 0, 7, 9, 7] },
+  { id: "NPC_016", name: "Carmen Olivares", age: 52, head: "hat", hat: "a sun hat", legs: "long", top: "red", like: [2, 1, 0, 6, 7] },
+  { id: "NPC_017", name: "Marisol Reyes", age: 21, head: "bare", legs: "short", top: "yellow", like: [2, 1, 1, 1, 7] },
+  { id: "NPC_018", name: "Bento Cruz", age: 25, head: "bare", legs: "short", top: "red", like: [5, 0, 2, 6, 5] },
+  { id: "NPC_019", name: "Yumi Tanaka", age: 23, head: "bare", legs: "short", top: "pink", like: [0, 0, 3, 5, 2] },
+  { id: "NPC_020", name: "Flora Kerr", age: 31, head: "bare", legs: "short", top: "green", like: [0, 5, 4, 13, 4] },
+  { id: "NPC_021", name: "Caio Marinho", age: 22, head: "bare", legs: "short", top: "blue", like: [3, 3, 5, 7, 7] },
+  { id: "NPC_022", name: "Zuri Okafor", age: 25, head: "bare", legs: "short", top: "purple", like: [4, 0, 6, 4, 5] },
+  { id: "NPC_023", name: "Edgar Voss", age: 37, head: "bare", glasses: true, legs: "long", top: "dark", like: [1, 1, 7, 11, 7] },
+  { id: "NPC_024", name: "Beatriz Salles", age: 54, head: "bare", glasses: true, legs: "long", top: "white", like: [1, 4, 0, 10, 5] },
+  { id: "NPC_025", name: "Milton Rocha", age: 66, head: "bare", glasses: true, legs: "long", top: "blue", like: [5, 4, 1, 11, 4] },
+  { id: "NPC_026", name: "Priya Nair", age: 29, head: "bare", glasses: true, legs: "long", top: "teal", like: [3, 0, 2, 7, 0] },
+  { id: "NPC_027", name: "J\xFAlio Bastos", age: 33, head: "bare", glasses: true, legs: "long", top: "orange", like: [2, 0, 3, 6, 0] },
+  { id: "NPC_028", name: "Olga Petrova", age: 74, head: "bare", glasses: true, legs: "long", top: "pink", like: [0, 4, 4, 0, 2] },
+  { id: "NPC_029", name: "Viktor Hahn", age: 57, head: "hat", hat: "a felt hat", legs: "long", top: "dark", like: [1, 2, 5, 11, 5] },
+  { id: "NPC_030", name: "Malu Teixeira", age: 21, head: "hat", hat: "a cap", legs: "long", top: "dark", like: [4, 0, 6, 11, 2] },
+  { id: "NPC_031", name: "Sofia Bellini", age: 27, head: "bare", legs: "long", bag: "a handbag", top: "brown", like: [1, 1, 7, 5, 1] },
+  { id: "NPC_032", name: "Rafael Nunes", age: 24, head: "bare", legs: "long", bag: "a backpack", top: "yellow", like: [1, 2, 0, 9, 6] },
+  { id: "NPC_033", name: "Hiro Nakamura", age: 32, head: "bare", legs: "long", bag: "a shoulder bag", top: "blue", like: [1, 0, 1, 11, 7] },
+  { id: "NPC_034", name: "Nadine Mbaye", age: 43, head: "bare", legs: "long", bag: "a shoulder bag", top: "green", like: [5, 4, 2, 13, 5] },
+  { id: "NPC_035", name: "Henrique S\xE1", age: 46, head: "bare", glasses: true, legs: "long", bag: "a briefcase", top: "white", like: [1, 2, 3, 10, 0] },
+  { id: "NPC_036", name: "Lin Mei", age: 36, head: "bare", glasses: true, legs: "long", bag: "a handbag", top: "dark", like: [0, 0, 4, 11, 5] },
+  { id: "NPC_037", name: "Pedro Alencar", age: 28, head: "hat", hat: "a bicycle helmet", legs: "short", top: "blue", like: [2, 0, 5, 7, 5] },
+  { id: "NPC_038", name: "Tom\xE9 Carvalho", age: 63, head: "hat", hat: "a bucket hat", legs: "short", top: "green", like: [2, 4, 6, 13, 7] },
+  { id: "NPC_039", name: "Clarice Weiss", age: 23, head: "bare", glasses: true, legs: "short", top: "orange", like: [1, 1, 7, 9, 6] },
+  { id: "NPC_040", name: "Gil Fontoura", age: 64, head: "bare", glasses: true, legs: "short", top: "red", like: [2, 4, 0, 6, 6] },
+  // not residents: the patrol officer and the people behind the counters (shared/staff.ts)
+  { id: "c_policia", head: "hat", hat: "a police cap", legs: "long", top: "blue", like: [2, 0, 0, 3, 1] },
+  { id: "c_cafe", head: "bare", legs: "long", like: [2, 1, 0, 1, 0] },
+  { id: "c_tia", head: "bare", legs: "long", like: [1, 3, 1, 4, 1] },
+  { id: "c_jardim", head: "hat", hat: "a cap", legs: "short", like: [3, 0, 2, 7, 2] },
+  { id: "c_pipoca", head: "bare", legs: "short", like: [0, 2, 3, 0, 3] },
+  { id: "c_nerd", head: "bare", glasses: true, legs: "long", like: [2, 4, 4, 3, 4] },
+  // the band in the gazebo on the lake: nobody else in town looks like them
+  { id: "c_violao", head: "hat", hat: "a straw hat", legs: "long", like: [4, 4, 0, 5, 1] },
+  { id: "c_sanfona", head: "hat", hat: "a beret", legs: "long", like: [0, 3, 1, 4, 2] },
+  { id: "c_baixo", head: "hat", hat: "a flat cap", glasses: true, legs: "long", like: [3, 0, 2, 3, 0] },
+  // the market stalls and the painter on the quay (v1.09): scenery as well, with looks of their own
+  { id: "c_pintora", head: "hat", hat: "a sun hat", legs: "long", like: [1, 4, 0, 2, 1] },
+  { id: "c_feirante", head: "bare", legs: "long", like: [3, 1, 0, 4, 1] }
+];
+var castOf = (id) => CAST.findIndex((c) => c.id === id);
+var OFFICER_CAST = castOf("c_policia");
+function lookFor(id, cast) {
+  const [skin, hair, hairStyle, shirt, pants] = CAST[cast].like, c = CAST[cast];
+  return { id, skin, hair, hairStyle, shirt, pants, hat: c.head === "hat" ? 1 : 0, bag: !!c.bag, acc: c.glasses ? 1 : 0, cast };
+}
+function dealCast(n, r, taken = []) {
+  const mix2 = (a) => {
+    const b = [...a];
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+  const kinds = /* @__PURE__ */ new Map();
+  for (let k = 0; k < RESIDENTS; k++) if (!taken.includes(k)) {
+    const q = kindOf(k);
+    kinds.set(q, [...kinds.get(q) ?? [], k]);
+  }
+  if (taken.length) {
+    const here = new Set(taken.map(kindOf)), free2 = mix2([...kinds.values()].flat()), l = [...free2.filter((k) => here.has(kindOf(k))), ...free2.filter((k) => !here.has(kindOf(k)))].slice(0, n);
+    return l.length < n ? [...l, ...dealCast(n - l.length, r)] : l;
+  }
+  if (n > RESIDENTS) return [...dealCast(RESIDENTS, r), ...dealCast(n - RESIDENTS, r)];
+  const groups = mix2([...kinds.values()].map(mix2)), out = [];
+  let g2 = Math.min(groups.length, Math.max(1, Math.floor(n / 2) - Math.floor(r() * 3)));
+  while (g2 < groups.length && groups.slice(0, g2).reduce((s, q) => s + q.length, 0) < n) g2++;
+  const used = groups.slice(0, g2);
+  for (const q of used) out.push(...q.slice(0, 2));
+  out.push(...mix2(used.flatMap((q) => q.slice(2))));
+  return mix2(out.slice(0, n));
+}
+function anotherCast(now, worn, r) {
+  const s = CAST[now].like[0], free2 = Array.from({ length: RESIDENTS }, (_, k) => k).filter((k) => k !== now), cost = (k) => worn.filter((w) => w === k).length * 10 + Math.abs(CAST[k].like[0] - s) * 1.5 + (worn.some((w) => w !== k && kindOf(w) === kindOf(k)) ? 0 : 2) + r() * 3;
+  return free2.map((k) => [cost(k), k]).sort((a, b) => a[0] - b[0])[0][1];
+}
+function toneOf(a) {
+  return CAST[a.cast ?? 0].top ?? SHIRT_TONE[a.shirt % SHIRT_TONE.length];
+}
+var HUES = { "warm-coloured top": ["red", "orange", "yellow", "pink", "brown"], "cool-coloured top": ["green", "teal", "blue", "purple"], "plain light or dark top": ["white", "dark"] };
+var hueOf = (t) => Object.keys(HUES).find((k) => HUES[k].includes(t));
+var exactTop = (a) => ({ kind: "top", text: `${toneOf(a)} top` });
+function traitsOf(a) {
+  const c = CAST[a.cast ?? 0], t = [];
+  t.push({ kind: "head", text: c.head === "hat" ? "wore something on their head" : "had nothing on their head" });
+  t.push({ kind: "top", text: hueOf(toneOf(a)) });
+  t.push({ kind: "legs", text: c.legs === "short" ? "shorts or a skirt" : "long trousers" });
+  t.push({ kind: "glasses", text: c.glasses ? "wore glasses" : "no glasses" });
+  if (c.bag) t.push({ kind: "bag", text: "carried a bag of their own" });
+  return t;
+}
+var kindOf = (k) => traitsOf({ cast: k }).map((t) => t.text).join("|");
+function wrongTrait(t, r) {
+  if (t.kind === "top") {
+    const o = Object.keys(HUES).filter((x) => x !== t.text);
+    return { kind: "top", text: o[Math.floor(r() * o.length)] };
+  }
+  const flip = { "wore something on their head": "had nothing on their head", "had nothing on their head": "wore something on their head", "shorts or a skirt": "long trousers", "long trousers": "shorts or a skirt", "wore glasses": "no glasses", "no glasses": "wore glasses" };
+  return { kind: t.kind, text: flip[t.text] ?? t.text };
+}
+
+// shared/staff.ts
+var STAFF = [
+  { job: "barista", x: 3.05, y: 2.06, dir: 2, cast: castOf("c_cafe"), skin: 2, hair: 1, apron: "#2f9e90", at: { x: 3.5, y: 3.4 } },
+  { job: "cashier", x: 37.42, y: 8.75, dir: 4, cast: castOf("c_tia"), skin: 1, hair: 3, apron: "#ff8f4a", at: { x: 35.4, y: 8.6 } },
+  { job: "flowers", x: 12.15, y: 9.74, dir: 2, cast: castOf("c_jardim"), skin: 3, hair: 0, apron: "#4f9f5f", at: { x: 12, y: 11.4 }, solid: true },
+  { job: "icecream", x: 15.62, y: 31.28, dir: 6, cast: castOf("c_pipoca"), skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 15.5, y: 29.55 }, solid: true },
+  { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: castOf("c_nerd"), skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } },
+  { job: "market", x: 21.3, y: 40.5, dir: 2, cast: castOf("c_feirante"), skin: 3, hair: 0, apron: "#3f9a5a", at: { x: 21.3, y: 41.3 }, solid: true },
+  { job: "painter", x: 22.82, y: 38, dir: 5, cast: castOf("c_pintora"), skin: 0, hair: 1, apron: "", at: { x: 21.6, y: 38.3 }, solid: true }
+];
+var BANDMEN = [{ plays: "violao", cast: castOf("c_violao"), x: 2.86, y: 26.62, dir: 2 }, { plays: "sanfona", cast: castOf("c_sanfona"), x: 3.62, y: 26, dir: 0 }, { plays: "contrabaixo", cast: castOf("c_baixo"), x: 2.66, y: 25.62, dir: 1 }];
+
+// shared/hides.ts
+var HIDES = [
+  { id: 0, kind: "bush", x: 0.7, y: 22.1, px: 1.4, py: 21.85, name: "bush by the lake" },
+  { id: 1, kind: "bush", x: 12.7, y: 31, px: 12.7, py: 30.3, name: "bush at the south wall of the park" },
+  { id: 2, kind: "bush", x: 1.3, y: 17.75, px: 0.75, py: 18.25, name: "bush by the cafe stop" },
+  { id: 3, kind: "bush", x: 39.2, y: 3.2, px: 38.55, py: 3.7, name: "bush behind the store" },
+  { id: 4, kind: "bush", x: 9.4, y: 1.6, px: 9, py: 1.05, name: "bush in the corner of the plaza" },
+  { id: 5, kind: "car", x: 24.5, y: 29.3, px: 25.5, py: 29, name: "parked car on the avenue" },
+  { id: 6, kind: "bin", x: 29.45, y: 23.2, px: 29.4, py: 22.2, name: "container in the alley" },
+  { id: 7, kind: "sheets", x: 38.4, y: 25.55, px: 39.5, py: 25.5, name: "sheets of the laundry" }
+];
+var HIDE = { breath: 6, recover: 0.75, max: 26e3, reach: 1.15, find: 2.1, again: 22e3 };
+var hideNear = (x, y) => HIDES.map((h) => ({ h, d: Math.hypot(h.x - x, h.y - y) })).filter((q) => q.d <= HIDE.reach).sort((p, q) => p.d - q.d)[0]?.h;
 
 // shared/solids.ts
 var W = 40;
@@ -39795,7 +39827,7 @@ function buildSolids(c) {
     dot("fence", x0, y0, 0.14);
     dot("fence", x1, y1, 0.14);
   }
-  for (const d of DETAILS) bar("detail", d.x, d.y, d.along ?? 0, d.half ?? 0, d.r);
+  for (const d of DETAILS) if (d.r) bar("detail", d.x, d.y, d.along ?? 0, d.half ?? 0, d.r);
   for (const x of [11.46, 13.54]) dot("gate", x, 17.5, 0.2);
   dot("hide", 35.6, 21.5, 0.33);
   for (const q of HIDES) if (q.kind === "bush" || q.kind === "bin") dot("hide", q.px, q.py, q.kind === "bin" ? 0.46 : 0.42);
@@ -40123,12 +40155,12 @@ function buildCity() {
   for (const y of [20.1, 28.4]) decos.push({ kind: "lamp", x: 29.16, y });
   for (const [v, x, y, dir] of [[0, 13.25, 13.84, 0], [0, 10.75, 16.16, 4], [1, 38.25, 13.84, 0], [1, 35.75, 16.16, 4], [2, 28.16, 4.75, 2], [2, 25.84, 7.25, 2], [3, 28.16, 21.75, 2], [3, 25.84, 24.25, 2]]) decos.push({ kind: "tlight", x, y, v, dir });
   for (const c of CAMERAS) decos.push({ kind: "campole", x: c.pole.x, y: c.pole.y, v: c.id });
-  for (const [j, v] of [[9, 1], [28, 3], [17, 6]]) decos.push({ kind: "car", x: 25.5, y: j + 1, v, dir: 2 });
+  for (const [j, v] of [[9, 1], [28, 3], [19, 6]]) decos.push({ kind: "car", x: 25.5, y: j + 1, v, dir: 2 });
   for (const [x, y] of [[22.1, 12.72], [2.2, 12.72], [29.3, 10.9], [16.4, 17.12], [35.75, 25.6], [21.4, 18.72]]) {
     decos.push({ kind: "bin", x, y });
     poi("bin", x, y + (y > 16 && y < 18 ? -0.5 : y > 18 && y < 20 ? 0.6 : 0.5), y > 16 && y < 18 ? 2 : 6);
   }
-  for (const [x, y] of [[5.4, 13.16], [31.4, 13.16], [23.9, 17.14], [4.7, 17.14]]) decos.push({ kind: "hydrant", x, y });
+  for (const [x, y] of [[5.4, 13.16], [31.4, 13.16], [23.9, 17.14]]) decos.push({ kind: "hydrant", x, y });
   for (const [x, y, v] of [[8.3, 3.4, 0], [8.3, 5.8, 1], [29.4, 11.6, 2], [38.6, 11.6, 0], [3.6, 7.85, 1], [5.4, 7.85, 2]]) decos.push({ kind: "pot", x, y, v });
   decos.push({ kind: "mailbox", x: 23.2, y: 13.12 });
   for (const [x, y, v] of [[6.5, 17.95, 0], [16.9, 17.95, 0]]) decos.push({ kind: "statue", x, y, v });
@@ -40142,10 +40174,7 @@ function buildCity() {
   decos.push({ kind: "tramshelter", x: 6.2, y: 12.42 }, { kind: "tramstop", x: 34.95, y: 12.86 });
   for (const [x, y] of [[5, 13.5], [18, 13.5], [22, 16.5], [8, 16.5], [25.5, 8], [28.5, 6], [25.5, 25], [28.5, 24], [35.5, 22], [32, 26.5], [38, 12], [30, 12]]) poi("street_spot", x, y);
   for (const [x, y] of [[13.95, 16.12], [14.55, 16.12], [9.2, 13.88], [9.8, 13.88], [38.95, 16.12], [39.55, 16.12]]) decos.push({ kind: "bollard", x, y });
-  for (let k = 0; k < 6; k++) {
-    decos.push({ kind: "bollard", x: 20.2 + k * 0.8, y: 13.88 });
-    if (k < 5) decos.push({ kind: "bollard", x: 17.6 + k * 0.8, y: 16.12 });
-  }
+  for (let k = 0; k < 4; k++) decos.push({ kind: "bollard", x: 20.4 + k * 1.25, y: 13.88 });
   decos.push({ kind: "totem", x: 8.5, y: 18.35 });
   poi("street_spot", 5.7, 12.78, 2);
   poi("street_spot", 34.3, 13.2, 2);
@@ -40183,10 +40212,10 @@ function buildCity() {
   for (const [x, y] of [[9.6, 43.9], [14.6, 44.2], [7.7, 48.6], [14.9, 49.2], [16.2, 46.7], [20.2, 43.5], [24.1, 46.6], [30.2, 43.7], [34.5, 47.4], [10.2, 38.3], [16.2, 38.4], [31.4, 38.4], [5.4, 42.4], [22.4, 42.3], [37.4, 42.3], [4.2, 43.4], [20.3, 49.5]]) poi("park_spot", x, y);
   poi("street_spot", 31.2, 44.35, 2);
   poi("street_spot", 36.4, 44.35, 2);
-  for (const [x, y] of [[20.2, 46.55], [24.3, 44], [16.8, 49.9], [24.3, 49.6], [0.7, 44.4], [0.7, 49.6], [7.9, 50.8], [29.5, 49.6]]) decos.push({ kind: "tree", x, y, v: 0 });
+  for (const [x, y] of [[24.3, 44], [16.8, 49.9], [24.3, 49.6], [0.7, 44.4], [0.7, 49.6], [7.9, 50.8], [29.5, 49.6]]) decos.push({ kind: "tree", x, y, v: 0 });
   for (const [x, y] of [[8.1, 43.3], [24.5, 43.1], [34.5, 43.1], [8.1, 49.6], [15.8, 48.2]]) decos.push({ kind: "lamp", x, y });
   for (const y of [38.6, 46.4]) decos.push({ kind: "lamp", x: 29.16, y }, { kind: "lamp", x: 24.84, y: y + 2.2 });
-  for (const [x, y] of [[9.9, 39.5], [23.5, 39.4], [30.6, 39.45], [38.9, 39.4], [2.6, 42.75], [19.2, 42.7], [31.4, 42.65], [38.8, 42.7], [30.7, 50.2], [32.9, 49.8], [36.6, 50.1], [38.9, 50.2]]) decos.push({ kind: "tree", x, y, v: 1 });
+  for (const [x, y] of [[9.9, 39.5], [38.9, 39.4], [2.6, 42.75], [19.2, 42.7], [31.4, 42.65], [38.8, 42.7], [30.2, 50.5], [36.6, 50.1], [38.9, 50.2]]) decos.push({ kind: "tree", x, y, v: 1 });
   for (const [x, y, x2, y2] of [[3, 39.6, 8.1, 43.3], [12, 39.6, 8.1, 43.3], [21, 39.6, 24.5, 43.1], [33, 39.6, 34.5, 43.1]]) decos.push({ kind: "bunting", x, y, x2, y2 });
   decos.push({ kind: "totem", x: 17.4, y: 2.35 }, { kind: "totem", x: 33.45, y: 39.35 });
   poi("street_spot", 20.5, 2, 4);
@@ -40196,6 +40225,14 @@ function buildCity() {
     decos.push({ kind: "bin", x, y });
     poi("bin", x, y - 0.5, 2);
   }
+  for (const m of MARKET) for (const u of [-0.32, 0.32]) poi("market", m.x + u, m.y + 0.86, 6);
+  for (const [x, y, dir] of [[9.7, 32.12, 2], [17, 32.12, 2], [31.7, 32.12, 2], [36.9, 32.12, 2], [38.55, 5, 4], [33.9, 1.6, 6], [30.6, 25.42, 2]]) {
+    decos.push({ kind: "bench", x, y, dir });
+    poi("bench_park", x, y, dir, true);
+  }
+  for (const [x, y] of [[4.6, 32.7], [12.9, 32.7], [20.6, 32.6], [30.9, 32.75], [37.9, 32.75], [32.2, 1], [38.9, 8.2], [30.4, 26], [36.9, 26.5], [21.2, 38.4], [32.6, 41.6], [36.6, 41.8]]) poi("park_spot", x, y, y > 32 && y < 33 ? 2 : void 0);
+  for (const [x, y] of [[13.4, 32.1], [21, 32.1], [33.9, 32.1], [38.9, 32.1]]) decos.push({ kind: "lamp", x, y });
+  decos.push({ kind: "lamp", x: 34.6, y: 25.35 });
   const walk = new Uint8Array(W2 * H2);
   const cost = new Float32Array(W2 * H2);
   const treeCells = /* @__PURE__ */ new Set();
@@ -40209,7 +40246,7 @@ function buildCity() {
     const b = blockAt[k];
     const blocked = g2 === "water" || b && b.solid || treeCells.has(k);
     walk[k] = blocked ? 0 : 1;
-    cost[k] = g2 === "road" ? 7 : g2 === "bay" ? 3.5 : g2 === "grass" ? 1.6 : 1;
+    cost[k] = g2 === "road" ? 7 : g2 === "bay" ? 14 : g2 === "grass" ? 1.6 : 1;
     if (inOffice(i + 0.5, j + 0.5)) cost[k] = 25;
   }
   for (const p of pois) if (p.seat) {
@@ -42328,7 +42365,7 @@ var Metro = class {
       e.brain.path = [];
     }
     e.actions.push({ type: "metro", zone: "street" });
-    this.trips.push({ e, to, at: now + METRO_LINE.ride + this.sim.r() * METRO_LINE.more, next });
+    this.trips.push({ e, from: k, to, t0: now, at: now + METRO_LINE.ride + this.sim.r() * METRO_LINE.more, next });
     this.again.set(e.id, now + METRO_LINE.again);
     this.rides++;
     this.log(k, 1);
@@ -42337,6 +42374,11 @@ var Metro = class {
   left(e) {
     const t = this.trips.find((q) => q.e === e);
     return t ? Math.max(0, Math.ceil((t.at - this.sim.now) / 1e3)) : 0;
+  }
+  /** what the one on board is told (client/src/three/metro3d.ts draws it) */
+  view(e) {
+    const t = this.trips.find((q) => q.e === e);
+    return { from: t?.from ?? 0, to: t?.to ?? e.tube ?? 0, left: this.left(e), total: t ? Math.round((t.at - t.t0) / 100) / 10 : 8 };
   }
   update(now) {
     if (!this.trips.length) return;
@@ -43401,28 +43443,28 @@ var INCIDENT = {
 
 // server/sim.ts
 var PERSONAS = {
-  shopper: { browse: 3, buyStore: 3, buyCafe: 1.5, wander: 2, phoneSpot: 1, use: 1, home: 0.5, laundry: 0.8, locker: 0.6 },
+  shopper: { market: 3, browse: 3, buyStore: 3, buyCafe: 1.5, wander: 2, phoneSpot: 1, use: 1, home: 0.5, laundry: 0.8, locker: 0.6 },
   commuter: { busWait: 4, use: 1.5, buyCafe: 1.5, wander: 1.5, phoneSpot: 1.5, home: 1, bike: 1.4, records: 0.9, locker: 1 },
-  parkgoer: { benchPark: 4, parkWalk: 3, listen: 2.4, carousel: 1, icecream: 1.5, wander: 1, fountain: 0.7, hoops: 0.9, gym: 0.7, bike: 0.8 },
+  parkgoer: { market: 0.9, benchPark: 4, parkWalk: 3, listen: 2.4, carousel: 1, icecream: 1.5, wander: 1, fountain: 0.7, hoops: 0.9, gym: 0.7, bike: 0.8 },
   coffee: { buyCafe: 3, cafeSit: 2.5, terraceSit: 3, wander: 1, phoneSpot: 1 },
-  wanderer: { wander: 3, listen: 1.8, carousel: 0.8, biergarten: 0.6, fountain: 1.5, mapboard: 1.2, benchPlaza: 2, parkWalk: 1.5, browse: 1, home: 0.5, bike: 0.6 },
-  social: { talk: 4, wander: 2, biergarten: 2, listen: 1.8, carousel: 1, terraceSit: 1.5, benchPlaza: 1.5, phoneSpot: 1, hoops: 1.2 },
-  tourist: { mapboard: 3, wander: 3, carousel: 2.4, listen: 2.6, biergarten: 1.2, fountain: 2, browse: 1, phoneSpot: 2, icecream: 1, bike: 0.7 },
+  wanderer: { market: 1.5, wander: 3, listen: 1.8, carousel: 0.8, biergarten: 0.6, fountain: 1.5, mapboard: 1.2, benchPlaza: 2, parkWalk: 1.5, browse: 1, home: 0.5, bike: 0.6 },
+  social: { market: 0.9, talk: 4, wander: 2, biergarten: 2, listen: 1.8, carousel: 1, terraceSit: 1.5, benchPlaza: 1.5, phoneSpot: 1, hoops: 1.2 },
+  tourist: { market: 2.4, mapboard: 3, wander: 3, carousel: 2.4, listen: 2.6, biergarten: 1.2, fountain: 2, browse: 1, phoneSpot: 2, icecream: 1, bike: 0.7 },
   athlete: { gym: 3, hoops: 3, bike: 2.2, parkWalk: 2, icecream: 0.4, wander: 0.8, buyStore: 0.5 },
   // works at City Records: the people who have every reason to be in the archive
   clerk: { archive: 4.4, records: 1.6, buyCafe: 1.4, busWait: 0.9, use: 1, wander: 1, phoneSpot: 0.6 }
 };
 var HOURS = [
-  { buyCafe: 1.7, busWait: 1.4, archive: 1.2, records: 1.3, locker: 1.3, use: 1.2, benchPark: 0.8 },
-  { icecream: 1.6, benchPark: 1.4, terraceSit: 1.4, hoops: 1.3, fountain: 1.3, talk: 1.2, busWait: 0.8 },
-  { biergarten: 2, listen: 1.5, home: 2.4, cafeSit: 1.7, terraceSit: 1.3, talk: 1.4, busWait: 1.5, buyStore: 1.3, gym: 0.5, icecream: 0.4, laundry: 1.3 }
+  { market: 1.6, buyCafe: 1.7, busWait: 1.4, archive: 1.2, records: 1.3, locker: 1.3, use: 1.2, benchPark: 0.8 },
+  { market: 1.2, icecream: 1.6, benchPark: 1.4, terraceSit: 1.4, hoops: 1.3, fountain: 1.3, talk: 1.2, busWait: 0.8 },
+  { market: 0.35, biergarten: 2, listen: 1.5, home: 2.4, cafeSit: 1.7, terraceSit: 1.3, talk: 1.4, busWait: 1.5, buyStore: 1.3, gym: 0.5, icecream: 0.4, laundry: 1.3 }
 ];
 var FEET = /* @__PURE__ */ new Set(["metro", "board", "shelter", "leaveStore", "bike", "confused", "watch", "gym", "hoops", "talk", "deliver"]);
 var PERSONA_LIST = Object.keys(PERSONAS).filter((p) => p !== "clerk");
 var ERRANDS = ["vending", "newsstand", "mapboard", "bin", "mailbox", "bin"];
 var BUY_KINDS = ["store_counter", "cafe_counter"];
-var LINE = ["store_counter", "cafe_counter", "vending", "newsstand", "icecream", "lockers", "records_desk", "records_terminal", "laundry"];
-var USE_KINDS = ["vending", "newsstand", "mapboard", "fountain", "icecream", "bin", "mailbox", "lockers", "records_desk"];
+var LINE = ["store_counter", "cafe_counter", "vending", "newsstand", "icecream", "lockers", "records_desk", "records_terminal", "laundry", "market"];
+var USE_KINDS = ["market", "vending", "newsstand", "mapboard", "fountain", "icecream", "bin", "mailbox", "lockers", "records_desk"];
 function dirOf3(dx, dy) {
   const a = Math.atan2(dy, dx);
   return (Math.round(a / (Math.PI / 4)) + 8) % 8;
@@ -43613,6 +43655,7 @@ var Sim = class {
     }
     if (this.perf) weights.watch = 2.5 * (0.5 + b.needs.social);
     if (this.rain) {
+      if (weights.market) weights.market *= 0.3;
       delete weights.carousel;
       delete weights.listen;
       delete weights.biergarten;
@@ -43622,6 +43665,9 @@ var Sim = class {
     }
     const day = HOURS[this.street.hour];
     for (const k of Object.keys(day)) if (weights[k]) weights[k] *= day[k];
+    if (this.ents.filter((o) => !o.hidden && !o.removed && o.x < 8.5 && o.y < 13).length > 5) {
+      for (const k of ["buyCafe", "cafeSit", "terraceSit"]) if (weights[k]) weights[k] *= 0.3;
+    }
     if (b.lastKind && weights[b.lastKind] && b.lastKind !== "wander") weights[b.lastKind] *= 0.35;
     let sum = 0;
     for (const v of Object.values(weights)) sum += v ?? 0;
@@ -43638,10 +43684,20 @@ var Sim = class {
     if (near6) opts = opts.sort((a, b) => Math.hypot(a.x - near6.x, a.y - near6.y) - Math.hypot(b.x - near6.x, b.y - near6.y)).slice(0, 4);
     return this.pick(opts);
   }
+  /** the nearest place from where one can go on in most directions */
+  wayOut(e) {
+    for (let r = 0.3; r <= 1.5; r += 0.15) for (let a = 0; a < 16; a++) {
+      const x = e.x + Math.cos(a / 16 * 6.283) * r, y = e.y + Math.sin(a / 16 * 6.283) * r;
+      if (!canStand(x, y, false, 0.18) || this.onRoad(x, y) || this.insideStore(x, y) !== this.insideStore(e.x, e.y) || this.bodies.at(x, y, 0.5, e)) continue;
+      let free2 = 0;
+      for (let k = 0; k < 8; k++) if (canStep(x, y, x + Math.cos(k * 0.785) * 0.45, y + Math.sin(k * 0.785) * 0.45, false, 0.16)) free2++;
+      if (free2 >= 5 && [0.2, 0.4, 0.6, 0.8].every((q) => isWalkable(e.x + (x - e.x) * q, e.y + (y - e.y) * q)) && findPath(x, y, 16, 13)) return { x, y };
+    }
+  }
   makeActivity(e, kind) {
     const p = (k) => this.pick(poisOf(k)), out = (k) => {
-      const l = poisOf(k), s = this.r() < 0.3 ? l.filter((q) => q.y > 36) : [];
-      return this.pick(s.length ? s : l);
+      const l = poisOf(k), v = this.r(), s = v < 0.26 ? l.filter((q) => q.y > 36) : v < 0.46 ? l.filter((q) => q.x > 28.5) : [], from2 = s.length ? s : l, full = (q) => this.ents.reduce((n, o) => n + (o !== e && !o.hidden && !o.removed && Math.hypot(o.x - q.x, o.y - q.y) < 4 ? 1 : 0), 0);
+      return [this.pick(from2), this.pick(from2), this.pick(from2)].map((q) => ({ q, n: full(q) })).sort((a, b) => a.n - b.n)[0].q;
     };
     const at = (poi, anim, dur, extra = {}) => ({ kind, poi, target: { x: poi.x, y: poi.y }, anim, dur, ...extra });
     const jitter = (poi, s = 0.35) => {
@@ -43655,6 +43711,10 @@ var Sim = class {
       case "browse": {
         const poi = p("store_browse");
         return { kind, poi, target: jitter(poi, 0.2), anim: A.shop, dur: this.rnd(3, 7), chain: this.r() < 0.6 ? 1 : 0 };
+      }
+      case "market": {
+        const free2 = poisOf("market").filter((q) => !this.ents.some((o) => o !== e && !o.removed && (Math.hypot(o.x - q.x, o.y - q.y) < 0.5 || o.brain?.act?.poi === q))), here = free2.filter((q) => Math.hypot(q.x - e.x, q.y - e.y) < 9), poi = free2.length ? this.pick(here.length ? here : free2) : null;
+        return poi && at(poi, A.shop, this.rnd(3.5, 9), { item: this.r() < 0.35 ? ITEM.bag : void 0, chain: this.r() < 0.65 ? 1 : 0 });
       }
       case "buyStore":
         return at(p("store_counter"), A.shop, this.rnd(3, 5), { item: ITEM.bag });
@@ -43814,6 +43874,9 @@ var Sim = class {
       if (prev.kind === "parkWalk") {
         act = this.makeActivity(e, "parkWalk");
         if (act) act.chain = prev.chain - 1;
+      } else if (prev.kind === "market") {
+        act = this.makeActivity(e, "market");
+        if (act) act.chain = 0;
       } else if (prev.kind === "archive") {
         act = this.makeActivity(e, "archive");
         if (act) act.chain = 0;
@@ -44024,6 +44087,23 @@ var Sim = class {
         this.startNext(e);
         return;
       }
+      if (b.out) {
+        const dx = b.out.x - e.x, dy = b.out.y - e.y, d = Math.hypot(dx, dy), s = Math.min(d, dt * 0.9);
+        if (d < 0.02) {
+          b.out = void 0;
+          const g2 = b.path[b.path.length - 1], p = g2 && findPath(e.x, e.y, g2.x, g2.y, this.storeClosed && !this.insideStore(e.x, e.y));
+          if (p) {
+            b.path = p;
+            b.pi = 1;
+          } else this.startNext(e);
+          return;
+        }
+        e.x += dx / d * s;
+        e.y += dy / d * s;
+        e.dir = dirOf3(dx, dy);
+        e.anim = A.walk;
+        return;
+      }
       const running = !e.onBike && (b.act?.run || b.act?.kind === "board" || this.rain && !e.umbrella && b.act?.kind === "shelter");
       const speed = e.onBike ? VEH_SPEED_NPC[e.vehicle] : running ? 2.75 : b.speed * (this.rain && !e.umbrella ? 1.25 : 1) * this.street.easy(e.id, e);
       const end = b.path[b.path.length - 1], poi = b.act?.poi, hop = !!poi?.seat && !e.onBike, lastLeg = b.pi === b.path.length - 1;
@@ -44087,6 +44167,12 @@ var Sim = class {
       if (b.slow > 9) {
         b.slow = 0;
         if (e.onBike) this.acts.leave(e);
+        const w = b.wedge;
+        b.wedge = w && Math.hypot(w.x - e.x, w.y - e.y) < 0.3 ? { ...w, n: w.n + 1 } : { x: e.x, y: e.y, n: 1 };
+        if (b.wedge.n > 1) {
+          b.out = this.wayOut(e);
+          b.wedge = void 0;
+        }
         this.startNext(e);
         return;
       }
@@ -44360,11 +44446,11 @@ var Sim = class {
         const p = nearestPoi(e.x, e.y, USE_KINDS, 1.7);
         if (!p) return "Nothing to use here";
         stopSeat();
-        e.anim = p.kind === "mapboard" ? A.wait : A.use;
+        e.anim = p.kind === "mapboard" ? A.wait : p.kind === "market" ? A.shop : A.use;
         e.animUntil = this.now + 2600;
         e.dir = p.kind === "fountain" ? dirOf3(16.5 - e.x, 6.5 - e.y) : p.dir;
         e.actions.push({ type: "use", poi: p.kind, zone });
-        const item = p.kind === "vending" ? ITEM.soda : p.kind === "newsstand" ? ITEM.paper : p.kind === "icecream" ? ITEM.icecream : p.kind === "lockers" ? ITEM.parcel : 0;
+        const item = p.kind === "vending" ? ITEM.soda : p.kind === "newsstand" ? ITEM.paper : p.kind === "icecream" ? ITEM.icecream : p.kind === "lockers" ? ITEM.parcel : p.kind === "market" ? ITEM.bag : 0;
         if (item) {
           e.item = item;
           e.itemUntil = this.now + 9e4;
@@ -51530,7 +51616,7 @@ var Room = class {
   }
   ride(pid) {
     const e = this.entityOf(pid);
-    if (e?.tube !== void 0 && !e.removed) return { on: true, stop: STATION_NAME[e.tube], ringing: false, out: false, tube: { to: e.tube, left: this.sim.metro.left(e) } };
+    if (e?.tube !== void 0 && !e.removed) return { on: true, stop: STATION_NAME[e.tube], ringing: false, out: false, tube: this.sim.metro.view(e) };
     if (!e?.aboard || e.removed) return null;
     const b = this.sim.transit.bus, now = this.sim.now, next = b.phase === "stop" ? b.stop : Math.min(b.stop, BUS_LINE.stops.length), s = b.phase === "away" ? BUS_LINE.stops[0] : BUS_LINE.stops[next];
     return { on: true, stop: s?.name ?? "", ringing: e.ringing, out: !!this.ops?.rideOut(this.ops.agents.get(pid)), ...b.phase === "stop" ? { open: this.sim.transit.doorsOpen() } : {}, ...b.phase === "away" ? { away: Math.max(1, Math.ceil((b.until - now) / 1e3)) } : {} };
@@ -51926,7 +52012,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "1.08";
+var VERSION = "1.10";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
@@ -51966,7 +52052,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { brotliDecompressSync } from "node:zlib";
 function openPack(file) {
   if (!existsSync(file)) return null;
-  const raw = readFileSync(file), n = raw.readUInt32LE(0), index = JSON.parse(raw.subarray(4, 4 + n).toString()), base = 4 + n;
+  const more = file.replace(/\.pack$/, "2.pack"), raw = Buffer.concat([readFileSync(file), ...existsSync(more) ? [readFileSync(more)] : []]), n = raw.readUInt32LE(0), index = JSON.parse(raw.subarray(4, 4 + n).toString()), base = 4 + n, end = base + Math.max(...Object.values(index).map((e) => e.at + e.n));
+  if (raw.length < end) throw new Error(`game2.pack is missing or old: upload both game.pack and game2.pack (have ${raw.length} bytes, need ${end})`);
   return (req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
     let p = "/";
