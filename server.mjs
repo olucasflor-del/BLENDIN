@@ -39333,7 +39333,9 @@ var A = {
   hit: 21,
   pet: 22,
   // lying there, and not getting up again
-  out: 23
+  out: 23,
+  // a mug held up to the others at the table
+  toast: 24
 };
 var ITEM = {
   none: 0,
@@ -39348,7 +39350,9 @@ var ITEM = {
   sweet: 8,
   snack: 9,
   /** a placard, at a march */
-  sign: 10
+  sign: 10,
+  /** in the beer garden */
+  mug: 11
 };
 function rolesFor(n, people = n) {
   const detective = n >= 7 && people >= 2 ? 2 : 1;
@@ -39399,6 +39403,15 @@ var VEH_SPEED_NPC = [3, 2.7, 2.4];
 var HOOPS = { dribble: [1.8, 3.4], shoot: 1.15, playerMaxHold: 6, makeChance: 0.45 };
 var FLAG = { umbrella: 1, made: 2, scooter: 4, skate: 8 };
 var FENCE_PILLARS = [[13, 25], [14.95, 25], [16.9, 25], [18.8, 25], [21, 25], [21, 27], [21, 29], [18.75, 29], [16.5, 29], [14.6, 29], [13, 29]];
+var HUB = { x: 12, y: 46.6 };
+var CARO = { n: 8, r: 1.32, secs: 24, reach: 2.95 };
+var caroTurn = (t) => t * Math.PI * 2 / CARO.secs % (Math.PI * 2);
+var caroSpot = (k, turn) => {
+  const a = k * Math.PI * 2 / CARO.n + turn;
+  return { x: HUB.x + Math.cos(a) * CARO.r, y: HUB.y + Math.sin(a) * CARO.r, a };
+};
+var onCarousel = (x, y) => Math.abs(Math.hypot(x - HUB.x, y - HUB.y) - CARO.r) < 0.3;
+var BAND = { x: 3, y: 26, near: 1.45, far: 4.6 };
 
 // shared/cast.ts
 var SHIRT_TONE = ["red", "yellow", "teal", "blue", "purple", "orange", "pink", "blue", "green", "orange", "white", "dark", "purple", "green"];
@@ -39450,7 +39463,11 @@ var CAST = [
   { id: "c_tia", head: "bare", legs: "long", like: [1, 3, 1, 4, 1] },
   { id: "c_jardim", head: "hat", hat: "a cap", legs: "short", like: [3, 0, 2, 7, 2] },
   { id: "c_pipoca", head: "bare", legs: "short", like: [0, 2, 3, 0, 3] },
-  { id: "c_nerd", head: "bare", glasses: true, legs: "long", like: [2, 4, 4, 3, 4] }
+  { id: "c_nerd", head: "bare", glasses: true, legs: "long", like: [2, 4, 4, 3, 4] },
+  // the band in the gazebo on the lake: nobody else in town looks like them
+  { id: "c_violao", head: "hat", hat: "a straw hat", legs: "long", like: [4, 4, 0, 5, 1] },
+  { id: "c_sanfona", head: "hat", hat: "a beret", legs: "long", like: [0, 3, 1, 4, 2] },
+  { id: "c_baixo", head: "hat", hat: "a flat cap", glasses: true, legs: "long", like: [3, 0, 2, 3, 0] }
 ];
 var castOf = (id) => CAST.findIndex((c) => c.id === id);
 var OFFICER_CAST = castOf("c_policia");
@@ -39519,9 +39536,10 @@ var STAFF = [
   { job: "barista", x: 3.05, y: 2.06, dir: 2, cast: castOf("c_cafe"), skin: 2, hair: 1, apron: "#2f9e90", at: { x: 3.5, y: 3.4 } },
   { job: "cashier", x: 37.42, y: 8.75, dir: 4, cast: castOf("c_tia"), skin: 1, hair: 3, apron: "#ff8f4a", at: { x: 35.4, y: 8.6 } },
   { job: "flowers", x: 12.15, y: 9.74, dir: 2, cast: castOf("c_jardim"), skin: 3, hair: 0, apron: "#4f9f5f", at: { x: 12, y: 11.4 }, solid: true },
-  { job: "icecream", x: 16.62, y: 25.74, dir: 2, cast: castOf("c_pipoca"), skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 16.5, y: 27.4 }, solid: true },
+  { job: "icecream", x: 15.62, y: 31.28, dir: 6, cast: castOf("c_pipoca"), skin: 0, hair: 2, apron: "#ff8fb0", at: { x: 15.5, y: 29.55 }, solid: true },
   { job: "clerk", x: 30.98, y: 21.2, dir: 0, cast: castOf("c_nerd"), skin: 2, hair: 4, apron: "#5a6fc0", at: { x: 32.45, y: 20.5 } }
 ];
+var BANDMEN = [{ plays: "violao", cast: castOf("c_violao"), x: 2.86, y: 26.62, dir: 2 }, { plays: "sanfona", cast: castOf("c_sanfona"), x: 3.62, y: 26, dir: 0 }, { plays: "contrabaixo", cast: castOf("c_baixo"), x: 2.66, y: 25.62, dir: 1 }];
 
 // shared/hides.ts
 var HIDES = [
@@ -39782,6 +39800,7 @@ function buildSolids(c) {
   dot("hide", 35.6, 21.5, 0.33);
   for (const q of HIDES) if (q.kind === "bush" || q.kind === "bin") dot("hide", q.px, q.py, q.kind === "bin" ? 0.46 : 0.42);
   for (const s of STAFF) if (s.solid) dot("staff", s.x, s.y, 0.17);
+  for (const s of BANDMEN) dot("staff", s.x, s.y, 0.2);
   for (const b of flowerBeds(c)) bar("flowerbed", b.x, b.y, b.turned ? Math.PI / 2 : 0, 0.42, 0.24);
   for (const b of KERB_LINE.bushes) dot("bush", b.x, b.y, 0.17 * b.s);
   for (const l of KERB_LINE.lamps) dot("plamp", l.x, l.y, 0.1);
@@ -39836,6 +39855,11 @@ var CAMERAS = [
 var METRO = { x0: 9, y0: 17, x1: 11, y1: 19 };
 var STATIONS = [{ ...METRO, k: "e_parque" }, { x0: 18, y0: 1, x1: 20, y1: 3, k: "e_praca" }, { x0: 0, y0: 38, x1: 2, y1: 40, k: "e_canal" }, { x0: 34, y0: 38, x1: 36, y1: 40, k: "e_sul" }];
 var BEER_TABLES = [{ x: 18.2, y: 45.1 }, { x: 22.2, y: 45.1 }, { x: 18.2, y: 48 }, { x: 22.2, y: 48 }];
+var MOUTHS = STATIONS.map((s) => ({ x: s.x1 + 0.42, y: (s.y0 + s.y1) / 2 }));
+var METRO_LINE = { ride: 7e3, more: 2500, again: 3e4, far: 19, reach: 1.15 };
+var STATION_NAME = ["Park", "Central Square", "Canal", "South Bank"];
+var nearMouth = (x, y) => MOUTHS.findIndex((m) => Math.hypot(m.x - x, m.y - y) <= METRO_LINE.reach);
+var CAROUSEL = { x: 12, y: 46.6, r: 1.95 };
 var STAND = { x: 22.55, y: 27.2 };
 var FOUNTAIN = { x: 16.5, y: 6.5 };
 var PERFORMER = { x: 16.5, y: 9.6 };
@@ -40280,8 +40304,8 @@ function closureBlocks(closed2, ox, oy, nx, ny) {
 }
 
 // shared/ops.ts
-var OPS = ["files", "sabotage", "parcel", "frame", "wire", "shadow", "radio", "light", "line", "friend", "snatch", "deal", "badge", "hit", "blaze", "wheels"];
-var PAY = { files: 120, light: 110, friend: 120, sabotage: 115, parcel: 95, frame: 105, radio: 110, shadow: 110, wire: 105, line: 100, snatch: 150, deal: 145, badge: 145, hit: 145, blaze: 145, wheels: 125, leave: 0 };
+var OPS = ["files", "sabotage", "parcel", "frame", "wire", "shadow", "radio", "light", "line", "friend", "snatch", "deal", "badge", "hit", "blaze", "wheels", "souvenir"];
+var PAY = { files: 120, light: 110, friend: 120, sabotage: 115, parcel: 95, frame: 105, radio: 110, shadow: 110, wire: 105, line: 100, snatch: 150, deal: 145, badge: 145, hit: 145, blaze: 145, wheels: 125, souvenir: 115, leave: 0 };
 var GOAL_OPS = { quick: 1, standard: 2 };
 var LIE_LOW = { quick: 38, standard: 34 };
 var GETAWAY = {
@@ -42259,6 +42283,262 @@ var Transit = class {
   }
 };
 
+// server/metro.ts
+var Metro = class {
+  constructor(sim) {
+    this.sim = sim;
+  }
+  sim;
+  trips = [];
+  /** the last passages through a turnstile: station, 1 = in, 0 = out, when */
+  gates = [];
+  /** rides so far, for the tests */
+  rides = 0;
+  again = /* @__PURE__ */ new Map();
+  /** why somebody is not let in (server/ops.ts) */
+  barred = () => null;
+  /** a citizen somebody has business with stays above ground */
+  wanted = () => false;
+  onOut = () => {
+  };
+  log(k, inn) {
+    this.gates.push([k, inn, Math.round(this.sim.now)]);
+    if (this.gates.length > 10) this.gates.shift();
+  }
+  enter(e, to, next) {
+    const k = nearMouth(e.x, e.y), now = this.sim.now;
+    if (k < 0) return "Go to the stairs of a metro station.";
+    if (to === k || !STATIONS[to]) return "Pick another station.";
+    if (e.hidden || e.removed || e.down || e.onBike) return "Not now.";
+    const wait = Math.ceil(((this.again.get(e.id) ?? 0) - now) / 1e3);
+    if (wait > 0) return `The next train leaves in ${wait} s.`;
+    const no = this.barred(e);
+    if (no) return no;
+    this.sim.releaseSeat(e);
+    if (e.activity) this.sim.acts.end(e);
+    e.tube = to;
+    e.hidden = true;
+    e.umbrella = false;
+    e.job = false;
+    e.anim = A.idle;
+    e.run = false;
+    e.nudge = null;
+    if (e.brain) {
+      e.brain.act = null;
+      e.brain.path = [];
+    }
+    e.actions.push({ type: "metro", zone: "street" });
+    this.trips.push({ e, to, at: now + METRO_LINE.ride + this.sim.r() * METRO_LINE.more, next });
+    this.again.set(e.id, now + METRO_LINE.again);
+    this.rides++;
+    this.log(k, 1);
+    return null;
+  }
+  left(e) {
+    const t = this.trips.find((q) => q.e === e);
+    return t ? Math.max(0, Math.ceil((t.at - this.sim.now) / 1e3)) : 0;
+  }
+  update(now) {
+    if (!this.trips.length) return;
+    for (const t of this.trips.filter((q) => now >= q.at || q.e.removed)) {
+      this.trips = this.trips.filter((q) => q !== t);
+      const e = t.e;
+      e.tube = void 0;
+      if (e.removed) continue;
+      const m = MOUTHS[t.to];
+      let at = m;
+      for (const [dx, dy] of [[0, 0], [0.1, 0.4], [0.1, -0.4], [0.45, 0], [0.5, 0.45], [0.5, -0.45]]) {
+        const q = { x: m.x + dx, y: m.y + dy };
+        if (canStand(q.x, q.y) && !this.sim.bodies.at(q.x, q.y, 0.36)) {
+          at = q;
+          break;
+        }
+      }
+      e.x = at.x;
+      e.y = at.y;
+      e.dir = 0;
+      e.hidden = false;
+      e.anim = A.idle;
+      e.lastMoveAt = now;
+      this.log(t.to, 0);
+      this.onOut(e);
+      if (e.brain) {
+        if (t.next && !e.pid && !this.sim.crimes?.closed(t.next.target)) {
+          t.next.above = true;
+          this.sim.assign(e, t.next);
+        } else this.sim.startNext(e);
+      }
+    }
+  }
+  /** is it worth going underground for this? The two stations, or nothing */
+  route(e, to) {
+    const d = Math.hypot(to.x - e.x, to.y - e.y);
+    if (d < METRO_LINE.far || this.sim.now < (this.again.get(e.id) ?? 0)) return null;
+    const by = (p) => MOUTHS.map((m, k) => ({ k, d: Math.hypot(m.x - p.x, m.y - p.y) })).sort((a2, b2) => a2.d - b2.d)[0], a = by(e), b = by(to);
+    if (this.sim.crimes?.closed(MOUTHS[a.k]) || this.sim.crimes?.closed(MOUTHS[b.k])) return null;
+    return a.k !== b.k && a.d + b.d < d * 0.75 && a.d < 13 && !this.wanted(e.id) ? [a.k, b.k] : null;
+  }
+};
+
+// server/fun.ts
+var d8 = (a) => (Math.round(a / (Math.PI / 4)) + 16) % 8;
+var beerTable = (s) => s ? BEER_TABLES.findIndex((t) => Math.abs(t.x - s.x) < 0.9 && Math.abs(t.y - s.y) < 0.7) : -1;
+var Fun = class {
+  constructor(sim) {
+    this.sim = sim;
+  }
+  sim;
+  /** who sits on which horse */
+  horses = Array(CARO.n).fill(null);
+  /** toasts so far, for the tests */
+  toasts = 0;
+  /** somebody at the same table raised their mug too */
+  onCheers = () => {
+  };
+  // ---------- the carousel ----------
+  /** the horse nearest to somebody at the edge that nobody sits on, or -1 */
+  free(e) {
+    const th = caroTurn(this.sim.transit.t);
+    let best = -1, bd = 9;
+    for (let k = 0; k < CARO.n; k++) if (!this.horses[k]) {
+      const q = caroSpot(k, th), d = Math.hypot(q.x - e.x, q.y - e.y);
+      if (d < bd) {
+        bd = d;
+        best = k;
+      }
+    }
+    return best;
+  }
+  mount(e) {
+    if (Math.hypot(e.x - CAROUSEL.x, e.y - CAROUSEL.y) > CARO.reach) return "Go to the edge of the carousel.";
+    const k = this.free(e);
+    if (k < 0) return "Every horse is taken.";
+    const sim = this.sim;
+    if (e.seat) sim.releaseSeat(e);
+    if (e.activity) sim.acts.end(e);
+    if (e.onBike) sim.acts.leave(e);
+    this.horses[k] = e;
+    e.horse = k;
+    e.umbrella = false;
+    e.job = false;
+    e.nudge = null;
+    e.anim = A.sit;
+    e.animUntil = 0;
+    e.seat = { id: -100 - k, kind: "carousel", x: e.x, y: e.y, dir: 0, seat: true };
+    this.place(e, k);
+    e.actions.push({ type: "sit", poi: "carousel", zone: zoneAt(e.x, e.y) });
+    return null;
+  }
+  place(e, k) {
+    const q = caroSpot(k, caroTurn(this.sim.transit.t));
+    e.x = q.x;
+    e.y = q.y;
+    e.dir = d8(q.a + Math.PI / 2);
+  }
+  /** back on the ground, at the edge next to the horse */
+  dismount(e) {
+    const k = e.horse;
+    if (k === void 0) return;
+    this.horses[k] = null;
+    e.horse = void 0;
+    if (e.anim === A.sit) e.anim = A.idle;
+    const a = Math.atan2(e.y - CAROUSEL.y, e.x - CAROUSEL.x);
+    for (const r of [CAROUSEL.r + 0.32, CAROUSEL.r + 0.55, CAROUSEL.r + 0.8]) for (let i = 0; i < 24; i++) {
+      const b = a + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.26, x = CAROUSEL.x + Math.cos(b) * r, y = CAROUSEL.y + Math.sin(b) * r;
+      if (canStand(x, y, false, 0.16) && !this.sim.bodies.at(x, y, 0.34, e)) {
+        e.x = x;
+        e.y = y;
+        e.dir = d8(b);
+        return;
+      }
+    }
+    e.x = 14.6;
+    e.y = 44.2;
+  }
+  // ---------- the beer garden ----------
+  /** a table with fixed benches: one gets out on the outside, never into the gap between bench and table */
+  climbOut(e) {
+    const k = beerTable(e.seat);
+    if (k < 0 || Math.hypot(e.seat.x - e.x, e.seat.y - e.y) > 0.3) return;
+    const t = BEER_TABLES[k], s = e.seat.y > t.y ? 1 : -1;
+    for (const dy of [1.02, 1.15, 1.3]) for (const dx of [0, 0.3, -0.3]) {
+      const x = e.seat.x + dx, y = t.y + s * dy;
+      if (canStand(x, y)) {
+        e.x = x;
+        e.y = y;
+        return;
+      }
+    }
+  }
+  toast(e) {
+    const t = beerTable(e.seat);
+    if (t < 0 || e.anim !== A.sit) return "Sit down at a table of the beer garden first.";
+    const now = this.sim.now;
+    this.raise(e);
+    e.actions.push({ type: "toast", zone: zoneAt(e.x, e.y) });
+    this.toasts++;
+    let n = 0;
+    for (const o of this.sim.ents) if (o !== e && !o.hidden && !o.removed && beerTable(o.seat) === t && o.anim === A.sit && o.brain && !o.pid) {
+      n++;
+      this.sim.later(250 + this.sim.r() * 500, () => {
+        if (o.brain && beerTable(o.seat) === t && o.anim === A.sit) this.raise(o);
+      });
+    }
+    if (n) this.onCheers(e);
+    void now;
+    return null;
+  }
+  raise(e) {
+    e.item = ITEM.mug;
+    e.itemUntil = this.sim.now + 12e4;
+    e.anim = A.toast;
+    e.animUntil = this.sim.now + 1700;
+  }
+  // ---------- the bandstand ----------
+  /** they play in the open air: not in the rain, not without light on the last evening, and not while everybody looks at something else */
+  get playing() {
+    return !this.sim.rain;
+  }
+  /** a place among the listeners */
+  listen() {
+    for (let t = 0; t < 40; t++) {
+      const a = this.sim.rnd(0, 6.283), r = this.sim.rnd(BAND.near, BAND.far), x = BAND.x + Math.cos(a) * r, y = BAND.y + Math.sin(a) * r;
+      if (canStand(x, y) && !this.sim.bodies.at(x, y, 0.5)) return { x, y };
+    }
+    return null;
+  }
+  update(dt, now) {
+    for (let k = 0; k < CARO.n; k++) {
+      const e = this.horses[k];
+      if (!e) continue;
+      if (e.removed || e.hidden || e.horse !== k) {
+        this.horses[k] = null;
+        continue;
+      }
+      this.place(e, k);
+      if (onCarousel(e.x, e.y) && !e.down && e.anim !== A.arrested && e.anim !== A.phone) e.anim = A.sit;
+    }
+    for (const e of this.sim.ents) {
+      if (e.anim === A.toast && now >= e.animUntil) {
+        e.anim = e.seat ? A.sit : A.idle;
+        e.animUntil = 0;
+      }
+      if (e.hidden || e.removed) continue;
+      if (e.item === ITEM.mug && beerTable(e.seat) < 0) e.item = 0;
+      if (e.brain && !e.pid && e.anim === A.sit && beerTable(e.seat) >= 0) {
+        if (e.item !== ITEM.mug) {
+          e.item = ITEM.mug;
+          e.itemUntil = now + 12e4;
+        }
+        if (this.sim.r() < dt * 0.035) {
+          this.toast(e);
+          e.actions.length = 0;
+        }
+      }
+    }
+  }
+};
+
 // server/street.ts
 var dirOf = (dx, dy) => (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
 var SHELTER = [{ x: 30.6, y: 12.3 }, { x: 32.2, y: 12.25 }, { x: 34.9, y: 12.25 }, { x: 36, y: 12.3 }, { x: 31, y: 17.1 }, { x: 34.2, y: 17.1 }, { x: 7.4, y: 17 }, { x: 8.6, y: 17 }, { x: 3.4, y: 7.6 }, { x: 6.4, y: 7.6 }];
@@ -43123,11 +43403,11 @@ var INCIDENT = {
 var PERSONAS = {
   shopper: { browse: 3, buyStore: 3, buyCafe: 1.5, wander: 2, phoneSpot: 1, use: 1, home: 0.5, laundry: 0.8, locker: 0.6 },
   commuter: { busWait: 4, use: 1.5, buyCafe: 1.5, wander: 1.5, phoneSpot: 1.5, home: 1, bike: 1.4, records: 0.9, locker: 1 },
-  parkgoer: { benchPark: 4, parkWalk: 3, icecream: 1.5, wander: 1, fountain: 0.7, hoops: 0.9, gym: 0.7, bike: 0.8 },
+  parkgoer: { benchPark: 4, parkWalk: 3, listen: 2.4, carousel: 1, icecream: 1.5, wander: 1, fountain: 0.7, hoops: 0.9, gym: 0.7, bike: 0.8 },
   coffee: { buyCafe: 3, cafeSit: 2.5, terraceSit: 3, wander: 1, phoneSpot: 1 },
-  wanderer: { wander: 3, fountain: 1.5, mapboard: 1.2, benchPlaza: 2, parkWalk: 1.5, browse: 1, home: 0.5, bike: 0.6 },
-  social: { talk: 4, wander: 2, terraceSit: 1.5, benchPlaza: 1.5, phoneSpot: 1, hoops: 1.2 },
-  tourist: { mapboard: 3, wander: 3, fountain: 2, browse: 1, phoneSpot: 2, icecream: 1, bike: 0.7 },
+  wanderer: { wander: 3, listen: 1.8, carousel: 0.8, biergarten: 0.6, fountain: 1.5, mapboard: 1.2, benchPlaza: 2, parkWalk: 1.5, browse: 1, home: 0.5, bike: 0.6 },
+  social: { talk: 4, wander: 2, biergarten: 2, listen: 1.8, carousel: 1, terraceSit: 1.5, benchPlaza: 1.5, phoneSpot: 1, hoops: 1.2 },
+  tourist: { mapboard: 3, wander: 3, carousel: 2.4, listen: 2.6, biergarten: 1.2, fountain: 2, browse: 1, phoneSpot: 2, icecream: 1, bike: 0.7 },
   athlete: { gym: 3, hoops: 3, bike: 2.2, parkWalk: 2, icecream: 0.4, wander: 0.8, buyStore: 0.5 },
   // works at City Records: the people who have every reason to be in the archive
   clerk: { archive: 4.4, records: 1.6, buyCafe: 1.4, busWait: 0.9, use: 1, wander: 1, phoneSpot: 0.6 }
@@ -43135,8 +43415,9 @@ var PERSONAS = {
 var HOURS = [
   { buyCafe: 1.7, busWait: 1.4, archive: 1.2, records: 1.3, locker: 1.3, use: 1.2, benchPark: 0.8 },
   { icecream: 1.6, benchPark: 1.4, terraceSit: 1.4, hoops: 1.3, fountain: 1.3, talk: 1.2, busWait: 0.8 },
-  { home: 2.4, cafeSit: 1.7, terraceSit: 1.3, talk: 1.4, busWait: 1.5, buyStore: 1.3, gym: 0.5, icecream: 0.4, laundry: 1.3 }
+  { biergarten: 2, listen: 1.5, home: 2.4, cafeSit: 1.7, terraceSit: 1.3, talk: 1.4, busWait: 1.5, buyStore: 1.3, gym: 0.5, icecream: 0.4, laundry: 1.3 }
 ];
+var FEET = /* @__PURE__ */ new Set(["metro", "board", "shelter", "leaveStore", "bike", "confused", "watch", "gym", "hoops", "talk", "deliver"]);
 var PERSONA_LIST = Object.keys(PERSONAS).filter((p) => p !== "clerk");
 var ERRANDS = ["vending", "newsstand", "mapboard", "bin", "mailbox", "bin"];
 var BUY_KINDS = ["store_counter", "cafe_counter"];
@@ -43171,6 +43452,8 @@ var Sim = class {
   /** company, lifts, deliveries, heads that turn */
   /** marches, alarms, wet ground */
   city = new Happenings(this);
+  metro = new Metro(this);
+  fun = new Fun(this);
   street = new StreetLife(this);
   asked = /* @__PURE__ */ new Map();
   pets = new Pets(this);
@@ -43200,7 +43483,8 @@ var Sim = class {
     let k = 0, clerks = npcCount >= 12 ? 3 : 0;
     const make = (pid) => {
       const id = ids[k++];
-      const sp = randomSpawn(this.r);
+      let sp = randomSpawn(this.r);
+      for (let k2 = 0; k2 < 20 && !findPath(sp.x, sp.y, 16, 13); k2++) sp = randomSpawn(this.r);
       const e = {
         id,
         x: sp.x,
@@ -43329,6 +43613,9 @@ var Sim = class {
     }
     if (this.perf) weights.watch = 2.5 * (0.5 + b.needs.social);
     if (this.rain) {
+      delete weights.carousel;
+      delete weights.listen;
+      delete weights.biergarten;
       delete weights.gym;
       delete weights.hoops;
       if (weights.bike) weights.bike *= 0.3;
@@ -43454,6 +43741,21 @@ var Sim = class {
         }
         return null;
       }
+      case "listen": {
+        const s = this.fun.playing ? this.fun.listen() : null;
+        return s && { kind, target: s, anim: A.watch, dur: this.rnd(14, 38), face: BAND };
+      }
+      case "carousel": {
+        if (this.fun.horses.filter((h) => h).length > 5) return null;
+        const a = this.rnd(-1.9, 0.7), t = { x: CAROUSEL.x + Math.cos(a) * 2.5, y: CAROUSEL.y + Math.sin(a) * 2.5 };
+        return canStand(t.x, t.y) ? { kind, target: t, anim: A.sit, dur: this.rnd(18, 40) } : null;
+      }
+      case "biergarten": {
+        const l = poisOf("bench_park").filter((q) => beerTable(q) >= 0 && !this.seatTaken.has(q.id)), full = l.filter((q) => this.ents.some((o) => o !== e && beerTable(o.seat) === beerTable(q))), seat = l.length ? this.pick(full.length && this.r() < 0.7 ? full : l) : null;
+        if (!seat) return null;
+        this.seatTaken.set(seat.id, e.id);
+        return at(seat, A.sit, this.rnd(25, 60));
+      }
       case "gym":
       case "hoops": {
         const st = this.acts.freeStation(kind === "gym" ? "gym_station" : "hoop_spot", kind === "hoops" ? void 0 : e);
@@ -43498,6 +43800,8 @@ var Sim = class {
     return { kind, poi, target: { x: poi.x, y: poi.y }, anim: poi.kind === "mapboard" ? A.wait : A.use, dur, item };
   }
   releaseSeat(e) {
+    if (e.horse !== void 0) this.fun.dismount(e);
+    else if (e.pid && !e.autopilot && !e.down) this.fun.climbOut(e);
     for (const [k, v] of this.seatTaken) if (v === e.id) this.seatTaken.delete(k);
     e.seat = null;
   }
@@ -43536,6 +43840,10 @@ var Sim = class {
     if (e.activity && act.poi?.id !== e.activity.station?.id) this.acts.end(e);
     if (e.onBike && act.kind !== "bike") this.acts.leave(e);
     for (const m of [this.seatTaken, this.acts.taken]) for (const [k, v] of m) if (v === e.id && k !== act.poi?.id) m.delete(k);
+    if (!warm && !act.above && !act.run && !act.poi?.seat && !act.partner && !e.onBike && !FEET.has(act.kind) && this.r() < 0.45) {
+      const w = this.metro.route(e, act.target);
+      if (w) act = { kind: "metro", target: { ...MOUTHS[w[0]] }, dur: 0, anim: A.idle, to: w[1], next: act };
+    }
     this.city.march?.who.delete(e.id);
     b.act = act;
     b.lastKind = act.kind;
@@ -43602,6 +43910,18 @@ var Sim = class {
     }
     if (act.kind === "board") {
       this.boardNow(e);
+      return;
+    }
+    if (act.kind === "metro") {
+      const n = act.next;
+      if (this.metro.enter(e, act.to, n)) {
+        n.above = true;
+        this.assign(e, n);
+      }
+      return;
+    }
+    if (act.kind === "carousel" && this.fun.mount(e)) {
+      this.startNext(e);
       return;
     }
     if ((act.kind === "gym" || act.kind === "hoops") && act.poi) {
@@ -43855,6 +44175,10 @@ var Sim = class {
   /** one step on foot for whoever is steered by the server (robots): around people, and with a look at the traffic first. False = there is no way through. */
   steer(e, x, y, fast = false) {
     if (e.down) return true;
+    if (e.horse !== void 0 || beerTable(e.seat) >= 0) {
+      this.releaseSeat(e);
+      e.anim = A.idle;
+    }
     const d = Math.hypot(x - e.x, y - e.y) || 1, ux = (x - e.x) / d, uy = (y - e.y) / d, wait = this.now - (this.waits.get(e.id) ?? this.now);
     const hold = !fast && (this.kerb(e.x, e.y, e.x + ux * 0.55, e.y + uy * 0.55) ? !this.transit.clear(e.x + ux * 0.8, e.y + uy * 0.8, ux, uy) : this.onRoad(e.x, e.y) && this.transit.coming(e.x, e.y, ux, uy));
     if (hold && wait < 8e3) {
@@ -43887,7 +44211,7 @@ var Sim = class {
   }
   /** `credit` = seconds of walking this step may use up */
   playerMove(e, x, y, credit) {
-    if (e.anim === A.arrested || e.removed || e.hidden || e.down || (e.held ?? 0) > this.now) return false;
+    if (e.anim === A.arrested || e.removed || e.hidden || e.down || e.horse !== void 0 || e.anim !== A.walk && beerTable(e.seat) >= 0 || (e.held ?? 0) > this.now) return false;
     const d = Math.hypot(x - e.x, y - e.y);
     const running = e.run && !e.onBike && e.breath > -0.5;
     const maxD = this.acts.speedFor(e, running ? RUN.speed : PLAYER_SPEED) * Math.max(0.05, credit) * 1.35 + 0.15;
@@ -43951,6 +44275,18 @@ var Sim = class {
         return null;
       case "board":
         return this.transit.board(e);
+      case "metro":
+        return this.metro.enter(e, pick);
+      case "toast":
+        return this.fun.toast(e);
+      case "listen":
+        if (!this.fun.playing) return "Nobody plays in the rain.";
+        if (Math.hypot(e.x - BAND.x, e.y - BAND.y) > BAND.far + 0.4) return "Go closer to the musicians.";
+        stopSeat();
+        e.anim = A.watch;
+        e.animUntil = 0;
+        e.dir = dirOf3(BAND.x - e.x, BAND.y - e.y);
+        return null;
       case "bell":
         return null;
       case "phone":
@@ -44113,6 +44449,12 @@ var Sim = class {
       e.anim = A.idle;
       return null;
     }
+    if (e.horse !== void 0) {
+      this.releaseSeat(e);
+      e.anim = A.idle;
+      return null;
+    }
+    if (Math.hypot(e.x - CAROUSEL.x, e.y - CAROUSEL.y) < CARO.reach) return this.fun.mount(e);
     const near6 = (kind, reach) => CITY.pois.filter((p) => p.kind === kind && Math.hypot(p.x - e.x, p.y - e.y) <= reach && !this.acts.taken.has(p.id)).sort((a, b) => Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y))[0];
     if (e.seat) this.releaseSeat(e);
     const inGym = e.x >= GYM.x0 - 0.5 && e.x <= GYM.x1 + 0.3 && e.y >= GYM.y0 - 0.6 && e.y <= GYM.y1 + 0.6;
@@ -44518,7 +44860,7 @@ var Sim = class {
           continue;
         }
         if (e.onBike) e.anim = A.bike;
-        if (e.animUntil && now > e.animUntil) {
+        if (e.animUntil && now > e.animUntil && e.anim !== A.toast) {
           e.anim = A.idle;
           e.animUntil = 0;
         }
@@ -44530,6 +44872,8 @@ var Sim = class {
     this.city.update(dt, now);
     for (const [c, t] of this.outage) if (now >= t) this.outage.delete(c);
     this.transit.update(dt, now);
+    this.metro.update(now);
+    this.fun.update(dt, now);
     this.bodies.update(dt, now);
     this.pets.update(dt, now);
     this.updateLoops(now);
@@ -44799,6 +45143,50 @@ function phoneInZones(n) {
     }
   };
 }
+function rideCarousel(seconds) {
+  let t = 0;
+  return {
+    id: "carousel",
+    label: `Ride the carousel on the South Bank for ${seconds} seconds`,
+    done: false,
+    progress: 0,
+    update(c) {
+      if (c.horse) t += c.dt;
+      this.progress = Math.min(1, t / seconds);
+      this.detail = t > 0 ? `${Math.floor(t)}s / ${seconds}s` : void 0;
+      if (t >= seconds) {
+        this.done = true;
+        this.detail = void 0;
+      }
+    }
+  };
+}
+function hearBand(seconds) {
+  let t = 0;
+  return {
+    id: "band",
+    label: `Listen to the musicians in the gazebo on the lake for ${seconds} seconds`,
+    done: false,
+    progress: 0,
+    update(c) {
+      if (c.anim !== A.walk && c.anim !== A.run && Math.hypot(c.x - BAND.x, c.y - BAND.y) < BAND.far + 0.4) t += c.dt;
+      this.progress = Math.min(1, t / seconds);
+      this.detail = `${Math.floor(t)}s / ${seconds}s`;
+      if (t >= seconds) {
+        this.done = true;
+        this.detail = void 0;
+      }
+    }
+  };
+}
+function didOnce(type, label) {
+  return { id: type, label, done: false, progress: 0, update(c) {
+    if (c.actions.some((a) => a.type === type)) {
+      this.done = true;
+      this.progress = 1;
+    }
+  } };
+}
 function coffeeTerrace() {
   let t = 0;
   return {
@@ -44906,7 +45294,11 @@ function infiltratorTasks(r, pickFollow) {
     () => stayIn("busstop", 30, "Loiter at the bus stop for 30 seconds without walking around"),
     () => workout(20),
     () => shootHoops(3),
-    () => bikeAcross()
+    () => bikeAcross(),
+    () => rideCarousel(15),
+    () => hearBand(15),
+    () => didOnce("toast", "Raise a glass with somebody in the beer garden"),
+    () => didOnce("metro", "Take the metro to another station")
   ];
   return shuffle(pool, r).slice(0, 3).map((f2) => f2());
 }
@@ -45319,7 +45711,7 @@ function kit(S, id) {
     let who = null;
     const target = () => {
       const cur = who !== null ? S.sim.byId.get(who) : null;
-      if (cur && (!cur.hidden || cur.aboard) && !cur.removed && cur.brain && !cur.pid) return cur;
+      if (cur && (!cur.hidden || cur.aboard || cur.tube !== void 0) && !cur.removed && cur.brain && !cur.pid) return cur;
       const c = S.sim.ents.filter((e2) => e2.brain && !e2.pid && !e2.hidden && !e2.removed), p = persona ? c.filter((e2) => e2.brain.persona === persona) : c, l = p.length ? p : c;
       if (!l.length) return null;
       const e = pick(l);
@@ -45328,7 +45720,7 @@ function kit(S, id) {
     };
     const o = opt(oid, "", "Stand next to them and keep them talking", () => {
       const e = target();
-      return e ? { x: e.x, y: e.y } : null;
+      return e && e.tube === void 0 ? { x: e.x, y: e.y } : null;
     }, secs, A.talk, 0.45, (a) => {
       const e = target();
       if (e) S.lifted.set(a.pid, e.id);
@@ -45417,6 +45809,7 @@ function makeOperation(S, id, way = {}) {
       { label: "Get a maintenance toolkit", tip: "Two places have one today. Pick the one that suits you.", kind: "do", options: some([
         opt("locker", "Open the maintenance locker", "Public lockers next to the mini mart", at(lockers), 2, A.use, 0.4, take("toolkit")),
         opt("stall", "Take the toolkit behind the flower stall", "Plaza: on camera, but always busy", at(stall), 2, A.pickup, 0.6, take("toolkit")),
+        opt("booth", "Take the toolkit from behind the ticket booth of the carousel", "South Bank: plenty of people, and one camera", at({ x: 15.3, y: 48.3 }), 2.2, A.pickup, 0.6, take("toolkit")),
         opt("van", "Take the toolkit from the parked car on the avenue", "South of the city: no camera, but a long walk", at(VAN), 2.6, A.pickup, 0.75, take("toolkit"))
       ], 2) },
       { label: "Cut the power at a street cabinet", tip: "Each cabinet feeds different cameras. Pick the one that helps you.", kind: "do", need: "toolkit", options: CABINETS.map((c, k) => opt("cab" + k, k === 0 ? "Cut the cabinet at the end of the mini mart (Store and Bus Stop cameras)" : "Cut the cabinet in the park (Park and Plaza cameras)", "It takes a while and it looks wrong", at({ x: c.standX, y: c.standY }), 7, A.use, 1, (a) => {
@@ -45482,7 +45875,7 @@ function makeOperation(S, id, way = {}) {
     ] };
   }
   if (id === "wire") {
-    const all = [["the cafe counter", cafe], ["the store counter", store], ["the newsstand", poisOf("newsstand")[0]], ["the city map", poisOf("mapboard")[0]], ["the fountain", poisOf("fountain")[1]], ["the front desk of City Records", desk], ["the ice cream cart", poisOf("icecream")[0]], ["the vending machine", poisOf("vending")[0]], ["the carousel", { x: 12, y: 44.1 }], ["the beer garden", { x: 20.2, y: 49.3 }]], five = some(all, 4);
+    const all = [["the cafe counter", cafe], ["the store counter", store], ["the newsstand", poisOf("newsstand")[0]], ["the city map", poisOf("mapboard")[0]], ["the fountain", poisOf("fountain")[1]], ["the front desk of City Records", desk], ["the ice cream cart", poisOf("icecream")[0]], ["the vending machine", poisOf("vending")[0]], ["the carousel", { x: 12, y: 44.1 }], ["the beer garden", { x: 20.2, y: 49.3 }], ["the souvenir shop", { x: 31.2, y: 44.35 }], ["the South Bank metro station", { x: 36.42, y: 39 }]], five = some(all, 4);
     const kit2 = some([opt("kitmail", "Collect the listening devices from the mailbox", "Looks like posting a letter", at(mailbox), 1.8, A.use, 0.3, take("bugs")), opt("kitbin", "Collect the listening devices under the park bin", "Crouching by a bin looks odd", at(poisOf("bin")[5]), 2, A.pickup, 0.55, take("bugs")), person("kitman", (n) => `Get the listening devices from the contact, #${N5(n)}`, "tourist", 2.8, take("bugs"))], 2);
     const plant = { label: "Hide three listening devices", tip: "Four places will do and you need three, in any order. Each one is quick, but you are all over the city.", kind: "do", need: "bugs", count: 3, options: five.map(([n, p], k) => opt("bug" + k, `Hide one at ${n}`, "Quick, and it looks almost normal", at(p), 2.4, A.use, 0.5, (a) => {
       a.heat = Math.min(100, a.heat + 5);
@@ -45521,6 +45914,7 @@ function makeOperation(S, id, way = {}) {
       { label: "Get the radio scanner", tip: "Two places have one today. Pick the one that suits you.", kind: "do", options: some([
         opt("scanlock", "Take the scanner out of a locker", "Public lockers next to the mini mart", at(lockers), 2, A.use, 0.35, take("scanner")),
         opt("scannews", "Take the scanner from under the newsstand", "Plaza: on camera, but always busy", at(stand), 2.2, A.pickup, 0.6, take("scanner")),
+        opt("scanbeer", "Take the scanner from under a table of the beer garden", "South Bank: a long walk, or one stop by metro", at({ x: 20.2, y: 49.3 }), 2.2, A.pickup, 0.55, take("scanner")),
         person("scanman", (n) => `Get the scanner from the contact, #${N5(n)}`, "tourist", 2.8, take("scanner"))
       ], 2) },
       { label: "Stay close to the officer while it copies", tip: "Between 2 and 5 metres, without drawing attention. Sit down when they stop, walk the other side of the street, buy something. If they stop you, they will find the scanner.", kind: "eaves", need: "scanner", hold: 14, prog: 0, options: [
@@ -45618,6 +46012,53 @@ function makeOperation(S, id, way = {}) {
         S.later(5e3 + r() * 4e3, () => S.remember(a, p, "Swap on the bus", "The bus driver saw one passenger hand another an envelope. One of them has just got off here."));
       } },
       away({ x: stops[1].x, y: 16.4 }, "You are clean now. Get some distance and be nobody again.", 7)
+    ] };
+  }
+  if (id === "souvenir") {
+    const booth = { x: 14.2, y: 48.3 }, gate = { x: 14.3, y: 45.1 }, table = { x: 20.2, y: 46 }, shop2 = { x: 31.2, y: 44.35 };
+    let secs = 0;
+    const NEED = 14;
+    return { ...base, title: "Round and Round", brief: "On the South Bank somebody rides the carousel all day and hands out envelopes. Get yours.", stages: [
+      { label: "Find out how to recognise the contact", tip: "The South Bank is across the canal. The metro takes you there.", kind: "do", options: some([
+        opt("note", "Read the note behind the ticket booth", "It looks like buying a ticket", at(booth), 2.2, A.use, 0.25, () => {
+        }),
+        opt("globe", "Ask about the snow globe at the souvenir shop", "Looks like any other errand", at(shop2), 2.6, A.shop, 0.2, () => {
+        }),
+        person("ask", (n) => `Ask citizen #${N5(n)} about the carousel`, "tourist", 2.8, () => {
+        })
+      ], 2) },
+      { label: "Ride the carousel until the envelope changes hands", tip: "Get on and stay on. You go round in front of everybody, and from up there you see who is coming.", kind: "do", options: [
+        opt("horse", "Get on a horse of the carousel", "Go to the edge and get on. It takes about half a round", at(gate), 0, A.idle, 0, () => {
+        }, { passive: true })
+      ], watch: (a) => {
+        const st = a.op.stages[1];
+        if (a.ent.horse === void 0) {
+          if (secs > 0) {
+            secs = Math.max(0, secs - 0.05);
+          }
+          st.detail = secs > 0 ? "Get back on, you were nearly there" : void 0;
+          return;
+        }
+        secs += 0.1;
+        st.options[0].prog = Math.min(1, secs / NEED);
+        st.detail = `Riding: ${Math.min(NEED, Math.floor(secs))} / ${NEED} s`;
+        if (secs < NEED) return;
+        a.carry = { kind: "envelope", owner: a.pid };
+        const p = { x: a.ent.x, y: a.ent.y };
+        S.crime(a, p, "Swap on the carousel", 10);
+        S.later(9e3 + r() * 5e3, () => S.remember(a, p, "Swap on the carousel", "The man at the ticket booth saw two riders pass each other an envelope. One of them has got off."));
+        S.step(a);
+      } },
+      { label: "Get rid of the envelope", tip: "Either way will do. Make sure nobody is looking.", kind: "do", need: "envelope", options: some([
+        opt("beer", "Leave it under a table of the beer garden", "Crouching to hide something looks odd", at(table), 2.4, A.pickup, 0.6, (a) => {
+          S.unload(a);
+        }),
+        opt("stairs", "Push it behind the map at the Canal metro station", "Across the street, by the footbridge", at({ x: 2.42, y: 39 }), 2.2, A.use, 0.4, (a) => {
+          S.unload(a);
+        }),
+        drop("envelope", "envelope", table)[0]
+      ], 2) },
+      away(table, "You are clean now. Get some distance and be nobody again.", 9)
     ] };
   }
   if (id === "friend") {
@@ -46459,6 +46900,7 @@ var Hunt = class {
           t.done = now;
           t.v.end = "time";
         } else if (e.aboard) this.stopTrace(t, "bus");
+        else if (e.tube !== void 0) this.stopTrace(t, "metro");
         else {
           const seen = !e.hidden && this.sim.seenOnline(e) && !this.sim.veiled(e), l = t.wait[t.wait.length - 1];
           if (seen) {
@@ -46971,7 +47413,8 @@ var Hunt = class {
       backup: this.backups,
       unit: this.unit ? 0 : null,
       stepsAt: this.stepsAt,
-      busy: this.busy?.id ?? null
+      busy: this.busy?.id ?? null,
+      ...this.sim.metro.gates.length ? { gates: this.sim.metro.gates.slice(-6) } : {}
     };
   }
 };
@@ -47421,6 +47864,9 @@ var STORY = {
   light1: "jammed a traffic light",
   light2: "took a case out of a van at the red light",
   light4: "dropped the case off",
+  souvenir0: "learned who rides the carousel",
+  souvenir1: "was handed an envelope on the carousel",
+  souvenir2: "got rid of the envelope on the South Bank",
   line0: "bought something to be recognised by",
   line1: "met a contact on the bus",
   line2: "got rid of a sealed envelope",
@@ -47460,7 +47906,7 @@ var STORY = {
   shadow2: "sent the picture"
 };
 var GATES = [...EXITS.map((e) => ({ x: e.x, y: e.y })), { x: BUS_LINE.stops[1].x, y: BUS_LINE.doorY + 0.3 }, { x: TAXI_STAND.x, y: TAXI_STAND.y + 0.3 }];
-var GOOD_POSES = /* @__PURE__ */ new Set([A.sit, A.shop, A.talk, A.lift, A.dribble, A.shoot, A.guard, A.watch, A.wave, A.pet]);
+var GOOD_POSES = /* @__PURE__ */ new Set([A.sit, A.shop, A.talk, A.lift, A.dribble, A.shoot, A.guard, A.watch, A.wave, A.pet, A.toast]);
 var near5 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 var OpsSystem = class {
   constructor(sim, hooks) {
@@ -47493,6 +47939,17 @@ var OpsSystem = class {
     sim.transit.checked = (e) => {
       const a = this.agentOf(e.id);
       return !!a && (this.blocked(e) || this.mayLeave(a) && this.closeBy(e));
+    };
+    sim.metro.barred = (e) => {
+      const m = MOUTHS[nearMouth(e.x, e.y)], w = this.hunt.sweep, o = this.after(e);
+      return m && w && near5(m, w) <= SWEEP.r ? "The police have closed this station." : this.agentOf(e.id) && o && o.dist(e.x, e.y) <= OFFICER.notice ? "Shake the officer off first" : null;
+    };
+    sim.metro.wanted = (id) => this.hunt.isAgent(id) || [...this.agents.values()].some((a) => a.op.stages[a.op.at]?.options.some((o) => o.who?.() === id) || [...this.lifted.values()].includes(id));
+    sim.fun.onCheers = (e) => {
+      const a = this.agentOf(e.id);
+      if (!a || sim.now < (this.cheerAt.get(e.id) ?? 0)) return;
+      this.cheerAt.set(e.id, sim.now + 2e4);
+      if (!this.after(e)) a.heat = Math.max(0, a.heat - 6);
     };
     this.gossipAt = 11e4 + sim.r() * 8e4;
   }
@@ -47543,6 +48000,8 @@ var OpsSystem = class {
   gossipAt = 0;
   hunt;
   crimes;
+  /** when a toast helps again */
+  cheerAt = /* @__PURE__ */ new Map();
   /** somebody who was lying there has been found: whoever did it has to think of something */
   found(b) {
     const a = b.pid ? this.agents.get(b.pid) : void 0;
@@ -49994,6 +50453,25 @@ var InfiltratorBot = class {
         yield* wait(0.4);
         continue;
       }
+      if (v.id === "souvenir" && v.at === 1) {
+        const q2 = s.options[0];
+        if (me.horse !== void 0) {
+          yield* wait(1, () => a.op.at !== 1);
+          continue;
+        }
+        if (q2 && dist2(q2) > 0.5) {
+          yield* go(q2.x, q2.y, hunted);
+          if (dist2(q2) > 0.9) yield;
+        }
+        sim.playerAction(me, "activity");
+        yield* wait(0.8);
+        continue;
+      }
+      if (me.horse !== void 0) {
+        sim.playerAction(me, "activity");
+        yield;
+        continue;
+      }
       if (real?.kind === "lead") {
         const q2 = s.options.find((z) => z.id === way2) ?? s.options[Math.floor(r() * s.options.length)];
         if (!q2) {
@@ -50960,7 +51438,7 @@ var Room = class {
     this.updateCondition(now);
     for (const pid of sim.shoved) {
       const e = this.entityOf(pid);
-      if (e && !e.aboard && !e.removed) this.players.get(pid)?.socket?.emit("correct", { x: e.x, y: e.y, soft: true });
+      if (e && !e.aboard && !e.removed && !e.hidden) this.players.get(pid)?.socket?.emit("correct", { x: e.x, y: e.y, soft: true });
     }
     sim.shoved.clear();
     for (const pid of sim.pets.shoved) {
@@ -50991,6 +51469,7 @@ var Room = class {
           zone: zoneAt(e.x, e.y),
           actions: e.actions,
           activity: e.activity?.id === "gym" || e.activity?.id === "hoops" ? e.activity.id : null,
+          horse: e.horse !== void 0,
           onBike: e.onBike,
           entityPos: (id) => {
             const o = sim.byId.get(id);
@@ -51051,6 +51530,7 @@ var Room = class {
   }
   ride(pid) {
     const e = this.entityOf(pid);
+    if (e?.tube !== void 0 && !e.removed) return { on: true, stop: STATION_NAME[e.tube], ringing: false, out: false, tube: { to: e.tube, left: this.sim.metro.left(e) } };
     if (!e?.aboard || e.removed) return null;
     const b = this.sim.transit.bus, now = this.sim.now, next = b.phase === "stop" ? b.stop : Math.min(b.stop, BUS_LINE.stops.length), s = b.phase === "away" ? BUS_LINE.stops[0] : BUS_LINE.stops[next];
     return { on: true, stop: s?.name ?? "", ringing: e.ringing, out: !!this.ops?.rideOut(this.ops.agents.get(pid)), ...b.phase === "stop" ? { open: this.sim.transit.doorsOpen() } : {}, ...b.phase === "away" ? { away: Math.max(1, Math.ceil((b.until - now) / 1e3)) } : {} };
@@ -51058,7 +51538,7 @@ var Room = class {
   handleMove(p, x, y) {
     if (this.state !== "match" || this.caught.has(p.id)) return;
     const e = this.entityOf(p.id);
-    if (!e || e.autopilot || e.aboard || e.removed) return;
+    if (!e || e.autopilot || e.aboard || e.removed || e.tube !== void 0 || e.horse !== void 0) return;
     const now = Date.now();
     const dt = (now - (p.lastMove || now - 100)) / 1e3;
     p.lastMove = now;
@@ -51446,7 +51926,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "1.07";
+var VERSION = "1.08";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
@@ -51790,7 +52270,7 @@ io2.on("connection", (socket) => {
     current?.room.handleExcuse(current.player);
   });
   socket.on("act", (d) => {
-    const ok = ["sit", "buy", "use", "phone", "wait", "talk", "umbrella", "stand", "activity", "wave", "outfit", "board", "bell", "pet", "company"];
+    const ok = ["sit", "buy", "use", "phone", "wait", "talk", "umbrella", "stand", "activity", "wave", "outfit", "board", "bell", "pet", "company", "metro", "toast", "listen"];
     if (current && ok.includes(d?.type)) current.room.handleAction(current.player, d.type, Math.floor(num(d?.pick)));
   });
   socket.on("op", (d) => {
