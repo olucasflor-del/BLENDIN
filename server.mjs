@@ -39416,7 +39416,7 @@ var BAND = { x: 3, y: 26, near: 1.45, far: 4.6 };
 // shared/details.ts
 var Q = Math.PI / 2;
 var MARKET = [{ n: "banca_fruta", x: 18.75, y: 40.42 }, { n: "banca_louca", x: 20.25, y: 40.42 }, { n: "banca_queijo", x: 22.35, y: 40.42 }, { n: "banca_peixe", x: 23.85, y: 40.42 }];
-var DETAILS = [
+var ALL = [
   { n: "armario", x: 24.22, y: 9.3, ry: Q, r: 0.2, half: 0.16, along: Q },
   { n: "armario", x: 29.5, y: 8.7, ry: -Q, r: 0.2, half: 0.16, along: Q },
   { n: "armario", x: 2.1, y: 17.5, r: 0.2, half: 0.16, along: 0 },
@@ -39434,7 +39434,7 @@ var DETAILS = [
   { n: "mural", x: 30.42, y: 11.2, r: 0.1, half: 0.5, along: 0 },
   { n: "obra", x: 34.6, y: 32.95, r: 0.32, half: 0.62, along: 0 },
   { n: "carrinho", x: 38.4, y: 10.5, ry: 0.5, r: 0.24 },
-  { n: "caixotes", x: 13.4, y: 10.55, ry: -0.2, r: 0.2, half: 0.2, along: 0 },
+  { n: "caixotes", x: 12.4, y: 10.55, ry: -0.2, r: 0.2, half: 0.2, along: 0 },
   { n: "caixas", x: 29.45, y: 9.95, ry: 0.2, r: 0.22, half: 0.12, along: 0 },
   { n: "coluna_cartaz", x: 24.45, y: 3, r: 0.4 },
   { n: "painel_rua", x: 24.3, y: 22.9, ry: Q, r: 0.09, half: 0.66, along: Q },
@@ -39464,7 +39464,7 @@ var DETAILS = [
   { n: "bilheteria", x: 7.75, y: 12.5, r: 0.17 },
   { n: "paraciclo", x: 31.2, y: 26.25, r: 0.05, half: 0.24, along: Q },
   { n: "paraciclo", x: 31.9, y: 26.25, r: 0.05, half: 0.24, along: Q },
-  { n: "barraca_flor", x: 12.6, y: 2.55, ry: Math.PI / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
+  { n: "barraca_flor", x: 10.9, y: 4.1, ry: Math.PI / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
   { n: "barraca_pao", x: 20.6, y: 10.05, ry: -Math.PI * 3 / 4, r: 0.45, half: 0.32, along: -Math.PI / 4 },
   { n: "relogio_rua", x: 12.7, y: 12.35, r: 0.17 },
   { n: "arco_flores", x: 22.55, y: 1, r: 0.11 },
@@ -39503,11 +39503,11 @@ var DETAILS = [
   // v1.06, the South Bank (drawn by client/src/three/southbank.ts and canal.ts): balustrade and railing of the canal, parapets of the footbridge, what stands on the quay
   ...[33.66, 37.06].flatMap((y) => [[0.5, 0.45], [13.95, 10.95], [34.6, 5.4]].map(([x, half]) => ({ n: "s_grade", x, y, r: 0.12, half, along: 0 }))),
   ...[1.08, 2.92].map((x) => ({ n: "s_ponte", x, y: 35.36, r: 0.07, half: 1.9, along: Q })),
-  ...[6.2, 10.2, 17.5, 33.2].map((x) => ({ n: "s_salgueiro", x, y: 37.72, r: 0.22 })),
+  ...[6.2, 10.2, 17.5, 31.9].map((x) => ({ n: "s_salgueiro", x, y: 37.72, r: 0.22 })),
   ...[4.9, 14.7, 21.6, 38.4].map((x) => ({ n: "s_lampada", x, y: 37.5, r: 0.12 })),
   ...[12, 13.4, 31.2].map((x) => ({ n: "s_livros", x, y: 37.86, r: 0.2, half: 0.42, along: 0 })),
   ...[7.9, 15.9, 23.7, 29.9].map((x) => ({ n: "s_vaso", x, y: 37.6, r: 0.24 })),
-  ...[4.6, 7.4, 13.9, 16.4].map((x) => ({ n: "s_piquenique", x, y: 39.2, r: 0.5, half: 0.35, along: 0 })),
+  ...[6.2, 15.2].map((x) => ({ n: "s_piquenique", x, y: 39.2, r: 0.5, half: 0.35, along: 0 })),
   ...[3, 12, 21, 33].map((x) => ({ n: "s_poste", x, y: 39.6, r: 0.13 })),
   { n: "s_carrossel", x: 12, y: 46.6, r: 1.95 },
   { n: "s_bilheteria", x: 14.75, y: 47.6, r: 0.42 },
@@ -39587,9 +39587,8 @@ var DETAILS = [
   { n: "eu_tulipas", x: 36.25, y: 29.25, ry: Q, r: 0.24, half: 0.6, along: Q },
   { n: "eu_onibus_cha", x: 3.6, y: 30.3, r: 0.57, half: 1.2, along: 0 },
   ...[2.45, 4.55].map((x) => ({ n: "s_eu_mesa", x, y: 31.75, r: 0.28, half: 0.35, along: 0 })),
-  { n: "eu_cabine_vermelha", x: 17.75, y: 32.65, r: 0.34 },
-  { n: "eu_cabine_vermelha", x: 11.7, y: 28.2, r: 0.34 },
-  { n: "eu_correio_vermelho", x: 18.35, y: 32.65, r: 0.22 },
+  { n: "eu_cabine_vermelha", x: 6.6, y: 31.35, r: 0.34 },
+  { n: "eu_correio_vermelho", x: 7.3, y: 31.4, r: 0.22 },
   { n: "eu_roseiral", x: 9.75, y: 30.5, r: 0 },
   ...[-1.5, 1.5].map((s) => ({ n: "s_eu_rosas", x: 9.75 + s, y: 30.5, r: 0.4, half: 0.33, along: 0 })),
   ...[-0.62, 0.62].map((s) => ({ n: "s_eu_arco", x: 9.75 + s, y: 30.5, r: 0.05, half: 0.25, along: Q })),
@@ -39599,6 +39598,8 @@ var DETAILS = [
   { n: "s_eu_pretzel", x: 8.5, y: 44.25, r: 0.42, half: 0.2, along: 0 },
   ...[[8, 42.5], [15.6, 50.9], [24.7, 42.6], [29.4, 42.8], [34.2, 42.9]].map(([x, y]) => ({ n: "s_eu_bandeira", x, y, r: 0.1 }))
 ];
+var GONE = new Set("coluna_cartaz 24.45 3|eu_coluna_cartaz 14.1 1.15|eu_coluna_cartaz 21.6 8.8|eu_livreiro 8.9 9.2|barraca_pao 20.6 10.05|armario 24.22 9.3|armario 2.1 17.5|armario 34.75 42.75|recicla 24.5 6.55|obra 34.6 32.95|horta 5.2 20.75|cavalete 35.3 28.45|bici_velha 31.6 18.76|caixas 29.45 9.95|parquimetro 24.88 11.1|pl_proibido 28.14 16.7|pl_proibido 25.86 16.7|pl_30 1.6 16.13|pl_faixa 8.4 16.13|pl_moto 24.88 12.8|pl_bonde 28.14 18.3|carrinho 38.4 10.5|lixeira_ripas 10.75 19.75|lixeira_ripas 21.95 25.3|arco_flores 22.55 1|pe_arco 24.45 1|hort_b 8.45 26.95|hort_c 12.45 25.35|hort_d 30.6 27.35|hort_c 36 31.4|hort_b 20.4 31.35|hort_b 38.35 3.4|hort_d 38.4 9.55|hort_c 36.9 1.3|hort_b 6.4 31.65|hort_a 7 31.75|hort_a 12.4 28.6|s_mesa_sol 38.7 7.1|s_mesa_sol 32 27.35|s_pote 16.2 33.1|s_pote 30.2 33.1|s_eu_bandeira 24.7 42.6|s_eu_bandeira 34.2 42.9|eu_galo 5.2 17.9|s_salgueiro 10.2 37.72|mural 30.42 11.2".split("|"));
+var DETAILS = ALL.filter((d) => !GONE.delete(`${d.n} ${d.x} ${d.y}`));
 var GARDEN_FENCE = [[24.98, 0.4, 24.98, 1.9], [24.98, 7.5, 24.98, 8.8], [0.3, 17.03, 4.9, 17.03], [23.98, 18.4, 23.98, 20.9], [23.98, 25.45, 23.98, 29.8], [5.5, 17.03, 6.95, 17.03], [14.55, 17.3, 16, 17.3], [19.95, 17.3, 21.3, 17.3], [29.02, 0.4, 29.02, 4.7], [29.02, 7.4, 29.02, 8.2], [29.02, 19, 29.02, 21.4]];
 
 // shared/cast.ts
@@ -39885,7 +39886,7 @@ var CAMERAS = [
   { id: 6, name: "CAM 07 \xB7 SOUTH BANK", short: "South Bank", x: 15.5, y: 45, r: 11, zoom: 0.72, pole: { x: 15.9, y: 42.7 } }
 ];
 var METRO = { x0: 9, y0: 17, x1: 11, y1: 19 };
-var STATIONS = [{ ...METRO, k: "e_parque" }, { x0: 18, y0: 1, x1: 20, y1: 3, k: "e_praca" }, { x0: 0, y0: 38, x1: 2, y1: 40, k: "e_canal" }, { x0: 34, y0: 38, x1: 36, y1: 40, k: "e_sul" }];
+var STATIONS = [{ ...METRO, k: "e_parque" }, { x0: 21, y0: 1, x1: 23, y1: 3, k: "e_praca" }, { x0: 9, y0: 38, x1: 11, y1: 40, k: "e_canal" }, { x0: 34, y0: 38, x1: 36, y1: 40, k: "e_sul" }];
 var BEER_TABLES = [{ x: 18.2, y: 45.1 }, { x: 22.2, y: 45.1 }, { x: 18.2, y: 48 }, { x: 22.2, y: 48 }];
 var MOUTHS = STATIONS.map((s) => ({ x: s.x1 + 0.42, y: (s.y0 + s.y1) / 2 }));
 var METRO_LINE = { ride: 7e3, more: 2500, again: 3e4, far: 19, reach: 1.15 };
@@ -40008,7 +40009,7 @@ function buildCity() {
   poi("fountain", 16.5, 8.7, 4);
   poi("fountain", 14.3, 6.5, 2);
   poi("fountain", 18.7, 6.5, 6);
-  for (const [bi, bj] of [[10, 2], [22, 2], [10, 11], [22, 11]]) {
+  for (const [bi, bj] of [[10, 2], [22, 11]]) {
     block(bi, bj, 0.5, "planter", "#c98b5e");
     decos.push({ kind: "tree", x: bi + 0.5, y: bj + 0.5, v: 2 });
   }
@@ -40021,8 +40022,8 @@ function buildCity() {
     decos.push({ kind: "bench", x, y, dir: d });
     poi("bench_plaza", x, y, d, true);
   }
+  block(10, 10, 1.2, "stall", "#3aa17e");
   block(11, 10, 1.2, "stall", "#3aa17e");
-  block(12, 10, 1.2, "stall", "#3aa17e");
   for (let k = 0, n = 0; n < 14 && k < 200; k++) {
     const x = 9 + r() * 14, y = 1.5 + r() * 10.5;
     let ok = true;
@@ -40033,7 +40034,7 @@ function buildCity() {
       n++;
     }
   }
-  for (const y of [2.4, 9.6]) decos.push({ kind: "lamp", x: 8.35, y }, { kind: "lamp", x: 23.65, y });
+  for (const y of [2.4, 9.6]) decos.push({ kind: "lamp", x: 8.35, y }, { kind: "lamp", x: 23.65, y: y < 5 ? 4 : y });
   decos.push({ kind: "flowers", x: 13.5, y: 1.5 });
   for (const [x, y, v] of [[10.5, 4.4, 0], [22.5, 4.4, 1], [10.5, 8.8, 1], [22.5, 9, 0]]) decos.push({ kind: "tree", x, y, v });
   const storeWall = "#9ad0f5";
@@ -40168,7 +40169,7 @@ function buildCity() {
   decos.push({ kind: "chalk", x: 8.45, y: 4.6 });
   decos.push({ kind: "shopfront", x: 37.2, y: 25, face: "l", len: 2.6, v: 1, label: "FLOWERS" });
   decos.push({ kind: "shopfront", x: 35, y: 28.3, face: "r", len: 3.2, v: 2, label: "LAUNDRY" });
-  for (const [x, y, x2, y2] of [[8.35, 2.4, 23.65, 2.4], [8.35, 9.6, 23.65, 9.6], [8.35, 9.6, 23.65, 2.4]]) decos.push({ kind: "bunting", x, y, x2, y2 });
+  for (const [x, y, x2, y2] of [[8.35, 2.4, 23.65, 4], [8.35, 9.6, 23.65, 9.6]]) decos.push({ kind: "bunting", x, y, x2, y2 });
   for (let x = 9; x <= 22; x += 1) if (x !== 13 && x !== 19 && x !== 10 && x !== 22) decos.push({ kind: "hedge", x: x + 0.5, y: 0.45 });
   decos.push({ kind: "citysign", x: 20.35, y: 11.3 }, { kind: "stands", x: 23.05, y: 22.2 });
   decos.push({ kind: "tramshelter", x: 6.2, y: 12.42 }, { kind: "tramstop", x: 34.95, y: 12.86 });
@@ -40217,7 +40218,7 @@ function buildCity() {
   for (const y of [38.6, 46.4]) decos.push({ kind: "lamp", x: 29.16, y }, { kind: "lamp", x: 24.84, y: y + 2.2 });
   for (const [x, y] of [[9.9, 39.5], [38.9, 39.4], [2.6, 42.75], [19.2, 42.7], [31.4, 42.65], [38.8, 42.7], [30.2, 50.5], [36.6, 50.1], [38.9, 50.2]]) decos.push({ kind: "tree", x, y, v: 1 });
   for (const [x, y, x2, y2] of [[3, 39.6, 8.1, 43.3], [12, 39.6, 8.1, 43.3], [21, 39.6, 24.5, 43.1], [33, 39.6, 34.5, 43.1]]) decos.push({ kind: "bunting", x, y, x2, y2 });
-  decos.push({ kind: "totem", x: 17.4, y: 2.35 }, { kind: "totem", x: 33.45, y: 39.35 });
+  decos.push({ kind: "totem", x: 33.45, y: 39.35 });
   poi("street_spot", 20.5, 2, 4);
   poi("street_spot", 2.5, 39, 4);
   poi("street_spot", 36.5, 39, 4);
@@ -40233,6 +40234,13 @@ function buildCity() {
   for (const [x, y] of [[4.6, 32.7], [12.9, 32.7], [20.6, 32.6], [30.9, 32.75], [37.9, 32.75], [32.2, 1], [38.9, 8.2], [30.4, 26], [36.9, 26.5], [21.2, 38.4], [32.6, 41.6], [36.6, 41.8]]) poi("park_spot", x, y, y > 32 && y < 33 ? 2 : void 0);
   for (const [x, y] of [[13.4, 32.1], [21, 32.1], [33.9, 32.1], [38.9, 32.1]]) decos.push({ kind: "lamp", x, y });
   decos.push({ kind: "lamp", x: 34.6, y: 25.35 });
+  {
+    const GONE2 = [[10.5, 4.4], [22.5, 4.4], [10.5, 8.8], [22.5, 9], [24.5, 1.5], [24.5, 4.5], [2.4, 19.6], [1.5, 18.5], [7.2, 31.35], [32.5, 1.5], [38.5, 1.5], [38.6, 8.5], [36.5, 30.5], [2.6, 42.75], [16.8, 49.9], [30.2, 50.5], [38.9, 50.2], [9.9, 39.5]];
+    for (let i = decos.length - 1; i >= 0; i--) {
+      const d = decos[i];
+      if (d.kind === "tree" && GONE2.some(([x, y]) => Math.hypot(d.x - x, d.y - y) < 0.05)) decos.splice(i, 1);
+    }
+  }
   const walk = new Uint8Array(W2 * H2);
   const cost = new Float32Array(W2 * H2);
   const treeCells = /* @__PURE__ */ new Set();
@@ -45453,7 +45461,7 @@ var BLAZES = [
 ];
 function makeCaper(S, id, K) {
   const { r, pick, some, at, opt, take, away, person, N: N5, lockers, desk, base, drop, blind } = K, sim = S.sim, C = S.crimes;
-  const stall = { x: 12.5, y: 12.4 }, traits = (e) => {
+  const stall = { x: 11.5, y: 12.4 }, traits = (e) => {
     const l = traitsOf(e.app).filter((t) => t.kind !== "top").sort(() => r() - 0.5), f2 = S.fair(l);
     return f2.length ? f2 : l.slice(0, 1);
   };
@@ -45890,7 +45898,7 @@ function makeOperation(S, id, way = {}) {
     ] };
   }
   if (id === "sabotage") {
-    const t = pick([{ p: store, n: "store" }, { p: cafe, n: "cafe" }, { p: desk, n: "City Records" }]), stall = { x: 12.5, y: 12.4 };
+    const t = pick([{ p: store, n: "store" }, { p: cafe, n: "cafe" }, { p: desk, n: "City Records" }]), stall = { x: 11.5, y: 12.4 };
     return { ...base, title: "Lights Out", brief: "Blind the cameras, then use the dark minute to copy a ledger.", stages: [
       { label: "Get a maintenance toolkit", tip: "Two places have one today. Pick the one that suits you.", kind: "do", options: some([
         opt("locker", "Open the maintenance locker", "Public lockers next to the mini mart", at(lockers), 2, A.use, 0.4, take("toolkit")),
@@ -52012,7 +52020,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "1.10";
+var VERSION = "1.11";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
