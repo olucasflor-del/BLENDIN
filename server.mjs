@@ -39587,7 +39587,7 @@ var ALL = [
   { n: "eu_tulipas", x: 36.25, y: 29.25, ry: Q, r: 0.24, half: 0.6, along: Q },
   { n: "eu_onibus_cha", x: 3.6, y: 30.3, r: 0.57, half: 1.2, along: 0 },
   ...[2.45, 4.55].map((x) => ({ n: "s_eu_mesa", x, y: 31.75, r: 0.28, half: 0.35, along: 0 })),
-  { n: "eu_cabine_vermelha", x: 6.6, y: 31.35, r: 0.34 },
+  { n: "eu_cabine_vermelha", x: 20.55, y: 31.75, r: 0.34 },
   { n: "eu_correio_vermelho", x: 7.3, y: 31.4, r: 0.22 },
   { n: "eu_roseiral", x: 9.75, y: 30.5, r: 0 },
   ...[-1.5, 1.5].map((s) => ({ n: "s_eu_rosas", x: 9.75 + s, y: 30.5, r: 0.4, half: 0.33, along: 0 })),
@@ -39598,7 +39598,7 @@ var ALL = [
   { n: "s_eu_pretzel", x: 8.5, y: 44.25, r: 0.42, half: 0.2, along: 0 },
   ...[[8, 42.5], [15.6, 50.9], [24.7, 42.6], [29.4, 42.8], [34.2, 42.9]].map(([x, y]) => ({ n: "s_eu_bandeira", x, y, r: 0.1 }))
 ];
-var GONE = new Set("coluna_cartaz 24.45 3|eu_coluna_cartaz 14.1 1.15|eu_coluna_cartaz 21.6 8.8|eu_livreiro 8.9 9.2|barraca_pao 20.6 10.05|armario 24.22 9.3|armario 2.1 17.5|armario 34.75 42.75|recicla 24.5 6.55|obra 34.6 32.95|horta 5.2 20.75|cavalete 35.3 28.45|bici_velha 31.6 18.76|caixas 29.45 9.95|parquimetro 24.88 11.1|pl_proibido 28.14 16.7|pl_proibido 25.86 16.7|pl_30 1.6 16.13|pl_faixa 8.4 16.13|pl_moto 24.88 12.8|pl_bonde 28.14 18.3|carrinho 38.4 10.5|lixeira_ripas 10.75 19.75|lixeira_ripas 21.95 25.3|arco_flores 22.55 1|pe_arco 24.45 1|hort_b 8.45 26.95|hort_c 12.45 25.35|hort_d 30.6 27.35|hort_c 36 31.4|hort_b 20.4 31.35|hort_b 38.35 3.4|hort_d 38.4 9.55|hort_c 36.9 1.3|hort_b 6.4 31.65|hort_a 7 31.75|hort_a 12.4 28.6|s_mesa_sol 38.7 7.1|s_mesa_sol 32 27.35|s_pote 16.2 33.1|s_pote 30.2 33.1|s_eu_bandeira 24.7 42.6|s_eu_bandeira 34.2 42.9|eu_galo 5.2 17.9|s_salgueiro 10.2 37.72|mural 30.42 11.2".split("|"));
+var GONE = new Set("coluna_cartaz 24.45 3|eu_coluna_cartaz 14.1 1.15|eu_coluna_cartaz 21.6 8.8|eu_livreiro 8.9 9.2|barraca_pao 20.6 10.05|armario 24.22 9.3|armario 2.1 17.5|armario 34.75 42.75|recicla 24.5 6.55|obra 34.6 32.95|horta 5.2 20.75|cavalete 35.3 28.45|bici_velha 31.6 18.76|caixas 29.45 9.95|parquimetro 24.88 11.1|pl_proibido 28.14 16.7|pl_proibido 25.86 16.7|pl_30 1.6 16.13|pl_faixa 8.4 16.13|pl_moto 24.88 12.8|pl_bonde 28.14 18.3|carrinho 38.4 10.5|lixeira_ripas 10.75 19.75|lixeira_ripas 21.95 25.3|arco_flores 22.55 1|pe_arco 24.45 1|hort_b 8.45 26.95|hort_c 12.45 25.35|hort_d 30.6 27.35|hort_c 36 31.4|hort_b 20.4 31.35|hort_b 38.35 3.4|hort_d 38.4 9.55|hort_c 36.9 1.3|hort_b 6.4 31.65|hort_a 7 31.75|hort_a 12.4 28.6|s_mesa_sol 38.7 7.1|s_mesa_sol 32 27.35|s_pote 16.2 33.1|s_pote 30.2 33.1|s_eu_bandeira 24.7 42.6|s_eu_bandeira 34.2 42.9|eu_galo 5.2 17.9|s_salgueiro 10.2 37.72|mural 30.42 11.2|eu_correio_vermelho 7.3 31.4|fontinha 5.3 31.68|fonte_beber 22.5 5.6|pl_30 39.6 13.87|pl_30 28.14 43.4|pl_lombada 28.14 28.1|pl_lombada 28.14 20.7|pl_lombada 28.14 10.2|pl_faixa 28.14 25.7|pl_faixa 28.14 8.3|pl_faixa 28.14 39.4|pl_rotatoria 28.14 2.2|pl_preferencia 28.14 0.35|pl_preferencia 24.6 42.35|pl_preferencia 29.35 39.85|pl_vaga 25.86 30.25|pl_vaga 25.86 13.15|pl_bonde 24.82 38.2|pl_proibido 0.5 42.45|pl_eletrico 24.82 29.75|parquimetro 24.88 18.98|parquimetro 24.88 26.2|parquimetro 24.7 44.6|parquimetro 24.7 49.2|armario 29.5 8.7|armario 17 42.8|recicla 29.5 29.35|bicicletario 24.45 24.75|painel 4.6 12.68|painel_rua 24.3 22.9|painel_rua 24.35 47.6|relogio_rua 24.35 41.9|hort_a 9 27|hort_c 3.2 31.7|hort_b 18.1 31.6|hort_d 8.35 29.05|hort_c 8 21.6|hort_b 11.35 22.6|barraca_pao 9.55 49|lixeira_ripas 8.7 38.9|s_poste 3 39.6|s_poste 12 39.6|s_poste 21 39.6|s_poste 33 39.6|s_mesa_sol 37 43.3|s_mesa_sol 36.4 43.6|paraciclo 5 42.75|paraciclo 6.4 42.75|cesta_picnic 8 20.35|caixotes 12.4 10.55|s_pote 8 33.1|s_pote 38.6 33.1".split("|"));
 var DETAILS = ALL.filter((d) => !GONE.delete(`${d.n} ${d.x} ${d.y}`));
 var GARDEN_FENCE = [[24.98, 0.4, 24.98, 1.9], [24.98, 7.5, 24.98, 8.8], [0.3, 17.03, 4.9, 17.03], [23.98, 18.4, 23.98, 20.9], [23.98, 25.45, 23.98, 29.8], [5.5, 17.03, 6.95, 17.03], [14.55, 17.3, 16, 17.3], [19.95, 17.3, 21.3, 17.3], [29.02, 0.4, 29.02, 4.7], [29.02, 7.4, 29.02, 8.2], [29.02, 19, 29.02, 21.4]];
 
@@ -39778,7 +39778,7 @@ function kerbLine(c) {
       if (h > 0.8) out.pebbles.push({ x: ex - dx * 0.1, y: ey - dy * 0.1, s: 0.6 + hash(i + 1, j) * 0.5, ry: hash(i, j + 1) * 6.28 });
     }
   }
-  out.bushes = out.bushes.filter((b) => out.lamps.every((l) => Math.hypot(l.x - b.x, l.y - b.y) > 0.45));
+  out.bushes = out.bushes.filter((b) => !(b.x > 23.9 && b.x < 25.2 && b.y > 17)).filter((b) => out.lamps.every((l) => Math.hypot(l.x - b.x, l.y - b.y) > 0.45));
   return out;
 }
 var flowerBeds = (c) => c.decos.filter((d) => d.kind === "flowers" && d.x < 25 && d.y >= 16.5 && !c.decos.some((b) => b.kind === "bench" && Math.hypot(b.x - d.x, b.y - d.y) < 1.4)).map((d) => ({ x: d.x, y: d.y, turned: hash(d.x, d.y) <= 0.5 }));
@@ -40240,6 +40240,10 @@ function buildCity() {
       const d = decos[i];
       if (d.kind === "tree" && GONE2.some(([x, y]) => Math.hypot(d.x - x, d.y - y) < 0.05)) decos.splice(i, 1);
     }
+  }
+  {
+    const GONE2 = ["statue 6.5 17.95", "hydrant 23.9 17.14", "bunting 8.35 2.4", "bunting 3 39.6", "bunting 12 39.6", "bunting 21 39.6", "bunting 33 39.6", "flowers 7.4 20.45", "flowers 13.5 1.5", "pot 8.3 3.4", "pot 3.6 7.85", "pot 5.4 7.85", "chalk 8.45 4.6", "tree 24.3 44", "tree 10.9 31.3", "hedge 12.5 0.45", "hedge 16.5 0.45"];
+    for (let i = decos.length - 1; i >= 0; i--) if (GONE2.includes(`${decos[i].kind} ${decos[i].x} ${decos[i].y}`)) decos.splice(i, 1);
   }
   const walk = new Uint8Array(W2 * H2);
   const cost = new Float32Array(W2 * H2);
@@ -52020,7 +52024,7 @@ var Room = class {
 };
 
 // shared/version.ts
-var VERSION = "1.11";
+var VERSION = "1.12";
 
 // server/lan.ts
 import { createSocket } from "node:dgram";
